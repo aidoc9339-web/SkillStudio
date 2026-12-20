@@ -341,3 +341,56 @@ h2 {
     border-top: 1px solid var(--line);
   }
 }
+
+#library {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 18px;
+  grid-template-columns: minmax(0, 1fr);
+}
+#library input,
+#library select {
+  width: 100%;
+  padding: 7px;
+  font-size: 13px;
+}
+#results {
+  display: grid;
+  gap: 4px;
+}
+#results button {
+  text-align: left;
+  font-size: 12px;
+  line-height: 1.45;
+  padding: 6px 9px;
+}
+#results small {
+  display: block;
+  color: var(--accent);
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+#library .line {
+  display: flex;
+}
+@media (min-width: 961px) {
+  aside:first-child {
+    max-height: calc(100vh - 65px);
+    overflow: auto;
+    position: sticky;
+    top: 0;
+  }
+}
+@media (max-width: 960px) {
+  #library {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #results {
+    display: flex;
+    overflow: auto;
+    grid-column: 1/-1;
+  }
+  #results button {
+    min-width: 145px;
+  }
+}

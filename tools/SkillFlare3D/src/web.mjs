@@ -1,3 +1,5 @@
+import { browser } from "./browser.mjs";
+import { routes } from "./recipes.mjs";
 import * as T from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
@@ -90,7 +92,7 @@ new ResizeObserver(resize).observe(stage);
 resize();
 function fit(top = false) {
   const bounds = new T.Box3();
-  for (const v of [0.18, 0.38, 0.57, 0.76]) {
+  for (const v of [0.06, 0.18, 0.27, 0.38, 0.5, 0.62, 0.76, 0.87, 0.95]) {
     sceneModel.pose(v);
     bounds.expandByObject(sceneModel.root, true);
   }
@@ -119,9 +121,13 @@ function controls(container, source, keys, translations, global = false) {
       translations[i],
       ["type", "name"].includes(key) ? "wide" : "",
     );
-    const input = el(key === "type" ? "select" : "input");
+    const input = el(["type", "path"].includes(key) ? "select" : "input");
     if (key === "type")
       shapes.forEach((k, j) => input.add(new Option(t(names[j], k), k)));
+    else if (key === "path")
+      routes.forEach(([id, ko, name]) =>
+        input.add(new Option(t(ko, name), id)),
+      );
     else if (key === "color") input.type = "color";
     else if (key !== "name") {
       input.type = "number";
@@ -131,6 +137,7 @@ function controls(container, source, keys, translations, global = false) {
         ] || 0.05;
       const limits =
         ranges[key] ||
+        (key === "travel" && [0, 4]) ||
         {
           duration: [0.25, 10],
           fps: [6, 60],
@@ -150,6 +157,8 @@ function controls(container, source, keys, translations, global = false) {
       const value = input.type === "number" ? input.valueAsNumber : input.value;
       if (key === "type")
         next.layers[active] = layer(value, {
+          path: obj.path ?? "still",
+          travel: obj.travel ?? 1,
           color: obj.color,
           size: obj.size,
           start: obj.start,
@@ -157,13 +166,16 @@ function controls(container, source, keys, translations, global = false) {
           enabled: obj.enabled,
         });
       else obj[key] = value;
-      if (!replace(next, active, false)) input.value = source[key];
+      if (!replace(next, active, ["path", "travel"].includes(key)))
+        input.value = source[key];
     };
     label.append(input);
     container.append(label);
   }
 }
 function sync() {
+  browser(t, (v) => replace(v));
+  $("libtitle").textContent = t("스킬 라이브러리", "Skill library");
   document.documentElement.lang = en ? "en" : "ko";
   const translations = {
     lang: ["EN", "한국어"],
@@ -240,7 +252,7 @@ function sync() {
   const current = d.layers[active];
   controls(
     $("fields"),
-    current,
+    { path: "still", travel: 1, ...current },
     [
       "type",
       "color",
@@ -250,6 +262,8 @@ function sync() {
       "tilt",
       "yaw",
       "spin",
+      "path",
+      "travel",
       "start",
       "end",
     ],
@@ -263,6 +277,8 @@ function sync() {
         "기울기 °",
         "방향 °",
         "회전 수",
+        "이동 경로",
+        "이동 강도",
         "시작 0–1",
         "끝 0–1",
       ],
@@ -275,6 +291,8 @@ function sync() {
         "Tilt °",
         "Yaw °",
         "Turns",
+        "Path",
+        "Travel",
         "Start 0–1",
         "End 0–1",
       ],

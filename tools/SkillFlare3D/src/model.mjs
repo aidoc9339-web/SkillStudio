@@ -56,7 +56,50 @@ function ribbon(type, rng) {
           .toArray(),
       );
   }
-  if (type === "seal") {
+  if (type === "petal") {
+    const side = (t, k) => [
+      0.14 + 1.85 * t,
+      0.62 * t * t + 0.25 * Math.sin(t * Math.PI),
+      k * 0.34 * Math.sin(t * Math.PI),
+    ];
+    for (let i = 0; i < 24; i++) {
+      const a = i / 24,
+        b = (i + 1) / 24;
+      quad(
+        side(a, 1),
+        side(a, -1),
+        side(b, -1),
+        side(b, 1),
+        0.18 + 0.7 * a,
+        0.18 + 0.7 * b,
+      );
+    }
+  } else if (["sword", "card", "star", "cross"].includes(type)) {
+    const line = (a, b, c, d, w) => segment([a, b, 0], [c, d, 0], w);
+    if (type === "sword") {
+      line(0, -0.7, 0, 0.7, 0.042);
+      line(-0.25, -0.41, 0.25, -0.41, 0.035);
+      for (const k of [-1, 1]) {
+        line(k * 0.09, -0.36, k * 0.09, 0.56, 0.015);
+        line(k * 0.09, 0.56, 0, 0.78, 0.015);
+      }
+    } else if (type === "cross") {
+      line(0, -0.35, 0, 0.35, 0.063);
+      line(-0.25, 0.06, 0.25, 0.06, 0.063);
+    } else {
+      if (type === "card")
+        for (const k of [-1, 1]) {
+          line(-0.32, 0.49 * k, 0.32, 0.49 * k, 0.021);
+          line(0.32 * k, -0.49, 0.32 * k, 0.49, 0.021);
+        }
+      const pt = (i) => {
+        const a = (i * Math.PI) / 5,
+          r = (i % 2 ? 0.32 : 1) * (type === "card" ? 0.21 : 0.59);
+        return [Math.sin(a) * r, Math.cos(a) * r, 0];
+      };
+      for (let i = 0; i < 10; i++) segment(pt(i), pt(i + 1), 0.021);
+    }
+  } else if (type === "seal") {
     for (const [radius, width] of [
       [1.05, 0.018],
       [1.12, 0.012],
@@ -222,6 +265,15 @@ export function build(recipe) {
           x = r * Math.cos(a);
           z = r * Math.sin(a);
         };
+        if (k === "petal") {
+          rz = 0.5 * Math.sin(tau * u + phase * 0.5);
+          y = 0.34 + 0.28 * wave;
+        } else if (["sword", "card", "star", "cross"].includes(k)) {
+          radial(1.3 * wave);
+          y = 0.93 + 0.5 * Math.sin(phase + 3 * u);
+          ry = -angle + Math.PI / 2;
+          rz = k === "sword" ? -0.65 * wave : k === "star" ? spin : 0;
+        }
         if (k === "seal") {
           sx = sy = sz = (1 - 0.4 * (1 - wave)) * (1 - 0.18 * fraction);
           y = 0.01 + i * 0.025;
@@ -288,6 +340,82 @@ export function build(recipe) {
           sx = sz = 0.025 * Math.sin(Math.PI * f);
           sy = sx * (1 + W * 4);
           rz = -0.33;
+        }
+        const p = l.path,
+          r = l.travel ?? 1,
+          t = time,
+          h = Math.sin(Math.PI * t),
+          a = tau * t;
+        if (p === "sweep") x += r * (6 * t - 3);
+        if (p === "fall") y += 4 * r * (1 - t);
+        if (p === "rise") y += 4 * r * t;
+        if (p === "orbit") {
+          x += 2 * r * Math.cos(a);
+          z += 2 * r * Math.sin(a);
+        }
+        if (p === "dash") x += r * (6 * Math.min(1, t * t * 2) - 3);
+        if (p === "spiral") {
+          x += 2 * r * (1 - t) * Math.cos(a * 2);
+          z += 2 * r * (1 - t) * Math.sin(a * 2);
+          y += r * 3 * t;
+        }
+        if (p === "pulse") {
+          const v = 1 + 0.2 * r * Math.sin(3 * a);
+          sx *= v;
+          sy *= v;
+          sz *= v;
+        }
+        if (p === "spin") ry += a * r;
+        if (p === "arc") {
+          x += r * (6 * t - 3);
+          y += 3 * h * r;
+        }
+        if (p === "forward") z += r * (3 - 6 * t);
+        if (p === "fan") {
+          x += r * 6 * (fraction - 0.5) * t;
+          z -= r * 4 * t;
+        }
+        if (p === "radial") {
+          x += 3 * r * t * Math.cos(phase);
+          z += 3 * r * t * Math.sin(phase);
+        }
+        if (p === "meteor") {
+          x += 4 * r * (t - 1);
+          y += 5 * r * (1 - t * t);
+        }
+        if (p === "rain") {
+          x += r * (W - 0.5) * 5;
+          y += r * 5 * (1 - t);
+          z += r * (U - 0.5) * 5;
+        }
+        if (p === "beam") {
+          rx += Math.PI / 2;
+          sy *= 1 + 2 * h * r;
+        }
+        if (p === "chain") {
+          x += r * (6 * t - 3);
+          z += r * Math.sin(3 * a);
+        }
+        if (p === "implosion") {
+          x += 4 * r * (1 - t) * Math.cos(phase);
+          z += 4 * r * (1 - t) * Math.sin(phase);
+        }
+        if (p === "wave") {
+          y += r * Math.sin(a * 2 + phase);
+          x += r * (4 * t - 2);
+        }
+        if (p === "spikes") {
+          sy *= 1 + 3 * r * Math.max(0, Math.sin(2 * a + phase));
+          x += 4 * r * (fraction - 0.5);
+        }
+        if (p === "return") z -= 4 * r * h;
+        if (p === "swap") {
+          x += 2 * r * Math.tanh((t - 0.5) * 18);
+          y += r * h;
+        }
+        if (p === "swing") {
+          x += 3 * r * (2 * t - 1);
+          z += 3 * r * h;
         }
         mesh.position
           .set(x * l.size, y * l.size, z * l.size)

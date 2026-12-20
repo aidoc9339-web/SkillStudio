@@ -11,6 +11,7 @@ for (const name of [
   "LICENSE",
   "cli.js",
   "core.cjs",
+  "SKILLFLARE-LICENSE.txt",
   "THREE-LICENSE.txt",
 ]) {
   const source = path.join(

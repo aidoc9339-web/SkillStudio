@@ -1,4 +1,16 @@
+import data from "./catalog.json" with { type: "json" };
+export const routes = [
+  ...data.motions,
+  ["return", "왕복", "Return"],
+  ["swap", "순간 이동", "Blink"],
+  ["swing", "곡선", "Curve"],
+];
 export const shapes = [
+  "sword",
+  "card",
+  "star",
+  "petal",
+  "cross",
   "seal",
   "nova",
   "shards",
@@ -13,6 +25,11 @@ export const shapes = [
   "embers",
 ];
 export const names = [
+  "검",
+  "카드",
+  "별",
+  "꽃잎",
+  "십자가",
   "각인",
   "충격파",
   "결정 파편",
@@ -38,6 +55,11 @@ export function layer(type, patch = {}) {
     type,
     color: teal,
     count: {
+      sword: 6,
+      card: 5,
+      star: 3,
+      petal: 10,
+      cross: 4,
       seal: 1,
       nova: 3,
       shards: 18,
@@ -245,7 +267,20 @@ export function validate(d) {
   );
   let nodes = 0;
   for (const [i, l] of d.layers.entries()) {
-    keys(l, ["type", "color", "enabled", ...Object.keys(ranges)]);
+    keys(l, [
+      "type",
+      "color",
+      "enabled",
+      ...Object.keys(ranges),
+      "path",
+      "travel",
+    ]);
+    ok(l.path === undefined || routes.some((r) => r[0] === l.path), "motion");
+    ok(
+      l.travel === undefined ||
+        (Number.isFinite(l.travel) && l.travel >= 0 && l.travel <= 4),
+      "travel",
+    );
     ok(
       shapes.includes(l.type) && typeof l.enabled === "boolean",
       "layer " + i + " type",

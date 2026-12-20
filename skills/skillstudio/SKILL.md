@@ -8,3 +8,5 @@ Find cli.js beside this installed skill or two folders above in the repository. 
 Run derive on a SkillForgeAI catalog and optional skill ID to create starting inputs. Inspect skipped entries and assumptions. Keep authored project data on a separate path. Do not present placeholders, an empty link set or a missing PNG as evidence. Run batch on the resulting project and run ToolName input.json for detail. Use build with a fresh destination for a full export. For media-dependent tools use the editor or standalone tool. Explain findings, input gaps and what was actually tested. Never start a game just to gather evidence.
 
 For 3D effects, check the derived SkillFlare3D recipe for the selected ID. CLI build exports effect.glb and effect-unity.json alongside effect.json. Verify timing independently. Use the browser for transparent PNG sheets.
+
+For a matching SF code run node tools/SkillFlare3D/cli.js recipe SF2452 and use the resulting object in project.inputs.SkillFlare3D.

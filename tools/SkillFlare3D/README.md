@@ -6,6 +6,22 @@
 
 [ZIP 다운로드 / Download](https://github.com/aidoc9339-web/SkillFlare3D/releases/latest) → 압축을 풀고 **index.html**을 WebGL 2 브라우저에서 여세요. 서버와 API 키가 필요 없습니다. Extract and open locally. Switch KR/EN in the toolbar.
 
+## 1.1 · 3,000 SF recipes
+
+**스킬 라이브러리**에서 SF0001–SF3000 또는 한글 이름을 검색하세요. SF2452는 카드 뽑기와 월광 참격입니다. 장르와 검색어는 목록을 필터링합니다. 랜덤은 검색 결과에서 고릅니다. **선택 조합으로 만들기**는 형태·속성·기본 경로를 사용하며 비워둔 항목은 무작위로 정합니다. 각 레이어에서 경로와 강도도 편집할 수 있습니다. 레시피 JSON으로 저장하세요.
+
+The [SkillFlare catalog](SKILLFLARE-LICENSE.txt) supplies identifiers and labels. 10 forms × 10 fusions × 20 motions plus 100 genre actions × 10 forms generate editable effects on demand. Genre actions are interpretations using shared 3D paths and motifs. They do not simulate game mechanics. Layer paths follow global normalized clip time. Travel is a multiplier from 0 to 4. Use directional paths on multiple layers for a moving group. Old v1 recipes remain valid.
+
+![Card draw](docs/library.png)
+
+```sh
+node cli.js search "카드"
+node cli.js recipe SF2452
+node cli.js mix heal lotus arc
+```
+
+MCP also exposes catalog (first 40 matches) and recipe (SF code).
+
 ## 처음 만들기 · Workflow
 
 1. 12개 프리셋 중 하나를 선택합니다. 마법진, 궤도, 참격, 번개 등 레이어를 복제하고 시작과 종료 시점, 개수, 색, 크기, 회전을 바꿉니다. Select a preset, adjust layers and scrub the timeline. Orbit and zoom to check silhouettes.

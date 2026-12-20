@@ -9,3 +9,5 @@ Run Node 20+ with cli.js in this skill folder. Resolve file paths before changin
 2. Run `node cli.js validate recipe.json` then `node cli.js sample recipe.json 0.2` at relevant seconds. Check cast timing and overlap with gameplay data separately.
 3. Run `node cli.js build recipe.json new-folder` with a fresh output directory. Deliver effect.glb, effect-unity.json and editable effect.json. Report duration, node count and any limits.
 4. For PNG, open the standalone SkillFlare3D index.html, load the recipe, check framing and export the sheet. Bloom and engine blending need separate setup. Do not claim engine playback from file checks.
+
+Use node cli.js search <keyword> to find SF0001–SF3000. Run node cli.js recipe SF2452 or node cli.js mix heal lotus arc. For motion edits, set path and travel (0–4) on each relevant layer. Confirm timing at multiple points.

@@ -98,7 +98,7 @@ function mcp() {
             ? params.protocolVersion
             : "2025-11-25",
           capabilities: { tools: {} },
-          serverInfo: { name: "skillstudio", version: "1.1.0" },
+          serverInfo: { name: "skillstudio", version: "1.2.0" },
         });
       if (method === "ping") return reply({});
       if (method === "tools/list")

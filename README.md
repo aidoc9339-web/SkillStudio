@@ -7,6 +7,10 @@ Offline controller for the Skill series · Korean / English · MIT
 
 ![SkillStudio project](docs/studio.png)
 
+## v1.2 · 3D library
+
+SkillFlare 3D에서 SF0001–SF3000을 검색하고 레이어별 경로와 강도를 편집하세요. Search the 3D library by the same SF number as in 2D. Genre effects use shared 3D motifs and motion paths. Save the edited recipe in the project.
+
 ## v1.1 · 20 editors
 
 **3D 이펙트 제작**에서 SkillFlare 3D를 열거나 SkillForge AI 설계서에서 원하는 스킬을 전달하세요. WebGL 2가 필요합니다. 레이어를 편집하고 프로젝트에 추가하면 일괄 검사와 저장에 포함됩니다. 시트 자동 전달은 2D 전용입니다. PNG와 WAV 원본은 별도로 보관하세요.

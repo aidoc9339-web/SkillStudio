@@ -19,6 +19,20 @@ function mcp() {
     call,
   });
   const tools = [
+    entry(
+      "catalog",
+      "Search SF recipes (first 40)",
+      { query: { type: "string" } },
+      [],
+      (a) => api.search(a.query).slice(0, 40),
+    ),
+    entry(
+      "recipe",
+      "Create a 3D recipe by SF code",
+      { code: { type: "string" } },
+      ["code"],
+      (a) => api.byCode(a.code),
+    ),
     entry("example", "Get an editable effect recipe", {}, [], () => sample),
     entry(
       "validate",
@@ -69,7 +83,7 @@ function mcp() {
             ? params.protocolVersion
             : "2025-11-25",
           capabilities: { tools: {} },
-          serverInfo: { name: "skillflare3d", version: "1.0.0" },
+          serverInfo: { name: "skillflare3d", version: "1.1.0" },
         });
       if (method === "ping") return reply({});
       if (method === "tools/list")
@@ -98,6 +112,10 @@ function mcp() {
 async function main() {
   const [cmd, a, b] = process.argv.slice(2);
   if (cmd === "mcp") return mcp();
+  if (cmd === "search") return print(api.search(a));
+  if (cmd === "recipe") return print(api.byCode(a));
+  if (cmd === "mix")
+    return print(api.compose({ form: a, element: b, motion: process.argv[5] }));
   if (cmd === "preset") return print(api.preset(Number(a || 0)));
   const d = parse(a);
   if (cmd === "derive") return print(api.fromForge(d, b));

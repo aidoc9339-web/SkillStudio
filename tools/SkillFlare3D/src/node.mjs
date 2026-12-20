@@ -11,3 +11,5 @@ if (typeof globalThis.FileReader === "undefined")
     }
   };
 export { bake } from "./bake.mjs";
+
+export * from "./library.mjs";
