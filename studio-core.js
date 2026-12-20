@@ -2,6 +2,7 @@
 const registry = require("./registry.json");
 require("./tools/SkillFlare/engine");
 const tools = {
+  SkillFlare3D: require("./tools/SkillFlare3D/core.cjs"),
   SkillJudge: require("./tools/SkillJudge/judge"),
   SkillBalanceLab: require("./tools/SkillBalanceLab/balance"),
   SkillForgeAI: require("./tools/SkillForgeAI/core"),
@@ -27,6 +28,8 @@ function check(id, d) {
   if (!ids.includes(id)) throw Error("Unknown tool " + id);
   if (!d || typeof d !== "object" || Array.isArray(d))
     throw Error("Expected an input object");
+  if (id === "SkillFlare3D")
+    return { status: "recipe", ...tools[id].validate(d) };
   if (id === "SkillFlare") {
     if (!d.id && !d.layers) throw Error("Missing effect");
     return { status: "recipe", recipe: globalThis.Flare.recipe(d) };
@@ -102,7 +105,8 @@ function derive(catalog, skillId, previous) {
       if (k === "SkillRegression") {
         if (!previous) continue;
         inputs[k] = t.fromForge(previous, catalog);
-      } else inputs[k] = t.fromForge(catalog);
+      } else if (k === "SkillFlare3D") inputs[k] = t.fromForge(catalog, id);
+      else inputs[k] = t.fromForge(catalog);
     } catch (e) {
       skipped.push({ tool: k, error: e.message });
     }

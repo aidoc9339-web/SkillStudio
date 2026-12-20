@@ -4,6 +4,7 @@
   const editor = document.documentElement.dataset.studio;
   let deferred = null;
   function take() {
+    if (editor === "SkillFlare3D") return window.effectIO.get();
     if (deferred && source === "Demo") return deferred;
     if (typeof dirty !== "undefined" && dirty)
       throw Error("먼저 편집기의 변경 적용을 누르세요. Apply changes first.");
@@ -16,6 +17,10 @@
     return data;
   }
   function put(v) {
+    if (editor === "SkillFlare3D") {
+      window.effectIO.put(v);
+      return;
+    }
     if (editor === "SkillFlare") {
       p = recipe(v);
       active = 0;

@@ -1,0 +1,581 @@
+import * as T from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
+import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+import { build } from "./model.mjs";
+import {
+  shapes,
+  names,
+  preset,
+  presets,
+  fromForge,
+  layer,
+  validate,
+  ranges,
+} from "./recipes.mjs";
+import { glb } from "./export.mjs";
+
+const $ = (id) => document.getElementById(id),
+  el = (tag, text, cls) => {
+    const elem = document.createElement(tag);
+    if (text !== undefined) elem.textContent = text;
+    if (cls) elem.className = cls;
+    return elem;
+  };
+let d = preset(),
+  active = 0,
+  u = 0.45,
+  playing = true,
+  en = !navigator.language.startsWith("ko"),
+  sceneModel,
+  prevTime = 0,
+  exporting = false;
+const history = [],
+  t = (a, b) => (en ? b : a);
+const canvas = $("view"),
+  stage = $("stage");
+function error(e) {
+  $("message").textContent = e?.message || String(e || "");
+}
+const context = canvas.getContext("webgl2", {
+  alpha: true,
+  antialias: true,
+  preserveDrawingBuffer: true,
+});
+if (!context) {
+  error(
+    "WebGL 2 필요 · Enable graphics acceleration or use the CLI to export GLB.",
+  );
+  throw Error("WebGL2 required");
+}
+const renderer = new T.WebGLRenderer({
+  canvas,
+  context,
+  alpha: true,
+  antialias: true,
+  preserveDrawingBuffer: true,
+});
+const scene = new T.Scene(),
+  camera = new T.PerspectiveCamera(42, 1, 0.01, 200);
+scene.background = new T.Color(0x060b16);
+const orbit = new OrbitControls(camera, canvas);
+orbit.enableDamping = true;
+orbit.minDistance = 0.45;
+orbit.maxDistance = 60;
+const grid = new T.GridHelper(22, 44, 0x285473, 0x182943);
+grid.position.y = -0.06;
+grid.material.transparent = true;
+grid.material.opacity = 0.45;
+scene.add(grid);
+const composer = new EffectComposer(renderer);
+const glow = new UnrealBloomPass(new T.Vector2(400, 400), 1, 0.13, 0.32);
+composer.addPass(new RenderPass(scene, camera));
+composer.addPass(glow);
+composer.addPass(new OutputPass());
+function resize() {
+  const w = canvas.clientWidth,
+    h = canvas.clientHeight;
+  if (!w || !h) return;
+  const ratio = Math.min(1.6, window.devicePixelRatio || 1, 1250 / w);
+  renderer.setPixelRatio(ratio);
+  renderer.setSize(w, h, false);
+  composer.setPixelRatio(ratio);
+  composer.setSize(w, h);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(stage);
+resize();
+function fit(top = false) {
+  const bounds = new T.Box3();
+  for (const v of [0.18, 0.38, 0.57, 0.76]) {
+    sceneModel.pose(v);
+    bounds.expandByObject(sceneModel.root, true);
+  }
+  sceneModel.pose(u);
+  const c = bounds.getCenter(new T.Vector3()),
+    size = bounds.getSize(new T.Vector3());
+  const radius =
+    (Math.max(0.45, size.x, size.y, size.z) * 2.08) /
+    Math.min(1, camera.aspect);
+  if (!top) c.y -= 0.055 * Math.max(size.x, size.z);
+  orbit.target.copy(c);
+  camera.position
+    .copy(c)
+    .add(
+      new T.Vector3(...(top ? [0, 1, 0.001] : [0.8, 0.53, 1.36]))
+        .normalize()
+        .multiplyScalar(radius),
+    );
+  orbit.update();
+}
+function controls(container, source, keys, translations, global = false) {
+  container.replaceChildren();
+  for (const [i, key] of keys.entries()) {
+    const label = el(
+      "label",
+      translations[i],
+      ["type", "name"].includes(key) ? "wide" : "",
+    );
+    const input = el(key === "type" ? "select" : "input");
+    if (key === "type")
+      shapes.forEach((k, j) => input.add(new Option(t(names[j], k), k)));
+    else if (key === "color") input.type = "color";
+    else if (key !== "name") {
+      input.type = "number";
+      input.step =
+        { count: 1, tilt: 5, yaw: 5, fps: 1, seed: 1, start: 0.01, end: 0.01 }[
+          key
+        ] || 0.05;
+      const limits =
+        ranges[key] ||
+        {
+          duration: [0.25, 10],
+          fps: [6, 60],
+          bloom: [0, 3],
+          seed: [0, 2147483647],
+        }[key];
+      if (limits) {
+        input.min = limits[0];
+        input.max = limits[1];
+      }
+    }
+    input.value = source[key];
+    input.dataset.field = key;
+    input.onchange = () => {
+      const next = structuredClone(d),
+        obj = global ? next : next.layers[active];
+      const value = input.type === "number" ? input.valueAsNumber : input.value;
+      if (key === "type")
+        next.layers[active] = layer(value, {
+          color: obj.color,
+          size: obj.size,
+          start: obj.start,
+          end: obj.end,
+          enabled: obj.enabled,
+        });
+      else obj[key] = value;
+      if (!replace(next, active, false)) input.value = source[key];
+    };
+    label.append(input);
+    container.append(label);
+  }
+}
+function sync() {
+  document.documentElement.lang = en ? "en" : "ko";
+  const translations = {
+    lang: ["EN", "한국어"],
+    load: ["열기", "Open"],
+    undo: ["되돌리기", "Undo"],
+    export: ["내보내기", "Export"],
+    fit: ["화면 맞춤", "Fit"],
+    grid: ["격자", "Grid"],
+    top: ["위에서", "Top"],
+    catalog: ["효과 프리셋", "Presets"],
+    props: ["레이어 설정", "Layer"],
+    clip: ["스킬 설정", "Clip"],
+    layers: ["레이어", "Layers"],
+    clone: ["복제", "Duplicate"],
+    plus: ["+ 추가", "+ Layer"],
+    heading: ["효과 내보내기", "Export effect"],
+    still: ["현재 프레임 ↓", "Frame ↓"],
+    atlas: ["PNG 시트 ↓", "PNG sheet ↓"],
+    note: [
+      "GLB는 메시와 이동·회전·크기 애니메이션을 저장합니다. 블룸과 가산 합성은 엔진에서 다시 설정하세요.",
+      "GLB stores animated mesh transforms. Configure bloom and additive blending in your engine.",
+    ],
+    presetTip: [
+      "선택하면 현재 효과를 교체합니다. 되돌리기로 복원할 수 있습니다.",
+      "Selecting a preset replaces the current effect. Undo restores it.",
+    ],
+    tip: [
+      "드래그로 회전, 휠로 확대, 오른쪽 드래그로 이동합니다. 시작과 끝은 전체 길이의 비율입니다. 변경 후 Enter를 누르세요.",
+      "Drag to orbit, scroll to zoom and right-drag to pan. Start and end are fractions of the clip. Press Enter or leave a field to apply.",
+    ],
+  };
+  for (const [k, v] of Object.entries(translations)) $(k).textContent = t(...v);
+  $("title").textContent = d.name;
+  $("undo").disabled = !history.length;
+  $("active").textContent =
+    String(active + 1).padStart(2, "0") + " / " + d.layers.length;
+  $("remove").disabled = d.layers.length === 1;
+  $("presets").replaceChildren(
+    ...presets.map(([name, ko, layers], i) => {
+      const b = el(
+        "button",
+        undefined,
+        "preset" + (d.name === name ? " selected" : ""),
+      );
+      const icon = document.createElementNS(
+        "http://www.w3.org/2000/svg",
+        "svg",
+      );
+      icon.setAttribute("width", "34");
+      icon.setAttribute("height", "34");
+      icon.setAttribute("viewBox", "-20 -20 40 40");
+      for (let j = 0; j < 4 + (i % 5); j++) {
+        const ring = document.createElementNS(icon.namespaceURI, "ellipse");
+        for (const [k, v] of Object.entries({
+          rx: 16,
+          ry: 4 + (i % 4),
+          stroke: layers[j % layers.length].color,
+          fill: "none",
+          transform: "rotate(" + ((j * 180) / (4 + (i % 5)) + i * 15) + ")",
+        }))
+          ring.setAttribute(k, v);
+        icon.append(ring);
+      }
+      const title = el("span", t(ko, name));
+      title.append(el("small", t(name, layers.length + " layers")));
+      b.append(icon, title);
+      b.onclick = () => {
+        u = 0.45;
+        replace(preset(i), 0, true);
+      };
+      return b;
+    }),
+  );
+  const current = d.layers[active];
+  controls(
+    $("fields"),
+    current,
+    [
+      "type",
+      "color",
+      "count",
+      "size",
+      "height",
+      "tilt",
+      "yaw",
+      "spin",
+      "start",
+      "end",
+    ],
+    t(
+      [
+        "형태",
+        "색상",
+        "개수",
+        "크기",
+        "높이",
+        "기울기 °",
+        "방향 °",
+        "회전 수",
+        "시작 0–1",
+        "끝 0–1",
+      ],
+      [
+        "Shape",
+        "Color",
+        "Count",
+        "Scale",
+        "Height",
+        "Tilt °",
+        "Yaw °",
+        "Turns",
+        "Start 0–1",
+        "End 0–1",
+      ],
+    ),
+  );
+  controls(
+    $("global"),
+    d,
+    ["name", "duration", "fps", "seed", "bloom"],
+    t(
+      ["스킬 이름", "길이 (초)", "FPS", "시드", "블룸"],
+      ["Skill name", "Seconds", "FPS", "Seed", "Bloom"],
+    ),
+    true,
+  );
+  $("tracks").replaceChildren(
+    ...d.layers.map((l, i) => {
+      const row = el("div", undefined, "track"),
+        c = el("input"),
+        b = el(
+          "button",
+          i + 1 + " · " + t(names[shapes.indexOf(l.type)], l.type),
+          i === active ? "selected" : "",
+        ),
+        bar = el("div", undefined, "strip"),
+        fill = el("i");
+      c.type = "checkbox";
+      c.checked = l.enabled;
+      c.onchange = () => {
+        const next = structuredClone(d);
+        next.layers[i].enabled = c.checked;
+        if (!replace(next, i, false)) c.checked = !c.checked;
+      };
+      b.onclick = () => {
+        active = i;
+        sync();
+      };
+      Object.assign(fill.style, {
+        left: 100 * l.start + "%",
+        width: 100 * (l.end - l.start) + "%",
+        background: l.color,
+        opacity: l.enabled ? 0.88 : 0.15,
+      });
+      bar.append(fill);
+      bar.onclick = (e) => {
+        active = i;
+        u = (e.clientX - bar.getBoundingClientRect().left) / bar.clientWidth;
+        playing = false;
+        sync();
+      };
+      row.append(c, b, bar);
+      return row;
+    }),
+  );
+  $("counter").textContent =
+    sceneModel.nodes.length +
+    " MESHES · " +
+    sceneModel.stats.frames +
+    " FRAMES";
+  $("grid").classList.toggle("selected", grid.visible);
+}
+function replace(next, index = 0, refit = true, remember = true) {
+  try {
+    const model = build(next);
+    if (remember && sceneModel) {
+      history.push({ d, active });
+      if (history.length > 40) history.shift();
+    }
+    if (sceneModel) {
+      scene.remove(sceneModel.root);
+      sceneModel.dispose();
+    }
+    d = next;
+    sceneModel = model;
+    active = index;
+    scene.add(model.root);
+    glow.strength = 0.26 * d.bloom;
+    if (refit) fit();
+    sync();
+    error("");
+    return true;
+  } catch (e) {
+    error(e);
+    return false;
+  }
+}
+function save(name, data) {
+  const a = el("a");
+  a.download = name;
+  a.href = URL.createObjectURL(
+    data instanceof Blob
+      ? data
+      : new Blob([
+          typeof data === "string"
+            ? data
+            : data instanceof ArrayBuffer
+              ? data
+              : JSON.stringify(data, null, 2),
+        ]),
+  );
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+$("lang").onclick = () => {
+  en = !en;
+  sync();
+};
+$("load").onclick = () => {
+  const input = el("input");
+  input.type = "file";
+  input.accept = ".json";
+  input.onchange = async () => {
+    try {
+      const file = input.files[0];
+      if (!file) return;
+      const value = JSON.parse(await file.text());
+      if (value.skills) {
+        const id = prompt(
+          t("가져올 스킬 ID", "Skill ID") +
+            " · " +
+            value.skills.map((s) => s.id).join(", "),
+          value.skills[0].id,
+        );
+        if (id) replace(fromForge(value, id));
+      } else replace(value);
+    } catch (e) {
+      error(e);
+    }
+  };
+  input.click();
+};
+$("undo").onclick = () => {
+  const h = history.pop();
+  if (h) replace(h.d, h.active, true, false);
+};
+$("save").onclick = () => save("effect.json", d);
+$("play").onclick = () => (playing = !playing);
+$("fit").onclick = () => fit();
+$("top").onclick = () => fit(true);
+$("grid").onclick = () => {
+  grid.visible = !grid.visible;
+  $("grid").classList.toggle("selected", grid.visible);
+};
+$("scrub").oninput = (e) => {
+  u = e.target.value / 1000;
+  playing = false;
+};
+for (const [id, dir] of [
+  ["next", 1],
+  ["prev", -1],
+])
+  $(id).onclick = () => {
+    playing = false;
+    u = Math.max(0, Math.min(1, u + dir / sceneModel.stats.frames));
+  };
+$("plus").onclick = () => {
+  const v = structuredClone(d);
+  v.layers.push(layer("nova"));
+  replace(v, v.layers.length - 1, false);
+};
+$("clone").onclick = () => {
+  const v = structuredClone(d);
+  v.layers.push({
+    ...v.layers[active],
+    yaw: ((v.layers[active].yaw + 225) % 360) - 180,
+  });
+  replace(v, v.layers.length - 1, false);
+};
+$("remove").onclick = () => {
+  const v = structuredClone(d);
+  v.layers.splice(active, 1);
+  replace(v, Math.min(active, v.layers.length - 1), false);
+};
+$("export").onclick = () => {
+  playing = false;
+  $("progress").textContent = "";
+  $("dialog").showModal();
+  details();
+};
+$("close").onclick = () => $("dialog").close();
+function details() {
+  const frames = sceneModel.stats.frames,
+    cols = Math.ceil(Math.sqrt(frames)),
+    rows = Math.ceil(frames / cols);
+  $("details").textContent =
+    t(
+      "투명 PNG는 격자와 블룸 없이 저장됩니다. ",
+      "Transparent PNG omits grid and bloom. ",
+    ) +
+    frames +
+    " frames · " +
+    cols +
+    " × " +
+    rows +
+    " · " +
+    cols * $("pixels").value +
+    " × " +
+    rows * $("pixels").value +
+    " px";
+}
+$("pixels").onchange = details;
+async function work(fn) {
+  if (exporting) return;
+  exporting = true;
+  $("close").disabled = true;
+  $("progress").textContent = "…";
+  try {
+    await fn();
+    $("progress").textContent = t("내보내기 완료", "Exported");
+  } catch (e) {
+    $("progress").textContent = e.message;
+  } finally {
+    exporting = false;
+    $("close").disabled = false;
+    resize();
+  }
+}
+$("dialog").oncancel = (e) => {
+  if (exporting) e.preventDefault();
+};
+$("glb").onclick = () => work(async () => save("effect.glb", await glb(d)));
+async function raster(sheet) {
+  const side = +$("pixels").value,
+    frames = sheet ? sceneModel.stats.frames : 1,
+    cols = Math.ceil(Math.sqrt(frames)),
+    rows = Math.ceil(frames / cols);
+  if (
+    cols * rows * side * side > 33554432 ||
+    Math.max(cols, rows) * side > 8192
+  )
+    throw Error(
+      "Use a smaller size or fewer frames (32 MP / 8192 px maximum).",
+    );
+  const out = el("canvas");
+  out.width = cols * side;
+  out.height = rows * side;
+  const ctx = out.getContext("2d"),
+    bg = scene.background,
+    show = grid.visible;
+  const square = camera.clone();
+  square.aspect = 1;
+  square.updateProjectionMatrix();
+  try {
+    renderer.setPixelRatio(1);
+    renderer.setSize(side, side, false);
+    scene.background = null;
+    renderer.setClearColor(0x000000, 0);
+    grid.visible = false;
+    for (let i = 0; i < frames; i++) {
+      sceneModel.pose(sheet ? i / frames : u);
+      renderer.render(scene, square);
+      ctx.drawImage(canvas, (i % cols) * side, Math.floor(i / cols) * side);
+      if (i % 6 === 0) {
+        $("progress").textContent = i + 1 + " / " + frames;
+        await new Promise((r) => setTimeout(r, 0));
+      }
+    }
+    const blob = await new Promise((resolve) =>
+      out.toBlob(resolve, "image/png"),
+    );
+    if (!blob) throw Error("PNG encode failed");
+    save(sheet ? "sheet.png" : "frame.png", blob);
+  } finally {
+    scene.background = bg;
+    grid.visible = show;
+    sceneModel.pose(u);
+  }
+}
+$("still").onclick = () => work(() => raster(false));
+$("atlas").onclick = () => work(() => raster(true));
+function tick(time) {
+  requestAnimationFrame(tick);
+  const dt = Math.min(0.1, (time - prevTime) / 1000);
+  prevTime = time;
+  if (exporting || !canvas.clientWidth) return;
+  if (playing) u = (u + dt / d.duration) % 1;
+  orbit.update();
+  sceneModel.pose(u);
+  composer.render();
+  $("scrub").value = 1000 * u;
+  $("clock").textContent =
+    (d.duration * u).toFixed(2) + " / " + d.duration.toFixed(2) + " s";
+  $("play").textContent = playing ? "Ⅱ" : "▶";
+  $("tracks").style.setProperty("--time", 100 * u + "%");
+}
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && e.target.tagName === "INPUT") e.target.blur();
+});
+replace(d);
+requestAnimationFrame(tick);
+window.effectIO = {
+  get: () => d,
+  put: (value) => {
+    validate(value);
+    if (!replace(value)) throw Error("Load failed");
+  },
+  pose: (v) => {
+    playing = false;
+    u = v;
+  },
+};
+
+import { bake } from "./bake.mjs";
+$("bake").onclick = () => work(() => save("effect-unity.json", bake(d)));

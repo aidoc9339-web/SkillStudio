@@ -1,0 +1,11 @@
+---
+name: skillflare3d
+description: Create, revise and validate procedural animated 3D combat effects, spell meshes, Unity clips and GLB files from effect recipes or SkillForgeAI data. Use for 3D VFX authoring and transform inspection.
+---
+
+Run Node 20+ with cli.js in this skill folder. Resolve file paths before changing directory.
+
+1. Run `node cli.js preset 0` (indices 0–11) or `node cli.js derive catalog.json skillId`. Save stdout as UTF-8 JSON. See examples/input.json. Edit enabled layers, normalized start/end, colors and counts. Use a fixed seed.
+2. Run `node cli.js validate recipe.json` then `node cli.js sample recipe.json 0.2` at relevant seconds. Check cast timing and overlap with gameplay data separately.
+3. Run `node cli.js build recipe.json new-folder` with a fresh output directory. Deliver effect.glb, effect-unity.json and editable effect.json. Report duration, node count and any limits.
+4. For PNG, open the standalone SkillFlare3D index.html, load the recipe, check framing and export the sheet. Bloom and engine blending need separate setup. Do not claim engine playback from file checks.

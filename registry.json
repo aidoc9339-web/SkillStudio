@@ -23,7 +23,12 @@
     "ko": "스킬 설계",
     "group": 0
   },
-  { "p": "SkillCombo", "title": "SkillCombo", "ko": "무한 연계", "group": 1 },
+  {
+    "p": "SkillCombo",
+    "title": "SkillCombo",
+    "ko": "무한 연계",
+    "group": 1
+  },
   {
     "p": "SkillEvolution",
     "title": "SkillEvolution",
@@ -107,5 +112,11 @@
     "title": "SkillRegression",
     "ko": "변경 전후 회귀 검사",
     "group": 3
+  },
+  {
+    "p": "SkillFlare3D",
+    "title": "SkillFlare 3D",
+    "ko": "3D 이펙트 제작",
+    "group": 0
   }
 ]

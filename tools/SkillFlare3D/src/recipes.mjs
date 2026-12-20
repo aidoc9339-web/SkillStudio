@@ -1,0 +1,307 @@
+export const shapes = [
+  "seal",
+  "nova",
+  "shards",
+  "helix",
+  "slash",
+  "orbit",
+  "beam",
+  "lightning",
+  "aegis",
+  "core",
+  "comet",
+  "embers",
+];
+export const names = [
+  "각인",
+  "충격파",
+  "결정 파편",
+  "나선",
+  "참격",
+  "궤도",
+  "광선",
+  "번개",
+  "보호막",
+  "중심핵",
+  "혜성",
+  "불티",
+];
+const teal = "#35e8ff",
+  gold = "#ffb534",
+  purple = "#9974ff",
+  mint = "#57ffb0",
+  flame = "#ff582d",
+  rose = "#ff5099",
+  white = "#eafaff";
+export function layer(type, patch = {}) {
+  return {
+    type,
+    color: teal,
+    count: {
+      seal: 1,
+      nova: 3,
+      shards: 18,
+      helix: 3,
+      slash: 2,
+      orbit: 12,
+      beam: 3,
+      lightning: 4,
+      aegis: 1,
+      core: 1,
+      comet: 4,
+      embers: 56,
+    }[type],
+    size: 1,
+    height: 0,
+    tilt: 0,
+    yaw: 0,
+    spin: 0.5,
+    start: 0,
+    end: 1,
+    enabled: true,
+    ...patch,
+  };
+}
+const L = (type, color, size, patch) => layer(type, { color, size, ...patch });
+export const presets = [
+  [
+    "Astral Bloom",
+    "성운 개화",
+    [
+      L("seal", teal, 1, { spin: 0.18 }),
+      L("helix", purple, 1.05),
+      L("orbit", teal, 1, { tilt: 23 }),
+      L("shards", teal, 0.95, { count: 15 }),
+      L("core", white, 0.8, { height: 1.35 }),
+      L("embers", purple, 1.05),
+    ],
+  ],
+  [
+    "Emberfall",
+    "화염 낙하",
+    [
+      L("seal", flame, 1.05),
+      L("comet", gold, 1, { count: 6 }),
+      L("nova", flame, 1.18, { start: 0.18 }),
+      L("embers", gold, 1.35),
+      L("core", gold, 1.3, { start: 0.25 }),
+    ],
+  ],
+  [
+    "Moon Sever",
+    "월광 참격",
+    [
+      L("slash", teal, 1.25, { tilt: 26 }),
+      L("slash", white, 1.12, { tilt: -35, count: 1, spin: -0.7 }),
+      L("embers", teal, 0.85),
+      L("nova", purple, 0.95),
+    ],
+  ],
+  [
+    "Thorn Citadel",
+    "가시 성채",
+    [
+      L("seal", mint, 0.94),
+      L("shards", mint, 1.15, { count: 24 }),
+      L("shards", gold, 0.58, { count: 8 }),
+      L("helix", mint, 0.72),
+      L("embers", white, 0.84),
+    ],
+  ],
+  [
+    "Storm Gate",
+    "폭풍 관문",
+    [
+      L("seal", purple, 1),
+      L("lightning", teal, 1.15, { count: 6 }),
+      L("core", white, 0.75, { height: 0.75 }),
+      L("nova", teal, 1),
+      L("embers", purple, 1),
+    ],
+  ],
+  [
+    "Solar Lance",
+    "태양의 창",
+    [
+      L("beam", gold, 1.1, { tilt: 54 }),
+      L("seal", gold, 0.64, { tilt: 54, height: 1.1 }),
+      L("orbit", flame, 0.72, { tilt: 54 }),
+      L("embers", white, 0.7),
+    ],
+  ],
+  [
+    "Verdant Ward",
+    "신록 수호",
+    [
+      L("aegis", mint, 1),
+      L("seal", mint, 0.95),
+      L("orbit", gold, 1.04, { tilt: 35 }),
+      L("embers", mint, 1),
+    ],
+  ],
+  [
+    "Violet Rift",
+    "보랏빛 균열",
+    [
+      L("seal", purple, 0.94, { tilt: 79, height: 1.75 }),
+      L("helix", rose, 1, { tilt: 70 }),
+      L("core", purple, 1.6, { height: 1.4 }),
+      L("embers", rose, 1.2),
+    ],
+  ],
+  [
+    "Dawn Spiral",
+    "여명 나선",
+    [
+      L("helix", gold, 1.25, { count: 4 }),
+      L("helix", rose, 0.78, { spin: -1 }),
+      L("core", white, 0.7, { height: 2.4 }),
+      L("nova", rose, 1.1),
+    ],
+  ],
+  [
+    "Frost Crown",
+    "서리 왕관",
+    [
+      L("seal", white, 0.85),
+      L("shards", teal, 1.15, { count: 10 }),
+      L("aegis", teal, 0.72),
+      L("embers", white, 1.2),
+    ],
+  ],
+  [
+    "Binary Stars",
+    "쌍성 궤도",
+    [
+      L("orbit", gold, 1.05, { tilt: 48 }),
+      L("orbit", teal, 1.05, { tilt: -48, spin: -0.5 }),
+      L("core", white, 1.4, { height: 1.5 }),
+      L("embers", teal, 0.95),
+    ],
+  ],
+  [
+    "Wildfire",
+    "들불",
+    [
+      L("nova", flame, 1.25, { count: 4 }),
+      L("slash", gold, 0.9, { count: 3 }),
+      L("shards", flame, 0.92),
+      L("embers", gold, 1.35, { count: 80 }),
+    ],
+  ],
+];
+export function preset(i = 0) {
+  const [name, , layers] = presets[i];
+  return {
+    version: 1,
+    name,
+    duration: 2.4,
+    fps: 24,
+    seed: 73 + i,
+    bloom: 1.05,
+    layers: structuredClone(layers),
+  };
+}
+function ok(v, k) {
+  if (!v) throw Error("Invalid " + k);
+}
+function keys(obj, list) {
+  ok(
+    obj &&
+      typeof obj === "object" &&
+      Object.keys(obj).every((k) => list.includes(k)),
+    "fields",
+  );
+}
+export const ranges = {
+  size: [0.05, 4],
+  count: [1, 128],
+  height: [-6, 6],
+  tilt: [-180, 180],
+  yaw: [-180, 180],
+  spin: [-4, 4],
+  start: [0, 0.99],
+  end: [0.01, 1],
+};
+export function validate(d) {
+  keys(d, ["version", "name", "duration", "fps", "seed", "bloom", "layers"]);
+  ok(
+    d.version === 1 &&
+      typeof d.name === "string" &&
+      d.name.trim().length > 0 &&
+      d.name.length <= 80,
+    "v1 name",
+  );
+  ok(
+    Number.isFinite(d.duration) && d.duration >= 0.25 && d.duration <= 10,
+    "duration 0.25–10",
+  );
+  ok(Number.isInteger(d.fps) && d.fps >= 6 && d.fps <= 60, "fps 6–60");
+  ok(Number.isInteger(d.seed) && d.seed >= 0 && d.seed < 2147483648, "seed");
+  ok(Number.isFinite(d.bloom) && d.bloom >= 0 && d.bloom <= 3, "bloom");
+  ok(
+    Array.isArray(d.layers) && d.layers.length >= 1 && d.layers.length <= 16,
+    "layers 1–16",
+  );
+  let nodes = 0;
+  for (const [i, l] of d.layers.entries()) {
+    keys(l, ["type", "color", "enabled", ...Object.keys(ranges)]);
+    ok(
+      shapes.includes(l.type) && typeof l.enabled === "boolean",
+      "layer " + i + " type",
+    );
+    ok(
+      typeof l.color === "string" && /^#[0-9a-f]{6}$/i.test(l.color),
+      "layer " + i + " color",
+    );
+    for (const [k, [min, max]] of Object.entries(ranges))
+      ok(
+        Number.isFinite(l[k]) && l[k] >= min && l[k] <= max,
+        "layer " + i + " " + k,
+      );
+    ok(
+      l.start < l.end && Number.isInteger(l.count),
+      "layer " + i + " time or count",
+    );
+    ok(
+      l.count <=
+        (["embers", "shards"].includes(l.type)
+          ? 128
+          : ["seal", "aegis", "core"].includes(l.type)
+            ? 4
+            : 32),
+      "layer " + i + " count",
+    );
+    if (l.enabled) nodes += l.count;
+  }
+  ok(nodes >= 1 && nodes <= 400, "enabled instances 1–400");
+  return {
+    name: d.name,
+    layers: d.layers.length,
+    nodes,
+    frames: Math.ceil(d.duration * d.fps),
+    duration: d.duration,
+  };
+}
+export function fromForge(catalog, id) {
+  const item = catalog?.skills?.find((s) => s.id === id);
+  ok(item, "skill ID");
+  const map = {
+    slash: 2,
+    blade: 2,
+    nova: 0,
+    fire: 1,
+    bolt: 4,
+    heal: 6,
+    shield: 6,
+    comet: 1,
+    star: 10,
+    void: 7,
+  };
+  const d = preset(map[item.effect] ?? 0);
+  d.name = item.name;
+  d.layers[0].color = item.color;
+  d.duration = Math.max(0.25, Math.min(10, item.endMs / 1000));
+  validate(d);
+  return d;
+}

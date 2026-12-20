@@ -1,0 +1,97 @@
+<!doctype html>
+<html data-studio="SkillFlare3D" lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SkillFlare 3D</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <svg
+        width="35"
+        height="35"
+        viewBox="0 0 40 40"
+        fill="none"
+        stroke-width="2.2"
+        stroke="#71eadd"
+      >
+        <path
+          d="m20 2 16 9v18l-16 9L4 29V11ZM4 11l16 10 16-10M20 21v17M12 7l16 10v17"
+        /></svg
+      ><b>SkillFlare <em>3D</em></b
+      ><small>STUDIO / 1.0</small><button id="lang" class="push"></button
+      ><button id="load"></button><button id="undo"></button
+      ><button id="save">JSON ↓</button
+      ><button id="export" class="primary"></button>
+    </header>
+    <main>
+      <aside>
+        <div class="line">
+          <strong id="catalog"></strong><small class="push">12</small>
+        </div>
+        <div id="presets"></div>
+        <p id="presetTip"></p>
+      </aside>
+      <section>
+        <div class="line">
+          <h1 id="title"></h1>
+          <button id="fit" class="push"></button><button id="top"></button
+          ><button id="grid"></button>
+        </div>
+        <div id="stage">
+          <canvas id="view"></canvas><label id="overlay">PERSPECTIVE</label
+          ><small id="counter"></small>
+        </div>
+        <div id="message" role="status"></div>
+        <div class="line transport">
+          <button id="play" class="primary">Ⅱ</button
+          ><button id="prev">◀</button><button id="next">▶</button
+          ><input
+            type="range"
+            id="scrub"
+            value="450"
+            min="0"
+            max="1000"
+          /><output id="clock"></output>
+        </div>
+        <div class="line stack">
+          <strong id="layers"></strong><button class="push" id="clone"></button
+          ><button id="plus"></button><button id="remove">−</button>
+        </div>
+        <div id="tracks"></div>
+      </section>
+      <aside>
+        <div class="line">
+          <strong id="props"></strong><small class="push" id="active"></small>
+        </div>
+        <div class="form" id="fields"></div>
+        <hr />
+        <strong id="clip"></strong>
+        <div class="form" id="global"></div>
+        <p id="tip"></p>
+      </aside>
+    </main>
+    <dialog id="dialog">
+      <div class="line">
+        <h2 id="heading"></h2>
+        <button id="close" class="push">×</button>
+      </div>
+      <p id="note"></p>
+      <button id="glb" class="primary">GLB · Animated mesh ↓</button>
+      <button id="bake">Unity JSON ↓</button>
+      <hr />
+      <div class="line">
+        <select id="pixels">
+          <option>256</option>
+          <option>512</option>
+          <option>1024</option></select
+        ><span>px</span><button id="still"></button><button id="atlas"></button>
+      </div>
+      <p id="details"></p>
+      <output id="progress"></output>
+    </dialog>
+    <script src="viewer.js"></script>
+    <script src="../../bridge.js"></script>
+  </body>
+</html>

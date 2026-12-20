@@ -41,3 +41,10 @@ test("guarded exports", () => {
   ]);
   a.equal(r.status, 2);
 });
+
+test("3D selected skill and recipe validation", () => {
+  const d = api.derive(catalog, "arc").inputs.SkillFlare3D;
+  a.equal(d.name, catalog.skills.find((x) => x.id === "arc").name);
+  a.ok(api.check("SkillFlare3D", d).nodes > 0);
+  a.throws(() => api.check("SkillFlare3D", { ...d, layers: [] }));
+});

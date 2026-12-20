@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "name": "Astral Bloom",
+  "duration": 2.4,
+  "fps": 24,
+  "seed": 73,
+  "bloom": 1.05,
+  "layers": [
+    {
+      "type": "seal",
+      "color": "#35e8ff",
+      "count": 1,
+      "size": 1,
+      "height": 0,
+      "tilt": 0,
+      "yaw": 0,
+      "spin": 0.18,
+      "start": 0,
+      "end": 1,
+      "enabled": true
+    },
+    {
+      "type": "helix",
+      "color": "#9974ff",
+      "count": 3,
+      "size": 1.05,
+      "height": 0,
+      "tilt": 0,
+      "yaw": 0,
+      "spin": 0.5,
+      "start": 0,
+      "end": 1,
+      "enabled": true
+    },
+    {
+      "type": "orbit",
+      "color": "#35e8ff",
+      "count": 12,
+      "size": 1,
+      "height": 0,
+      "tilt": 23,
+      "yaw": 0,
+      "spin": 0.5,
+      "start": 0,
+      "end": 1,
+      "enabled": true
+    },
+    {
+      "type": "shards",
+      "color": "#35e8ff",
+      "count": 15,
+      "size": 0.95,
+      "height": 0,
+      "tilt": 0,
+      "yaw": 0,
+      "spin": 0.5,
+      "start": 0,
+      "end": 1,
+      "enabled": true
+    },
+    {
+      "type": "core",
+      "color": "#eafaff",
+      "count": 1,
+      "size": 0.8,
+      "height": 1.35,
+      "tilt": 0,
+      "yaw": 0,
+      "spin": 0.5,
+      "start": 0,
+      "end": 1,
+      "enabled": true
+    },
+    {
+      "type": "embers",
+      "color": "#9974ff",
+      "count": 56,
+      "size": 1.05,
+      "height": 0,
+      "tilt": 0,
+      "yaw": 0,
+      "spin": 0.5,
+      "start": 0,
+      "end": 1,
+      "enabled": true
+    }
+  ]
+}

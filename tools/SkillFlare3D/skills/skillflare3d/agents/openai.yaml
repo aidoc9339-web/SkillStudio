@@ -1,0 +1,4 @@
+interface:
+  display_name: "SkillFlare 3D"
+  short_description: "Create procedural animated 3D spell VFX and export GLB"
+  default_prompt: "Use $skillflare3d to design and validate an original animated skill effect."

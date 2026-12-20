@@ -15,7 +15,9 @@ function exportFiles(files, folder) {
     fs.mkdirSync(path.dirname(p), { recursive: true });
     fs.writeFileSync(
       p,
-      typeof value === "string" ? value : JSON.stringify(value, null, 2) + "\n",
+      Buffer.isBuffer(value) || typeof value === "string"
+        ? value
+        : JSON.stringify(value, null, 2) + "\n",
       { flag: "wx" },
     );
   }
@@ -96,7 +98,7 @@ function mcp() {
             ? params.protocolVersion
             : "2025-11-25",
           capabilities: { tools: {} },
-          serverInfo: { name: "skillstudio", version: "1.0.0" },
+          serverInfo: { name: "skillstudio", version: "1.1.0" },
         });
       if (method === "ping") return reply({});
       if (method === "tools/list")
@@ -122,38 +124,48 @@ function mcp() {
       send({ id, error: { code: -32601, message: "Unknown method or tool" } });
     });
 }
-const [cmd, a, b, c] = process.argv.slice(2);
-try {
-  if (cmd === "mcp") mcp();
-  else if (cmd === "list") print(api.registry);
-  else if (cmd === "derive") {
-    const data = parse(a),
-      catalog = data.inputs?.SkillForgeAI || data;
-    const { inputs, skipped, assumptions } = api.derive(
-      catalog,
-      b,
-      c ? parse(c) : undefined,
-    );
-    print({ version: 1, name: "Derived", inputs, skipped, assumptions });
-  } else if (cmd === "run") print(api.check(a, parse(b)));
-  else if (cmd === "batch") {
-    const r = api.batch(parse(a));
-    print(r);
-    if (b === "--strict" && r.review) process.exitCode = 1;
-  } else if (cmd === "build") {
-    const project = api.validate(parse(a)),
-      files = { "project.json": project, "report.json": api.batch(project) };
-    for (const [p, d] of Object.entries(project.inputs))
-      for (const [f, value] of Object.entries(api.compile(p, d)))
-        files[p + "/" + f] = value;
-    print(exportFiles(files, b));
-  } else {
-    console.log(
-      "list | derive catalog [id] [baseline] | batch project [--strict] | run Tool input | build project new-folder | mcp",
-    );
-    if (cmd !== "--help") process.exitCode = 2;
+async function main() {
+  const [cmd, a, b, c] = process.argv.slice(2);
+  try {
+    if (cmd === "mcp") mcp();
+    else if (cmd === "list") print(api.registry);
+    else if (cmd === "derive") {
+      const data = parse(a),
+        catalog = data.inputs?.SkillForgeAI || data;
+      const { inputs, skipped, assumptions } = api.derive(
+        catalog,
+        b,
+        c ? parse(c) : undefined,
+      );
+      print({ version: 1, name: "Derived", inputs, skipped, assumptions });
+    } else if (cmd === "run") print(api.check(a, parse(b)));
+    else if (cmd === "batch") {
+      const r = api.batch(parse(a));
+      print(r);
+      if (b === "--strict" && r.review) process.exitCode = 1;
+    } else if (cmd === "build") {
+      const project = api.validate(parse(a)),
+        files = { "project.json": project, "report.json": api.batch(project) };
+      for (const [p, d] of Object.entries(project.inputs))
+        for (const [f, value] of Object.entries(api.compile(p, d)))
+          files[p + "/" + f] = value;
+      if (project.inputs.SkillFlare3D) {
+        const api3 = require("./tools/SkillFlare3D/core.cjs"),
+          recipe = project.inputs.SkillFlare3D;
+        files["SkillFlare3D/effect.glb"] = Buffer.from(await api3.glb(recipe));
+        files["SkillFlare3D/effect-unity.json"] = api3.bake(recipe);
+        files["SkillFlare3D/effect.json"] = recipe;
+      }
+      print(exportFiles(files, b));
+    } else {
+      console.log(
+        "list | derive catalog [id] [baseline] | batch project [--strict] | run Tool input | build project new-folder | mcp",
+      );
+      if (cmd !== "--help") process.exitCode = 2;
+    }
+  } catch (e) {
+    print({ error: e.message });
+    process.exitCode = 2;
   }
-} catch (e) {
-  print({ error: e.message });
-  process.exitCode = 2;
 }
+main();
