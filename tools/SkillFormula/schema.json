@@ -1,0 +1,75 @@
+{
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "expression": {
+      "type": "string",
+      "maxLength": 500,
+      "pattern": "\\S"
+    },
+    "axis": {
+      "type": "string",
+      "maxLength": 500,
+      "pattern": "\\S"
+    },
+    "start": {
+      "type": "number",
+      "minimum": -1000000000,
+      "maximum": 1000000000
+    },
+    "end": {
+      "type": "number",
+      "minimum": -1000000000,
+      "maximum": 1000000000
+    },
+    "step": {
+      "type": "number",
+      "minimum": 1e-7,
+      "maximum": 1000000000
+    },
+    "expected": {
+      "enum": ["increasing", "decreasing", "any"]
+    },
+    "maxJump": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000000000
+    },
+    "variables": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 500,
+            "pattern": "^[A-Za-z_][a-zA-Z0-9_-]{0,63}$"
+          },
+          "value": {
+            "type": "number",
+            "minimum": -1000000000,
+            "maximum": 1000000000
+          }
+        },
+        "required": ["name", "value"],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 500
+    }
+  },
+  "required": [
+    "version",
+    "expression",
+    "axis",
+    "start",
+    "end",
+    "step",
+    "expected",
+    "maxJump",
+    "variables"
+  ],
+  "additionalProperties": false
+}

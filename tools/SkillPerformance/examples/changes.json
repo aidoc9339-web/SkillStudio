@@ -1,0 +1,7 @@
+[
+  {
+    "path": ["targetFps"],
+    "before": 60,
+    "after": 30
+  }
+]

@@ -1,0 +1,123 @@
+{
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "durationMs": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 600000
+    },
+    "hp": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 1000000000
+    },
+    "enemyHp": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 1000000000
+    },
+    "definitions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 500,
+            "pattern": "^[A-Za-z_][a-zA-Z0-9_-]{0,63}$"
+          },
+          "kind": {
+            "enum": [
+              "dot",
+              "boost",
+              "resist",
+              "reflect",
+              "immune",
+              "stun",
+              "silence"
+            ]
+          },
+          "power": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000000000
+          },
+          "durationMs": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 600000
+          },
+          "tickMs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000000
+          },
+          "cap": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000
+          },
+          "policy": {
+            "enum": ["ignore", "stack", "refresh"]
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "power",
+          "durationMs",
+          "tickMs",
+          "cap",
+          "policy"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 500
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "ms": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000000
+          },
+          "action": {
+            "enum": ["apply", "cleanse", "attack", "heal"]
+          },
+          "status": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "target": {
+            "enum": ["A", "B"]
+          },
+          "amount": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000000000
+          }
+        },
+        "required": ["ms", "action", "status", "target", "amount"],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 20000
+    }
+  },
+  "required": [
+    "version",
+    "durationMs",
+    "hp",
+    "enemyHp",
+    "definitions",
+    "events"
+  ],
+  "additionalProperties": false
+}

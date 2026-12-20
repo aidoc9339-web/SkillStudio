@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "tolerancePct": 10,
+  "before": [
+    {
+      "id": "flare",
+      "name": "Solar Pulse",
+      "damage": 240,
+      "mana": 12,
+      "cooldownMs": 1500,
+      "hits": 1
+    },
+    {
+      "id": "bolt",
+      "name": "Storm Arc",
+      "damage": 85,
+      "mana": 9,
+      "cooldownMs": 1200,
+      "hits": 3
+    },
+    {
+      "id": "frost",
+      "name": "Frost Veil",
+      "damage": 160,
+      "mana": 8,
+      "cooldownMs": 2000,
+      "hits": 2
+    },
+    {
+      "id": "nova",
+      "name": "Nightfall",
+      "damage": 580,
+      "mana": 30,
+      "cooldownMs": 4000,
+      "hits": 1
+    }
+  ],
+  "after": [
+    {
+      "id": "flare",
+      "name": "Solar Pulse",
+      "damage": 175,
+      "mana": 12,
+      "cooldownMs": 1500,
+      "hits": 1
+    },
+    {
+      "id": "bolt",
+      "name": "Storm Arc",
+      "damage": 85,
+      "mana": 16,
+      "cooldownMs": 1200,
+      "hits": 3
+    },
+    {
+      "id": "frost",
+      "name": "Frost Veil",
+      "damage": 160,
+      "mana": 8,
+      "cooldownMs": 2000,
+      "hits": 2
+    },
+    {
+      "id": "newstar",
+      "name": "Starfall",
+      "damage": 580,
+      "mana": 30,
+      "cooldownMs": 4000,
+      "hits": 1
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>SkillStudio</title
+  ><link rel="stylesheet" href="style.css" />
+  <header>
+    <button id="toggle" title="Menu">☰</button
+    ><b
+      ><svg viewBox="0 0 32 32" width="30" height="30">
+        <path d="M2 11 16 3l14 8-14 8z" fill="#81f3cf" />
+        <path
+          d="m3 17 13 7 13-7M3 23l13 7 13-7"
+          fill="none"
+          stroke="#81f3cf"
+          stroke-width="2.4"
+        /></svg
+      >SkillStudio</b
+    ><input id="name" aria-label="Project" maxlength="72" /><button
+      id="lang"
+      class="push"
+    ></button
+    ><button id="load"></button><button id="save" class="green"></button>
+  </header>
+  <div id="shell">
+    <aside>
+      <button id="home"></button><input id="search" type="search" />
+      <div id="tools"></div>
+    </aside>
+    <main>
+      <div class="line bar">
+        <strong id="where"></strong><button id="take" class="push"></button
+        ><button id="send"></button><button id="inspect"></button
+        ><button id="bake" hidden></button>
+      </div>
+      <div id="message" role="status" hidden></div>
+      <div id="homePanel">
+        <div class="banner">
+          <div>
+            <small>SKILLSTUDIO / 01</small>
+            <h1 id="intro"></h1>
+            <p id="desc"></p>
+            <button id="begin" class="green"></button
+            ><button id="flow"></button>
+          </div>
+          <canvas width="520" height="360"></canvas>
+        </div>
+        <div class="line sub">
+          <h2 id="included"></h2>
+          <button id="new" class="push"></button><button id="restore"></button>
+        </div>
+        <div id="summary"></div>
+        <div id="note"></div>
+      </div>
+      <div id="panels"></div>
+    </main>
+  </div>
+  <dialog>
+    <div class="line">
+      <h2 id="heading"></h2>
+      <button class="push" id="close">×</button>
+    </div>
+    <div id="body"></div>
+    <div id="actions" class="line"></div>
+  </dialog>
+  <script src="studio.bundle.js"></script>
+  <script src="app.js"></script>
+</html>

@@ -1,0 +1,88 @@
+{
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "mode": {
+      "enum": [
+        "overlay",
+        "difference"
+      ]
+    },
+    "columns": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 500
+    },
+    "rows": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 500
+    },
+    "frames": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4096
+    },
+    "threshold": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 255
+    },
+    "screenLimit": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "focusLimit": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "focus": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "y": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "w": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "h": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "w",
+        "h"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "version",
+    "mode",
+    "columns",
+    "rows",
+    "frames",
+    "threshold",
+    "screenLimit",
+    "focusLimit",
+    "focus"
+  ],
+  "additionalProperties": false
+}

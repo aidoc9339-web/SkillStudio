@@ -1,0 +1,10 @@
+{
+  "width": 2,
+  "fusion": true,
+  "skills": [
+    { "id": "sol", "name": "Solar Pulse" },
+    { "id": "arc", "name": "Arc Step" },
+    { "id": "veil", "name": "Void Crown" },
+    { "id": "blade", "name": "Moon Edge" }
+  ]
+}

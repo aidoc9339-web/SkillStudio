@@ -1,0 +1,4 @@
+interface:
+  display_name: "SkillStudio"
+  short_description: "Control the game skill toolbox and check shared projects"
+  default_prompt: "Use $skillstudio to validate my project and explain findings across skill tools."

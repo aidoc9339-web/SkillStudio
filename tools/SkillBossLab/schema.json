@@ -1,0 +1,126 @@
+{
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "width": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 80
+    },
+    "height": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 80
+    },
+    "startX": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000
+    },
+    "startY": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000
+    },
+    "stepMs": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10000
+    },
+    "speed": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10000
+    },
+    "steps": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 300
+    },
+    "radius": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000000000
+    },
+    "hazards": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "shape": {
+            "enum": ["circle", "cone", "beam", "projectile", "homing"]
+          },
+          "x": {
+            "type": "number",
+            "minimum": -1000000000000,
+            "maximum": 1000000000000
+          },
+          "y": {
+            "type": "number",
+            "minimum": -1000000000000,
+            "maximum": 1000000000000
+          },
+          "size": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000000000
+          },
+          "angle": {
+            "type": "number",
+            "minimum": -360,
+            "maximum": 360
+          },
+          "spread": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 360
+          },
+          "warningMs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000000
+          },
+          "startMs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000000
+          },
+          "endMs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000000
+          }
+        },
+        "required": [
+          "shape",
+          "x",
+          "y",
+          "size",
+          "angle",
+          "spread",
+          "warningMs",
+          "startMs",
+          "endMs"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 500
+    }
+  },
+  "required": [
+    "version",
+    "width",
+    "height",
+    "startX",
+    "startY",
+    "stepMs",
+    "speed",
+    "steps",
+    "radius",
+    "hazards"
+  ],
+  "additionalProperties": false
+}

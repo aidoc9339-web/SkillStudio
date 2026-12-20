@@ -1,0 +1,111 @@
+[
+  {
+    "p": "SkillFlare",
+    "title": "SkillFlare",
+    "ko": "2D 이펙트 제작",
+    "group": 0
+  },
+  {
+    "p": "SkillJudge",
+    "title": "SkillJudge",
+    "ko": "피격 판정 검증",
+    "group": 1
+  },
+  {
+    "p": "SkillBalanceLab",
+    "title": "SkillBalance Lab",
+    "ko": "전투 밸런스",
+    "group": 2
+  },
+  {
+    "p": "SkillForgeAI",
+    "title": "SkillForge AI",
+    "ko": "스킬 설계",
+    "group": 0
+  },
+  { "p": "SkillCombo", "title": "SkillCombo", "ko": "무한 연계", "group": 1 },
+  {
+    "p": "SkillEvolution",
+    "title": "SkillEvolution",
+    "ko": "스킬 진화",
+    "group": 0
+  },
+  {
+    "p": "SkillReadability",
+    "title": "SkillReadability",
+    "ko": "화면 가림",
+    "group": 3
+  },
+  {
+    "p": "SkillTrace",
+    "title": "SkillTrace",
+    "ko": "전투 로그 추적",
+    "group": 1
+  },
+  {
+    "p": "SkillStatusLab",
+    "title": "SkillStatus Lab",
+    "ko": "상태이상 실험실",
+    "group": 1
+  },
+  {
+    "p": "SkillTest",
+    "title": "SkillTest",
+    "ko": "스킬 테스트 생성기",
+    "group": 1
+  },
+  {
+    "p": "SkillTooltipAI",
+    "title": "SkillTooltip AI",
+    "ko": "스킬 설명 검수",
+    "group": 0
+  },
+  {
+    "p": "SkillTimeline",
+    "title": "SkillTimeline",
+    "ko": "스킬 타임라인",
+    "group": 0
+  },
+  {
+    "p": "SkillSynergy",
+    "title": "SkillSynergy",
+    "ko": "시너지 탐색",
+    "group": 2
+  },
+  {
+    "p": "SkillBossLab",
+    "title": "SkillBoss Lab",
+    "ko": "보스 회피 경로",
+    "group": 1
+  },
+  {
+    "p": "SkillPerformance",
+    "title": "SkillPerformance",
+    "ko": "이펙트 성능 분석",
+    "group": 3
+  },
+  {
+    "p": "SkillFormula",
+    "title": "SkillFormula",
+    "ko": "피해 공식 검증",
+    "group": 2
+  },
+  {
+    "p": "SkillMigration",
+    "title": "SkillMigration",
+    "ko": "엔진 데이터 변환",
+    "group": 3
+  },
+  {
+    "p": "SkillAudio",
+    "title": "SkillAudio",
+    "ko": "효과음 믹스 검사",
+    "group": 3
+  },
+  {
+    "p": "SkillRegression",
+    "title": "SkillRegression",
+    "ko": "변경 전후 회귀 검사",
+    "group": 3
+  }
+]

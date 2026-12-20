@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "source": "unity",
+  "target": "unreal",
+  "pixelsPerMeter": 100,
+  "skills": [
+    {
+      "id": "flare",
+      "name": "Solar Pulse",
+      "x": 2,
+      "y": 1.25,
+      "z": 0,
+      "radius": 1.5,
+      "cooldown": 1.5,
+      "damage": 240,
+      "mana": 12,
+      "hits": 1
+    },
+    {
+      "id": "bolt",
+      "name": "Storm Arc",
+      "x": 3,
+      "y": 1.25,
+      "z": 0,
+      "radius": 1.5,
+      "cooldown": 1.2,
+      "damage": 85,
+      "mana": 9,
+      "hits": 3
+    },
+    {
+      "id": "frost",
+      "name": "Frost Veil",
+      "x": 4,
+      "y": 1.25,
+      "z": 0,
+      "radius": 1.5,
+      "cooldown": 2,
+      "damage": 160,
+      "mana": 8,
+      "hits": 2
+    },
+    {
+      "id": "nova",
+      "name": "Nightfall",
+      "x": 5,
+      "y": 1.25,
+      "z": 0,
+      "radius": 1.5,
+      "cooldown": 4,
+      "damage": 580,
+      "mana": 30,
+      "hits": 1
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+const demo = {
+  version: 1,
+  tolerancePct: 10,
+  before: [
+    {
+      id: "flare",
+      name: "Solar Pulse",
+      damage: 240,
+      mana: 12,
+      cooldownMs: 1500,
+      hits: 1,
+    },
+    {
+      id: "bolt",
+      name: "Storm Arc",
+      damage: 85,
+      mana: 9,
+      cooldownMs: 1200,
+      hits: 3,
+    },
+    {
+      id: "frost",
+      name: "Frost Veil",
+      damage: 160,
+      mana: 8,
+      cooldownMs: 2000,
+      hits: 2,
+    },
+    {
+      id: "nova",
+      name: "Nightfall",
+      damage: 580,
+      mana: 30,
+      cooldownMs: 4000,
+      hits: 1,
+    },
+  ],
+  after: [
+    {
+      id: "flare",
+      name: "Solar Pulse",
+      damage: 175,
+      mana: 12,
+      cooldownMs: 1500,
+      hits: 1,
+    },
+    {
+      id: "bolt",
+      name: "Storm Arc",
+      damage: 85,
+      mana: 16,
+      cooldownMs: 1200,
+      hits: 3,
+    },
+    {
+      id: "frost",
+      name: "Frost Veil",
+      damage: 160,
+      mana: 8,
+      cooldownMs: 2000,
+      hits: 2,
+    },
+    {
+      id: "newstar",
+      name: "Starfall",
+      damage: 580,
+      mana: 30,
+      cooldownMs: 4000,
+      hits: 1,
+    },
+  ],
+};
+const meta = {
+  i: 11,
+  p: "SkillRegression",
+  title: "SkillRegression",
+  info: [
+    "변경 전후 회귀 검사",
+    "Compare skill snapshots, detect removals and flag numeric regressions for CI",
+    "Baseline → candidate",
+    "변하지 않는 ID로 이전 버전과 새 버전을 비교합니다. 삭제·비용 증가·성능 저하와 허용 범위를 넘은 변화를 표시합니다.",
+  ],
+};

@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "voiceLimit": 3,
+  "ceilingDb": -1,
+  "cues": [
+    {
+      "id": "strike",
+      "ms": 0,
+      "durationMs": 350,
+      "gainDb": -6,
+      "peakDb": -2,
+      "pan": 0
+    },
+    {
+      "id": "wind",
+      "ms": 35,
+      "durationMs": 500,
+      "gainDb": -8,
+      "peakDb": -2,
+      "pan": -0.5
+    },
+    {
+      "id": "spark",
+      "ms": 80,
+      "durationMs": 400,
+      "gainDb": -12,
+      "peakDb": -2,
+      "pan": 0.5
+    },
+    {
+      "id": "rumble",
+      "ms": 150,
+      "durationMs": 300,
+      "gainDb": -9,
+      "peakDb": -2,
+      "pan": 0
+    },
+    {
+      "id": "after",
+      "ms": 550,
+      "durationMs": 330,
+      "gainDb": -7,
+      "peakDb": -2,
+      "pan": 0.2
+    }
+  ]
+}

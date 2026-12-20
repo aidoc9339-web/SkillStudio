@@ -1,0 +1,62 @@
+{
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "voiceLimit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 500
+    },
+    "ceilingDb": {
+      "type": "number",
+      "minimum": -80,
+      "maximum": 0
+    },
+    "cues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 500,
+            "pattern": "^[A-Za-z_][a-zA-Z0-9_-]{0,63}$"
+          },
+          "ms": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000000
+          },
+          "durationMs": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 600000
+          },
+          "gainDb": {
+            "type": "number",
+            "minimum": -100,
+            "maximum": 30
+          },
+          "peakDb": {
+            "type": "number",
+            "minimum": -100,
+            "maximum": 12
+          },
+          "pan": {
+            "type": "number",
+            "minimum": -1,
+            "maximum": 1
+          }
+        },
+        "required": ["id", "ms", "durationMs", "gainDb", "peakDb", "pan"],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 1000
+    }
+  },
+  "required": ["version", "voiceLimit", "ceilingDb", "cues"],
+  "additionalProperties": false
+}

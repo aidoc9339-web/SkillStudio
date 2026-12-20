@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "mana": 50,
+  "regenPerSec": 0,
+  "starters": ["sol"],
+  "skills": [
+    {
+      "id": "sol",
+      "name": "Solar Pulse",
+      "cooldownMs": 400,
+      "stunMs": 380,
+      "cost": 5,
+      "gain": 0
+    },
+    {
+      "id": "arc",
+      "name": "Arc Step",
+      "cooldownMs": 300,
+      "stunMs": 300,
+      "cost": 5,
+      "gain": 10
+    },
+    {
+      "id": "veil",
+      "name": "Void Crown",
+      "cooldownMs": 700,
+      "stunMs": 450,
+      "cost": 12,
+      "gain": 0
+    },
+    {
+      "id": "blade",
+      "name": "Moon Edge",
+      "cooldownMs": 1000,
+      "stunMs": 240,
+      "cost": 10,
+      "gain": 0
+    }
+  ],
+  "links": [
+    { "from": "sol", "to": "arc", "atMs": 250, "reset": false },
+    { "from": "arc", "to": "sol", "atMs": 210, "reset": false },
+    { "from": "arc", "to": "veil", "atMs": 290, "reset": false },
+    { "from": "veil", "to": "blade", "atMs": 480, "reset": false },
+    { "from": "blade", "to": "arc", "atMs": 150, "reset": false }
+  ]
+}

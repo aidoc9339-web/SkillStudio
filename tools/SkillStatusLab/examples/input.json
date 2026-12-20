@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "durationMs": 4300,
+  "hp": 1000,
+  "enemyHp": 900,
+  "definitions": [
+    {
+      "id": "burn",
+      "kind": "dot",
+      "power": 65,
+      "durationMs": 3000,
+      "tickMs": 500,
+      "cap": 3,
+      "policy": "stack"
+    },
+    {
+      "id": "ward",
+      "kind": "immune",
+      "power": 0,
+      "durationMs": 950,
+      "tickMs": 0,
+      "cap": 1,
+      "policy": "refresh"
+    },
+    {
+      "id": "mirror",
+      "kind": "reflect",
+      "power": 100,
+      "durationMs": 1200,
+      "tickMs": 0,
+      "cap": 1,
+      "policy": "refresh"
+    },
+    {
+      "id": "ice",
+      "kind": "stun",
+      "power": 0,
+      "durationMs": 800,
+      "tickMs": 0,
+      "cap": 1,
+      "policy": "refresh"
+    },
+    {
+      "id": "rage",
+      "kind": "boost",
+      "power": 35,
+      "durationMs": 1800,
+      "tickMs": 0,
+      "cap": 1,
+      "policy": "refresh"
+    }
+  ],
+  "events": [
+    {
+      "ms": 0,
+      "action": "apply",
+      "status": "burn",
+      "target": "B",
+      "amount": 0
+    },
+    {
+      "ms": 300,
+      "action": "apply",
+      "status": "burn",
+      "target": "B",
+      "amount": 0
+    },
+    {
+      "ms": 650,
+      "action": "apply",
+      "status": "ward",
+      "target": "B",
+      "amount": 0
+    },
+    {
+      "ms": 1800,
+      "action": "apply",
+      "status": "mirror",
+      "target": "A",
+      "amount": 0
+    },
+    {
+      "ms": 1800,
+      "action": "apply",
+      "status": "mirror",
+      "target": "B",
+      "amount": 0
+    },
+    {
+      "ms": 1930,
+      "action": "attack",
+      "status": "",
+      "target": "B",
+      "amount": 120
+    },
+    {
+      "ms": 2400,
+      "action": "cleanse",
+      "status": "burn",
+      "target": "B",
+      "amount": 0
+    }
+  ]
+}

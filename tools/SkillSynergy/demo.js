@@ -1,0 +1,61 @@
+const demo = {
+  version: 1,
+  manaPerSec: 20,
+  maxSize: 3,
+  limit: 12,
+  warningPct: 30,
+  skills: [
+    {
+      id: "flare",
+      name: "Solar Pulse",
+      damage: 240,
+      mana: 12,
+      cooldownMs: 1500,
+      hits: 1,
+      uptimePct: 85,
+    },
+    {
+      id: "bolt",
+      name: "Storm Arc",
+      damage: 85,
+      mana: 9,
+      cooldownMs: 1200,
+      hits: 3,
+      uptimePct: 85,
+    },
+    {
+      id: "frost",
+      name: "Frost Veil",
+      damage: 160,
+      mana: 8,
+      cooldownMs: 2000,
+      hits: 2,
+      uptimePct: 85,
+    },
+    {
+      id: "nova",
+      name: "Nightfall",
+      damage: 580,
+      mana: 30,
+      cooldownMs: 4000,
+      hits: 1,
+      uptimePct: 85,
+    },
+  ],
+  effects: [
+    { from: "flare", to: "bolt", bonusPct: 75 },
+    { from: "frost", to: "flare", bonusPct: 50 },
+    { from: "nova", to: "frost", bonusPct: 20 },
+  ],
+};
+const meta = {
+  i: 5,
+  p: "SkillSynergy",
+  title: "SkillSynergy",
+  info: [
+    "시너지 탐색",
+    "Rank skill pairs and triples with directed buffs, uptime and resource limits",
+    "Pair & triple search",
+    "각 스킬은 마나 예산을 공유합니다. 같은 조합에서 시너지 효과만 껐을 때와 비교합니다. A → B는 B의 피해에만 적용됩니다.",
+  ],
+};

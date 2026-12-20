@@ -1,0 +1,8 @@
+---
+name: skillstudio
+description: Orchestrate the SkillStudio toolbox for game skill design, balance, QA and multi-tool project reports. Use when routing a catalog or coordinating several skill editors.
+---
+
+Find cli.js beside this installed skill or two folders above in the repository. Use Node 20+. Read examples/project.json first. Use node cli.js list for tool IDs. Use quoted absolute paths.
+
+Run derive on a SkillForgeAI catalog and optional skill ID to create starting inputs. Inspect skipped entries and assumptions. Keep authored project data on a separate path. Do not present placeholders, an empty link set or a missing PNG as evidence. Run batch on the resulting project and run ToolName input.json for detail. Use build with a fresh destination for a full export. For media-dependent tools use the editor or standalone tool. Explain findings, input gaps and what was actually tested. Never start a game just to gather evidence.

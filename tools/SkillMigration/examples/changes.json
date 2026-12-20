@@ -1,0 +1,7 @@
+[
+  {
+    "path": ["target"],
+    "before": "unreal",
+    "after": "godot"
+  }
+]

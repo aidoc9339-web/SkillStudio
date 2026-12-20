@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "expression": "max(0, atk * (1 + rank * 0.12) - armor) * mult",
+  "axis": "atk",
+  "start": 0,
+  "end": 500,
+  "step": 25,
+  "expected": "increasing",
+  "maxJump": 80,
+  "variables": [
+    {
+      "name": "atk",
+      "value": 160
+    },
+    {
+      "name": "rank",
+      "value": 3
+    },
+    {
+      "name": "armor",
+      "value": 100
+    },
+    {
+      "name": "mult",
+      "value": 2
+    }
+  ]
+}

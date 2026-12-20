@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "skills": [
+    {
+      "id": "flare",
+      "name": "Solar Pulse",
+      "damage": 240,
+      "mana": 12,
+      "cooldownMs": 1500,
+      "hits": 1
+    },
+    {
+      "id": "bolt",
+      "name": "Storm Arc",
+      "damage": 85,
+      "mana": 9,
+      "cooldownMs": 1200,
+      "hits": 3
+    },
+    {
+      "id": "frost",
+      "name": "Frost Veil",
+      "damage": 160,
+      "mana": 8,
+      "cooldownMs": 2000,
+      "hits": 2
+    },
+    {
+      "id": "nova",
+      "name": "Nightfall",
+      "damage": 580,
+      "mana": 30,
+      "cooldownMs": 4000,
+      "hits": 1
+    }
+  ],
+  "events": [
+    {
+      "ms": 0,
+      "kind": "cast",
+      "cast": "a",
+      "skill": "flare",
+      "actor": "mage",
+      "target": "ogre",
+      "token": "1",
+      "value": 0
+    },
+    {
+      "ms": 50,
+      "kind": "spend",
+      "cast": "a",
+      "skill": "flare",
+      "actor": "mage",
+      "target": "ogre",
+      "token": "1",
+      "value": 12
+    },
+    {
+      "ms": 210,
+      "kind": "hit",
+      "cast": "a",
+      "skill": "flare",
+      "actor": "mage",
+      "target": "ogre",
+      "token": "1",
+      "value": 240
+    },
+    {
+      "ms": 218,
+      "kind": "hit",
+      "cast": "a",
+      "skill": "flare",
+      "actor": "mage",
+      "target": "ogre",
+      "token": "1",
+      "value": 240
+    },
+    {
+      "ms": 270,
+      "kind": "end",
+      "cast": "a",
+      "skill": "flare",
+      "actor": "mage",
+      "target": "ogre",
+      "token": "1",
+      "value": 0
+    },
+    {
+      "ms": 870,
+      "kind": "cast",
+      "cast": "b",
+      "skill": "flare",
+      "actor": "mage",
+      "target": "ogre",
+      "token": "1",
+      "value": 0
+    },
+    {
+      "ms": 990,
+      "kind": "cancel",
+      "cast": "b",
+      "skill": "flare",
+      "actor": "mage",
+      "target": "ogre",
+      "token": "1",
+      "value": 0
+    },
+    {
+      "ms": 1200,
+      "kind": "hit",
+      "cast": "b",
+      "skill": "flare",
+      "actor": "mage",
+      "target": "ogre",
+      "token": "1",
+      "value": 240
+    }
+  ]
+}

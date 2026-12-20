@@ -1,0 +1,79 @@
+{
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "targetFps": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 1000
+    },
+    "particleLimit": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000000000
+    },
+    "drawLimit": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000000000
+    },
+    "frames": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "frame": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000000
+          },
+          "ms": {
+            "type": "number",
+            "minimum": 0.00001,
+            "maximum": 1000000000
+          },
+          "cpuMs": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000000000
+          },
+          "gpuMs": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000000000
+          },
+          "particles": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000000
+          },
+          "draws": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000000
+          },
+          "active": {
+            "type": "string",
+            "maxLength": 500
+          }
+        },
+        "required": [
+          "frame",
+          "ms",
+          "cpuMs",
+          "gpuMs",
+          "particles",
+          "draws",
+          "active"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 100000
+    }
+  },
+  "required": ["version", "targetFps", "particleLimit", "drawLimit", "frames"],
+  "additionalProperties": false
+}

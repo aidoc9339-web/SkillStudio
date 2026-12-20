@@ -1,0 +1,82 @@
+{
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "level": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10000
+    },
+    "budget": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000
+    },
+    "owned": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]{0,39}$"
+      },
+      "minItems": 0,
+      "maxItems": 500
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,39}$"
+          },
+          "name": {
+            "type": "string",
+            "pattern": "^\\S(?:[^\\u0000-\\u001f]*\\S)?$",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "requires": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{0,39}$"
+            },
+            "minItems": 0,
+            "maxItems": 500
+          },
+          "level": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000
+          },
+          "cost": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "requires",
+          "level",
+          "cost"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 500
+    }
+  },
+  "required": [
+    "version",
+    "level",
+    "budget",
+    "owned",
+    "nodes"
+  ],
+  "additionalProperties": false
+}

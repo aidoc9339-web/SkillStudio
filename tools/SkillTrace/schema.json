@@ -1,0 +1,111 @@
+{
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 500,
+            "pattern": "^[A-Za-z_][a-zA-Z0-9_-]{0,63}$"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 500,
+            "pattern": "\\S"
+          },
+          "damage": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000000000
+          },
+          "mana": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000000000
+          },
+          "cooldownMs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000000
+          },
+          "hits": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000
+          }
+        },
+        "required": ["id", "name", "damage", "mana", "cooldownMs", "hits"],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 500
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "ms": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000000
+          },
+          "kind": {
+            "enum": ["cast", "spend", "hit", "cancel", "end"]
+          },
+          "cast": {
+            "type": "string",
+            "maxLength": 500,
+            "pattern": "\\S"
+          },
+          "skill": {
+            "type": "string",
+            "maxLength": 500,
+            "pattern": "\\S"
+          },
+          "actor": {
+            "type": "string",
+            "maxLength": 500,
+            "pattern": "\\S"
+          },
+          "target": {
+            "type": "string",
+            "maxLength": 500,
+            "pattern": "\\S"
+          },
+          "token": {
+            "type": "string",
+            "maxLength": 500,
+            "pattern": "\\S"
+          },
+          "value": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000000000
+          }
+        },
+        "required": [
+          "ms",
+          "kind",
+          "cast",
+          "skill",
+          "actor",
+          "target",
+          "token",
+          "value"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 20000
+    }
+  },
+  "required": ["version", "skills", "events"],
+  "additionalProperties": false
+}

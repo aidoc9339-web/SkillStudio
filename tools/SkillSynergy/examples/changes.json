@@ -1,0 +1,7 @@
+[
+  {
+    "path": ["manaPerSec"],
+    "before": 20,
+    "after": 60
+  }
+]

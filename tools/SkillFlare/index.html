@@ -1,0 +1,1547 @@
+<!doctype html>
+<html data-studio="SkillFlare" lang="ko">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+  <title>SkillFlare · Studio</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #0c0e14;
+      color: #f2f4fc;
+      font:
+        14px "Segoe UI",
+        "Malgun Gothic",
+        sans-serif;
+      --line: #292c38;
+      --acc: #b9a2ff;
+      color-scheme: dark;
+    }
+    header,
+    .row,
+    .rail,
+    .foot,
+    .tag {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    header {
+      height: 72px;
+      padding: 0 24px;
+      background: #14161f;
+      border-bottom: 1px solid var(--line);
+    }
+    strong {
+      font-size: 23px;
+      letter-spacing: -1px;
+    }
+    b {
+      font-weight: 600;
+    }
+    small,
+    .muted {
+      color: #969bb2;
+      font-size: 12px;
+    }
+    button,
+    label.btn,
+    select {
+      font: inherit;
+      font-size: 13px;
+      cursor: pointer;
+      color: #dcdfeb;
+      border: 1px solid #343745;
+      border-radius: 8px;
+      background: #20232f;
+      padding: 10px 14px;
+      white-space: nowrap;
+    }
+    button:hover,
+    label.btn:hover {
+      background: #333748;
+      color: white;
+    }
+    button.primary {
+      background: #bca6ff;
+      color: #17112a;
+      font-weight: bold;
+      border: none;
+    }
+    button.primary:hover {
+      background: #cebcff;
+    }
+    .push {
+      margin-left: auto;
+    }
+    .badge {
+      letter-spacing: 1.6px;
+      font-size: 10px;
+      color: #bdabff;
+      background: #262238;
+      padding: 5px 8px;
+      border-radius: 5px;
+    }
+    main {
+      display: grid;
+      grid-template-columns: 238px 1fr 274px;
+      min-height: calc(100vh - 72px);
+    }
+    aside {
+      background: #14161f;
+      padding: 22px 16px;
+    }
+    aside:first-child {
+      border-right: 1px solid var(--line);
+    }
+    aside:last-child {
+      border-left: 1px solid var(--line);
+      padding: 22px;
+    }
+    h3 {
+      font-size: 15px;
+      margin: 0 0 19px;
+    }
+    .num {
+      font: 12px monospace;
+      color: var(--acc);
+    }
+    #presets {
+      display: grid;
+      gap: 6px;
+    }
+    #presets button {
+      display: flex;
+      align-items: center;
+      text-align: left;
+      padding: 5px;
+      gap: 11px;
+      border-color: transparent;
+      background: none;
+    }
+    #presets button:hover {
+      background: #222533;
+    }
+    #presets .chosen {
+      background: #28243e;
+      border-color: #8d78da;
+      color: white;
+    }
+    #presets canvas {
+      width: 48px;
+      height: 48px;
+      background: #090b14;
+      border-radius: 6px;
+    }
+    #presets span {
+      display: grid;
+      gap: 4px;
+    }
+    #presets small {
+      font-size: 11px;
+    }
+    section {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      padding: 22px;
+      gap: 18px;
+    }
+    #stage {
+      position: relative;
+      flex: 1;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      min-height: 370px;
+      background:
+        radial-gradient(ellipse, #141c33 0%, transparent 72%), #080b13;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+    }
+    #stage.grid:before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(#a2b4e410 1px, transparent 1px),
+        linear-gradient(90deg, #a2b4e410 1px, transparent 1px);
+      background-size: 32px 32px;
+      background-position: center;
+    }
+    #view {
+      position: absolute;
+      height: 100%;
+      width: 100%;
+      object-fit: contain;
+    }
+    .tag,
+    .foot {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      top: 16px;
+      font:
+        12px Consolas,
+        monospace;
+      color: #aeb6d0;
+      letter-spacing: 0.5px;
+    }
+    .foot {
+      bottom: 16px;
+      top: auto;
+    }
+    .tag i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #52eec5;
+      box-shadow: 0 0 10px #52eec5;
+    }
+    h2 {
+      font-size: 20px;
+      margin: 0;
+      letter-spacing: -0.5px;
+    }
+    .panel {
+      background: #151822;
+      border-radius: 12px;
+      padding: 17px;
+      border: 1px solid var(--line);
+    }
+    #strip {
+      width: 100%;
+      display: block;
+      margin-top: 14px;
+      cursor: pointer;
+      touch-action: none;
+    }
+    input[type="range"] {
+      width: 100%;
+      margin: 12px 0 0;
+      height: 5px;
+      cursor: pointer;
+      accent-color: #b39afc;
+      display: block;
+    }
+    #controls > div {
+      margin: 22px 0;
+    }
+    output {
+      font:
+        12px Consolas,
+        monospace;
+      color: #d3c7fc;
+      background: #282639;
+      padding: 4px 8px;
+      border-radius: 5px;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid var(--line);
+      margin: 23px 0;
+    }
+    input[type="color"] {
+      width: 33px;
+      height: 33px;
+      padding: 0;
+      border: 0;
+      background: none;
+      cursor: pointer;
+    }
+    #colors {
+      display: flex;
+      gap: 9px;
+      margin-top: 11px;
+    }
+    #colors button {
+      border-radius: 50%;
+      width: 21px;
+      height: 21px;
+      border: 0;
+      padding: 0;
+    }
+    #msg {
+      line-height: 1.6;
+      font-size: 12px;
+      color: #9fabc6;
+      margin-top: 15px;
+      word-break: break-word;
+    }
+    #play {
+      width: 40px;
+      padding: 9px;
+    }
+    #grid {
+      font-size: 18px;
+      padding: 4px 9px;
+    }
+    #grid[aria-pressed="true"] {
+      color: #bea8ff;
+      border-color: #8064c5;
+    }
+    @media (max-width: 1080px) {
+      main {
+        grid-template-columns: 190px 1fr 226px;
+      }
+      section,
+      aside,
+      aside:last-child {
+        padding: 12px;
+      }
+      .badge {
+        display: none;
+      }
+      header {
+        padding: 0 12px;
+      }
+    }
+    @media (max-width: 830px) {
+      header {
+        height: auto;
+        flex-wrap: wrap;
+        padding: 12px;
+        gap: 6px;
+      }
+      main {
+        display: flex;
+        flex-direction: column;
+      }
+      #presets {
+        display: flex;
+        overflow: auto;
+      }
+      aside:first-child h3 {
+        display: none;
+      }
+      #stage {
+        min-height: 340px;
+      }
+      section {
+        gap: 10px;
+      }
+      strong {
+        font-size: 19px;
+      }
+      button,
+      label.btn {
+        padding: 8px;
+      }
+      #presets canvas {
+        width: 38px;
+        height: 38px;
+      }
+    }
+
+    main {
+      grid-template-columns: 214px minmax(0, 1fr) 278px;
+    }
+    section {
+      padding: 16px;
+      gap: 12px;
+    }
+    aside:last-child {
+      padding: 16px 18px;
+    }
+    #presets canvas {
+      width: 40px;
+      height: 40px;
+    }
+    #controls > div,
+    #global > div {
+      margin: 13px 0;
+      font-size: 12px;
+    }
+    hr {
+      margin: 15px 0;
+    }
+    #blend {
+      width: 100%;
+      margin-top: 13px;
+      padding: 7px;
+    }
+    #tiers {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 13px;
+    }
+    #tiers button {
+      padding: 7px 0;
+      color: var(--tone);
+      font-size: 12px;
+    }
+    #tiers .on {
+      background: color-mix(in srgb, var(--tone) 16%, #171926);
+      border-color: var(--tone);
+    }
+    .panel {
+      padding: 13px;
+      --rail: 152px;
+    }
+    .panel button {
+      padding: 7px 11px;
+    }
+    #ruler,
+    .track {
+      display: grid;
+      grid-template-columns: var(--rail) minmax(0, 1fr);
+      align-items: center;
+      gap: 6px;
+      margin: 6px 0;
+    }
+    #ruler {
+      height: 24px;
+      font: 11px monospace;
+      color: #abb2cb;
+    }
+    #ruler input {
+      margin: 0;
+    }
+    .track .label {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow: hidden;
+    }
+    .track button {
+      background: transparent;
+      border: none;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-size: 12px;
+      padding: 6px;
+      color: #b4bace;
+    }
+    .track .eye {
+      flex: none;
+      color: var(--tone);
+    }
+    .selected .label {
+      background: #302946;
+      border-radius: 5px;
+    }
+    .selected button {
+      color: white;
+    }
+    .lane {
+      height: 31px;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          #353a4d 0 1px,
+          transparent 1px var(--step)
+        ),
+        #0e1019;
+      position: relative;
+      border-radius: 5px;
+      cursor: crosshair;
+    }
+    .clip {
+      position: absolute;
+      inset-block: 2px;
+      border: 1px solid var(--tone);
+      background: color-mix(in srgb, var(--tone) 24%, #141727);
+      color: var(--tone);
+      font:
+        600 11px/25px "Segoe UI",
+        sans-serif;
+      text-align: center;
+      border-radius: 5px;
+      cursor: grab;
+      touch-action: none;
+      overflow: hidden;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .selected .clip {
+      box-shadow: 0 0 0 1px #e1d6ff;
+      background: color-mix(in srgb, var(--tone) 39%, #111421);
+      color: white;
+    }
+    .clip i {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: min(14px, 33%);
+      cursor: ew-resize;
+      background: linear-gradient(#ffffffb0, #ffffffb0) center/2px 12px
+        no-repeat;
+    }
+    .clip i:first-child {
+      left: 0;
+    }
+    .clip i:last-child {
+      right: 0;
+    }
+    .lane:after {
+      content: "";
+      position: absolute;
+      top: -3px;
+      bottom: -3px;
+      left: var(--pos);
+      width: 2px;
+      background: #fff;
+      box-shadow: 0 0 6px #fff7;
+      pointer-events: none;
+    }
+    #tools {
+      margin-top: 12px;
+      gap: 6px;
+    }
+    #tools button {
+      padding: 5px 9px;
+    }
+    button:disabled {
+      opacity: 0.38;
+      cursor: default;
+    }
+    #stage {
+      min-height: 330px;
+    }
+    @media (max-width: 1080px) {
+      main {
+        grid-template-columns: 180px minmax(0, 1fr) 220px;
+      }
+      section,
+      aside:last-child {
+        padding: 10px;
+      }
+      .panel {
+        --rail: 110px;
+      }
+      #tools small {
+        display: none;
+      }
+    }
+    @media (max-width: 830px) {
+      main {
+        display: flex;
+      }
+      aside:first-child hr,
+      aside:first-child > b {
+        display: none;
+      }
+      #global {
+        display: flex;
+        gap: 16px;
+      }
+      #global > div {
+        flex: 1;
+        margin-bottom: 0;
+      }
+      .panel {
+        --rail: 101px;
+        padding: 9px;
+      }
+      .panel .row {
+        gap: 4px;
+        flex-wrap: wrap;
+      }
+      .panel button {
+        padding: 5px 7px;
+        font-size: 12px;
+      }
+      .track button {
+        padding: 4px;
+      }
+      #sub {
+        display: none;
+      }
+    }
+    #tools label {
+      font-size: 12px;
+      color: #bdc6de;
+    }
+    #tools input {
+      width: 49px;
+      padding: 4px;
+      border: 1px solid #42455a;
+      background: #111521;
+      border-radius: 4px;
+    }
+    #tools {
+      flex-wrap: wrap;
+    }
+    .panel > .row {
+      flex-wrap: wrap;
+    }
+    .fusion {
+      margin-top: 9px;
+      gap: 5px;
+    }
+    .fusion select {
+      min-width: 0;
+      flex: 1;
+      padding: 6px;
+      font-size: 12px;
+    }
+    #mix {
+      color: #80e7ff;
+      font-size: 12px;
+      min-width: 44%;
+    }
+    #controls > div {
+      margin: 10px 0;
+    }
+
+    #library {
+      background: #292140;
+      color: #d1c0ff;
+      border-color: #665396;
+      font-weight: 600;
+    }
+    #catalog {
+      width: min(960px, 96vw);
+      padding: 22px;
+      background: #121520;
+      color: #edf2ff;
+      border: 1px solid #434563;
+      border-radius: 16px;
+      box-shadow: 0 32px 120px #000b;
+    }
+    #catalog::backdrop {
+      background: #040612c9;
+      backdrop-filter: blur(7px);
+    }
+    #filters {
+      margin: 15px 0;
+      flex-wrap: wrap;
+    }
+    #query {
+      min-width: 140px;
+      flex: 1;
+      background: #0b0d16;
+      padding: 11px;
+      border: 1px solid #454960;
+      border-radius: 8px;
+      color: white;
+    }
+    #cards {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+    #cards button {
+      position: relative;
+      white-space: normal;
+      font-size: 12px;
+      background: radial-gradient(ellipse at top, #162039, #0a0d17 75%);
+      border-color: #343748;
+      padding: 6px 5px 12px;
+    }
+    #cards button:hover,
+    #cards button:focus {
+      border-color: #b398ff;
+      box-shadow: inset 0 0 20px #aa88ff22;
+    }
+    #cards canvas {
+      display: block;
+      margin: auto;
+      width: min(100%, 16vh);
+      height: auto;
+    }
+    #cards small {
+      position: absolute;
+      top: 7px;
+      left: 8px;
+      font: 10px monospace;
+      color: #a7aeca;
+    }
+    @media (max-width: 940px) {
+      header {
+        height: auto;
+        flex-wrap: wrap;
+        padding: 10px;
+      }
+      #cards {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 610px) {
+      #cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      #filters select {
+        padding: 6px;
+        max-width: 30%;
+      }
+      #query {
+        flex-basis: 100%;
+      }
+      #catalog {
+        padding: 11px;
+      }
+    }
+    #quick {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 5px;
+    }
+    #quick button {
+      padding: 6px 2px;
+      font-size: 12px;
+      background: #1b1f2c;
+    }
+    #quick button:hover,
+    #quick button.chosen {
+      background: #322b4e;
+      border-color: #ac97ff;
+      color: white;
+    }
+    #quick button:nth-child(4),
+    #quick button:nth-child(5) {
+      color: #ffbf95;
+    }
+    #quick button.chosen {
+      box-shadow: inset 0 -2px #b69aff;
+    }
+    #controls > div {
+      margin: 10px 0;
+    }
+    #motion {
+      color: #c7b6ff;
+    }
+    @media (min-width: 831px) {
+      aside:last-child {
+        max-height: calc(100vh - 72px);
+        overflow: auto;
+        scrollbar-width: thin;
+      }
+      #stage {
+        min-height: 274px;
+      }
+    }
+    @media (max-width: 1080px) {
+      #quick button {
+        font-size: 11px;
+        white-space: normal;
+      }
+    }
+    #anim {
+      border: 1px solid #474264;
+      border-radius: 10px;
+      background: #191a2a;
+      padding: 10px;
+    }
+    #anim button,
+    #anim select {
+      padding: 6px 9px;
+      font-size: 12px;
+    }
+    #anim .row,
+    section > .row {
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    #keyMode.on,
+    #anim .on {
+      background: #6446aa;
+      color: white;
+    }
+    #values {
+      margin: 9px 0;
+    }
+    #values label {
+      font-size: 11px;
+      color: #c3c7dc;
+    }
+    #values input {
+      margin-left: 4px;
+      width: 57px;
+      background: #0d0f19;
+      border: 1px solid #484960;
+      border-radius: 5px;
+      padding: 4px;
+    }
+    #keyList {
+      overflow: auto;
+      white-space: nowrap;
+      margin-bottom: 5px;
+    }
+    #keyList button {
+      margin-right: 4px;
+      color: #d7c4ff;
+    }
+    #stage.edit #view {
+      cursor: crosshair;
+      touch-action: none;
+    }
+    .tag,
+    .foot {
+      pointer-events: none;
+    }
+    #maker {
+      gap: 7px;
+      background: #171a26;
+      border-radius: 10px;
+      padding: 8px;
+      border: 1px solid #383849;
+    }
+    #maker select,
+    #maker button {
+      font-size: 13px;
+      padding: 8px;
+      min-width: 0;
+    }
+    #maker select {
+      flex: 1;
+    }
+    #ultimate {
+      color: #ffe2ac;
+      border-color: #816441;
+      background: #342736;
+    }
+    #normal {
+      background: #233f50;
+      color: #94efff;
+    }
+    #kind {
+      font-size: 11px;
+      color: #cbb2ff;
+    }
+    #maker button.on {
+      box-shadow: 0 0 0 1px #ffe8ad;
+    }
+    @media (max-width: 620px) {
+      #maker select {
+        flex-basis: 43%;
+      }
+    }
+    #examples,
+    #browse .picked {
+      background: #243f42;
+      border-color: #43776e;
+      color: #a2ffdb;
+    }
+    #browse {
+      margin: 6px 0 12px;
+    }
+    #browse button {
+      padding: 6px 10px;
+    }
+    #filters select {
+      max-width: 155px;
+    }
+    #cards em {
+      display: block;
+      color: #98b7d0;
+      font-size: 11px;
+      font-style: normal;
+      margin-bottom: 3px;
+    }
+    #catalog {
+      max-height: 93vh;
+    }
+    #catalog.examples #element,
+    #catalog.examples #shape,
+    #catalog.examples #path {
+      display: none;
+    }
+    @media (max-width: 1160px) {
+      header {
+        flex-wrap: wrap;
+        height: auto;
+        padding: 10px;
+        gap: 6px;
+      }
+      #filters select {
+        max-width: 130px;
+      }
+    }
+    @media (max-width: 600px) {
+      #browse small {
+        display: none;
+      }
+      #filters select {
+        max-width: 46%;
+      }
+    }
+    #duel {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: none;
+    }
+    #stage.battling #duel {
+      display: block;
+    }
+    #stage.battling #view,
+    #stage.battling #target,
+    #stage.battling:before,
+    #stage.battling .foot {
+      display: none;
+    }
+    #combat {
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    #combat button,
+    #combat select {
+      font-size: 13px;
+      padding: 7px 9px;
+    }
+    #combat [aria-pressed="true"] {
+      background: #214355;
+      color: #8cffff;
+      border-color: #51cddd;
+    }
+    #combat #boost {
+      color: #ffda9c;
+      margin-left: auto;
+    }
+    #cue {
+      position: absolute;
+      bottom: 9px;
+      left: 16px;
+      color: #b7ebfc;
+      font-size: 12px;
+      background: #090b1bcc;
+      border-radius: 6px;
+      padding: 4px 10px;
+    }
+    #encounter:not([hidden]) {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    #encounter select,
+    #encounter button {
+      font-size: 13px;
+      padding: 6px 8px;
+    }
+    #showUlt {
+      background: #422939;
+      border-color: #b38456;
+      color: #ffda83;
+      margin-left: auto;
+    }
+    #stage.battling {
+      min-height: clamp(300px, 30vw, 470px);
+    }
+    #stage.battling .tag {
+      top: 6px;
+    }
+    #stage.battling #cue {
+      bottom: 3px;
+    }
+    #round:not([hidden]) {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    #combatSeek {
+      flex: 1;
+      min-width: 80px;
+      accent-color: #38dfbd;
+    }
+    #round button {
+      font-size: 12px;
+      padding: 6px 9px;
+    }
+    #showHeal,
+    #phase {
+      color: #79f7d4;
+    }
+    #stage.battling .tag {
+      display: none;
+    }
+    #enterArena {
+      background: #ffca7a;
+      color: #241529;
+      font-weight: bold;
+    }
+    #arena {
+      box-sizing: border-box;
+      width: min(1060px, 98vw, 145vh);
+      max-width: 98vw;
+      max-height: 98dvh;
+      padding: 12px;
+      border: 1px solid #565173;
+      border-radius: 18px;
+      background: #101426;
+      color: white;
+      user-select: none;
+    }
+    #arena::backdrop {
+      background: #040511de;
+    }
+    #arena .row {
+      flex-wrap: wrap;
+      margin: 4px 0 10px;
+      gap: 6px;
+    }
+    #arena button {
+      padding: 9px 12px;
+      touch-action: none;
+    }
+    #arena .board {
+      position: relative;
+    }
+    #field {
+      display: block;
+      width: 100%;
+      border-radius: 10px;
+      outline: none;
+    }
+    #arenaMessage:not([hidden]) {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      background: #070e26ab;
+      color: #ffe29e;
+      font-size: clamp(16px, 3vw, 34px);
+      font-weight: bold;
+    }
+    #arena .pad {
+      display: flex;
+      gap: 6px;
+      margin: 10px 0;
+      align-items: stretch;
+      touch-action: none;
+    }
+    .pad [data-act] {
+      flex: 1;
+      min-width: 0;
+      background: linear-gradient(
+        to top,
+        #452e52 var(--wait),
+        #222e45 var(--wait)
+      );
+      font-weight: bold;
+      color: #aeecff;
+    }
+    .pad [data-act="ult"] {
+      color: #ffcc87;
+    }
+    .pad small {
+      display: block;
+      margin-top: 4px;
+      font-size: 11px;
+    }
+    .pad nav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3px;
+    }
+    .pad nav button:first-child {
+      grid-column: 2;
+    }
+    .pad nav button:nth-child(2) {
+      grid-column: 1;
+    }
+    #arena button:active {
+      background: #515582;
+    }
+    @media (max-width: 700px), (max-height: 530px) {
+      #arena {
+        width: 98vw;
+        padding: 6px;
+      }
+      #arena button {
+        font-size: 11px;
+        padding: 6px 4px;
+      }
+      #arena .pad {
+        gap: 3px;
+      }
+      #arena .pad nav button {
+        min-width: 29px;
+      }
+      #arena .row b {
+        font-size: 13px;
+      }
+      #arena .help {
+        font-size: 11px;
+      }
+    }
+    @media (orientation: landscape) and (max-height: 530px) {
+      #field {
+        max-height: 60dvh;
+        object-fit: contain;
+      }
+      #arena .help {
+        display: none;
+      }
+      #arena .pad {
+        margin: 4px 0;
+      }
+    }
+    @media (max-width: 560px) {
+      #arena .pad button {
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+      #arena .pad button span {
+        display: block;
+        font-size: 10px;
+        line-height: 1.4;
+      }
+      #arena .pad small {
+        font-size: 10px;
+      }
+    }
+    #kit {
+      box-sizing: border-box;
+      width: min(620px, 96vw);
+      max-height: 94dvh;
+      background: #101523;
+      color: #e1e9ff;
+      border: 1px solid #4a5169;
+      border-radius: 18px;
+      padding: 18px;
+    }
+    #kit::backdrop {
+      background: #070815db;
+    }
+    #kit p {
+      color: #bac6e5;
+      font-size: 14px;
+    }
+    #kitControls,
+    #kit .row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    #kitControls > * {
+      padding: 8px;
+      max-width: 100%;
+      min-width: 0;
+    }
+    #kitRows article {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 9px 0;
+      background: #1c2437;
+      border-radius: 12px;
+      padding: 11px;
+    }
+    #kitRows strong {
+      color: #7aebff;
+      font-size: 19px;
+    }
+    #kitRows div {
+      flex: 1;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    #kitRows small {
+      display: block;
+      margin-top: 5px;
+    }
+    #kitRows button,
+    #kit .row button {
+      padding: 7px 9px;
+    }
+    #kitStatus {
+      display: block;
+      margin-top: 10px;
+      color: #91fed2;
+    }
+    #equipOpen {
+      color: #91fed2;
+    }
+    #field {
+      touch-action: none;
+      cursor: crosshair;
+    }
+    #arena .pad [data-act] {
+      padding: 6px 2px;
+    }
+    #arena .pad [data-act] span {
+      display: block;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+    @media (max-width: 800px) {
+      #arena .pad {
+        display: grid;
+        grid-template-columns: auto repeat(4, minmax(0, 1fr));
+      }
+      #arena .pad nav {
+        grid-row: span 2;
+      }
+      #arena .pad [data-act] {
+        padding: 4px 1px;
+      }
+      #arena .pad small {
+        margin-top: 1px;
+      }
+      #arena .row {
+        gap: 3px;
+      }
+    }
+    #arenaMessage:not([hidden]) {
+      align-content: center;
+      gap: 14px;
+      text-align: center;
+    }
+    #arenaMessage small {
+      font-size: clamp(11px, 1.4vw, 16px);
+      color: #a3fff1;
+      white-space: pre-wrap;
+      line-height: 1.7;
+    }
+    #kitControls input {
+      color: white;
+      border: 1px solid #47526c;
+      background: #162037;
+      border-radius: 8px;
+    }
+  </style>
+  <header>
+    <svg width="32" height="38" viewBox="0 0 32 38">
+      <path fill="#b9a2ff" d="M18 0 1 22l12-2-3 18 21-25-14 3z" />
+      <path
+        fill="#70e6fb"
+        d="m26 1 1.5 5L32 8l-4.5 1.5L26 14l-1.5-4.5L20 8l4.5-2z"
+      /></svg
+    ><strong>SkillFlare</strong><b class="badge">STUDIO 1.7</b>
+    <button id="examples" data-en="Genre examples">장르별 예제</button
+    ><button id="library" data-en="✦  3,000 presets">✦ 프리셋 3,000</button
+    ><button hidden id="restore" data-en="Previous project">이전 작업</button
+    ><button class="push" id="lang">EN</button
+    ><label class="btn"
+      ><span data-en="Open JSON">JSON 열기</span
+      ><input type="file" hidden id="load" accept=".json"
+    /></label>
+    <button id="save" data-en="Save JSON">JSON 저장</button
+    ><select id="format">
+      <option>PNG Sheet</option>
+      <option>PNG Frame</option></select
+    ><button class="primary" id="export" data-en="↓ Export">↓ 내보내기</button>
+  </header>
+  <main>
+    <aside>
+      <h3 class="row">
+        <span data-en="Effect library">효과 라이브러리</span
+        ><span class="push num">10</span>
+      </h3>
+      <div id="presets"></div>
+      <hr />
+      <b data-en="Playback">전체 재생 설정</b>
+      <div id="global"></div>
+    </aside>
+    <section>
+      <div class="row">
+        <h2 id="title"></h2>
+        <small id="sub"></small
+        ><button class="push" id="sequence" data-en="Combo demo">
+          연계 예제</button
+        ><button id="keyMode" data-en="◆ Path & keys">◆ 경로 편집</button
+        ><button id="grid" aria-pressed="true" title="Grid">▦</button>
+      </div>
+      <div class="row" id="maker">
+        <select id="family" aria-label="Skill family"></select
+        ><select id="pattern" aria-label="Skill pattern"></select
+        ><button id="normal" data-en="Basic">일반기</button
+        ><button id="ultimate" data-en="✦ Ultimate">✦ 궁극기</button
+        ><span id="kind"></span>
+      </div>
+      <div id="quick"></div>
+      <div class="row" id="combat">
+        <button id="enterArena" data-en="⚔ Play boss fight">
+          ⚔ 보스전 직접 플레이
+        </button>
+        <button id="equipOpen" data-en="✦ Equip skills">✦ 스킬 장착</button>
+        <button id="fight" aria-pressed="false" disabled data-en="Battle">
+          전투 미리보기
+        </button>
+        <select hidden id="aim" aria-label="Battle mode">
+          <option value="auto" data-en="Auto">자동 판정</option>
+          <option value="shot" data-en="Ranged">원거리</option>
+          <option value="close" data-en="Melee">근접</option>
+          <option value="target" data-en="Target">대상 지정</option>
+          <option value="self" data-en="Self">자기 강화</option>
+        </select>
+        <select hidden id="speed" aria-label="Preview speed">
+          <option value="1">1×</option>
+          <option value=".5">0.5×</option>
+          <option value=".25">0.25×</option>
+        </select>
+        <button hidden id="impact" data-en="Impact frame">발동 프레임</button>
+        <button id="boost" data-en="✦ Add flare layer">
+          ✦ 광휘 레이어 추가
+        </button>
+      </div>
+      <div id="encounter" hidden>
+        <select id="scene" aria-label="Enemy turn">
+          <option value="boss" data-en="Boss battle">보스전</option>
+          <option value="wave" data-en="Skirmish">일반 전투</option>
+          <option value="dummy" data-en="Dummies">고정 표적</option>
+        </select>
+        <select id="recover" aria-label="Auto heal">
+          <option value="on" data-en="Auto heal">자동 힐</option>
+          <option value="off" data-en="No auto heal">자동 힐 끄기</option>
+        </select>
+        <select id="mobCount" aria-label="Monsters">
+          <option value="1" data-en="1 enemy">몬스터 1마리</option>
+          <option value="2" data-en="2 enemies">몬스터 2마리</option>
+          <option value="3" selected data-en="3 enemies">몬스터 3마리</option>
+        </select>
+        <select id="area" aria-label="Area">
+          <option value="auto" data-en="Auto area">자동 범위</option>
+          <option value="single" data-en="Single">단일 대상</option>
+          <option value="small" data-en="Small AoE">소형 광역</option>
+          <option value="wide" data-en="Large AoE">대형 광역</option>
+        </select>
+        <select id="strikes" aria-label="Hit count">
+          <option value="0" data-en="Auto hits">자동 타수</option>
+          <option value="1" data-en="1×">1타</option>
+          <option value="2" data-en="2×">2타</option>
+          <option value="3" data-en="3×">3타</option>
+          <option value="4" data-en="4×">4타</option>
+          <option value="5" data-en="5×">5타</option>
+          <option value="6" data-en="6×">6타</option>
+          <option value="7" data-en="7×">7타</option>
+          <option value="8" data-en="8×">8타</option>
+        </select>
+        <select id="damage" aria-label="Damage per hit">
+          <option value="0" data-en="Auto DMG">자동 피해</option>
+          <option value="50" data-en="50 DMG">피해 50</option>
+          <option value="100" data-en="100 DMG">피해 100</option>
+          <option value="150" data-en="150 DMG">피해 150</option>
+          <option value="200" data-en="200 DMG">피해 200</option>
+          <option value="250" data-en="250 DMG">피해 250</option>
+          <option value="500" data-en="500 DMG">피해 500</option>
+          <option value="1000" data-en="1000 DMG">피해 1000</option>
+        </select>
+        <button id="showUlt" data-en="✦ Meteor ultimate">
+          ✦ 메테오 궁극기 보기
+        </button>
+      </div>
+      <div id="round" hidden>
+        <button id="restart" data-en="↺ Battle">↺ 전투 재생</button
+        ><button id="showHeal" data-en="✚ Heal demo">✚ 힐 시연</button
+        ><input
+          type="range"
+          id="combatSeek"
+          aria-label="Battle timeline"
+          min="0"
+          value="0"
+        /><small id="phase"></small>
+      </div>
+      <div id="anim" hidden>
+        <div class="row">
+          <button id="ink" data-en="Draw path">경로 그리기</button
+          ><button id="stamp" data-en="＋ Key">＋ 키 추가</button
+          ><button id="dropKey" data-en="Remove key">키 삭제</button
+          ><button id="undoKeys" data-en="Undo">실행 취소</button
+          ><select id="curve">
+            <option value="linear" data-en="Linear">등속</option>
+            <option value="smooth" data-en="Smooth">부드럽게</option>
+            <option value="hold" data-en="Hold">유지</option>
+          </select>
+        </div>
+        <div class="row" id="values"></div>
+        <div id="keyList"></div>
+        <small id="keyHelp"></small>
+      </div>
+      <div id="stage" class="grid">
+        <small
+          hidden
+          id="target"
+          style="
+            position: absolute;
+            top: 42px;
+            left: 18px;
+            pointer-events: none;
+          "
+          data-en="Preview dummy · excluded from PNG"
+          >연습 모형 · PNG 출력 제외</small
+        ><canvas id="view" width="768" height="768"></canvas>
+        <canvas width="960" height="480" id="duel"></canvas
+        ><span id="cue" hidden></span>
+        <div class="tag">
+          <i></i> PREVIEW <span id="time" class="push"></span>
+        </div>
+        <div class="foot">
+          256 × 256 px <span class="push" id="rate"></span>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="row">
+          <button id="play" class="primary" aria-label="Play / Pause">Ⅱ</button
+          ><button id="prev" aria-label="Previous">‹</button
+          ><button id="next" aria-label="Next">›</button
+          ><b id="count" class="num"></b
+          ><button class="push" id="blank" data-en="New">새 작업</button
+          ><button id="demo" data-en="Add demo">데모 추가</button>
+          <button class="primary" id="add" data-en="+ Layer">＋ 레이어</button>
+        </div>
+        <div id="ruler">
+          <span id="total"></span
+          ><input type="range" aria-label="Frame" min="0" id="seek" />
+        </div>
+        <div id="tracks"></div>
+        <div id="tools" class="row">
+          <button id="up" aria-label="Move up">↑</button
+          ><button id="down" aria-label="Move down">↓</button
+          ><button id="copy" data-en="Duplicate">복제</button
+          ><button id="del" data-en="Delete">삭제</button
+          ><label class="push"
+            ><span data-en="First">시작</span>
+            <input type="number" id="first" min="1" /></label
+          ><label
+            ><span data-en="Last">끝</span>
+            <input type="number" id="last" min="1"
+          /></label>
+        </div>
+      </div>
+    </section>
+    <aside>
+      <div class="row">
+        <b data-en="Layer properties">레이어 설정</b
+        ><button class="push" id="reset" data-en="Reset">초기화</button>
+      </div>
+      <div id="tiers"></div>
+      <div class="row fusion">
+        <select id="a" aria-label="Element A"></select>
+        +
+        <select id="b" aria-label="Element B"></select>
+      </div>
+      <div class="row fusion">
+        <b id="mix"></b
+        ><select id="motion" class="push" aria-label="Motion"></select>
+      </div>
+      <hr />
+      <div class="row">
+        <span data-en="Color">색상</span><output class="push" id="hex"></output
+        ><input type="color" id="color" aria-label="Color" />
+      </div>
+      <div id="colors"></div>
+      <select id="blend" aria-label="Blend mode"></select>
+      <div id="controls"></div>
+      <hr />
+      <h3 data-en="Base layer">원본 레이어</h3>
+      <div class="row">
+        <label class="btn"
+          ><span data-en="Add PNG">PNG 추가</span
+          ><input hidden id="base" type="file" accept="image/png" /></label
+        ><button id="remove" data-en="Remove">제거</button>
+      </div>
+      <div id="msg" role="status"></div>
+    </aside>
+  </main>
+  <script src="engine.js"></script>
+  <dialog id="catalog">
+    <div class="row">
+      <h2 data-en="Skill library">스킬 도감</h2>
+      <small id="results"></small
+      ><button class="push" id="close" aria-label="Close">✕</button>
+    </div>
+    <div class="row" id="filters">
+      <select id="genre" aria-label="Genre"></select
+      ><input type="search" id="query" aria-label="Search" /><select
+        id="shape"
+        aria-label="Shape"
+      ></select
+      ><select id="element" aria-label="Fusion"></select
+      ><select id="path" aria-label="Motion"></select>
+    </div>
+    <div class="row" id="browse">
+      <button id="unique" data-en="100 genre examples">장르별 예제 100</button
+      ><button id="every" data-en="All presets">전체 프리셋</button
+      ><small class="push" data-en="Hover to play">마우스를 올려 재생</small>
+    </div>
+    <div id="cards"></div>
+    <div class="row">
+      <small data-en="Pick to edit · Previous project restores the last switch"
+        >선택하면 편집기에 열립니다. 이전 작업 버튼으로 복원하세요.</small
+      ><button class="push" id="back">‹</button
+      ><span id="page" class="num"></span><button id="more">›</button>
+    </div>
+  </dialog>
+  <script src="skills.js"></script>
+  <script src="genres.js"></script>
+  <script src="catalog.js"></script>
+  <script src="battle.js"></script>
+  <dialog id="kit">
+    <div class="row">
+      <b data-en="Equip current skill">현재 스킬 장착</b
+      ><button id="kitClose" class="push" data-en="Done ×">완료 ×</button>
+    </div>
+    <p id="sourceSkill"></p>
+    <div id="kitControls">
+      <input id="slotName" maxlength="20" aria-label="Skill name" /><select
+        id="kitMode"
+        aria-label="Skill type"
+      ></select
+      ><select id="kitArea" aria-label="Area"></select
+      ><select id="kitHits" aria-label="Hits"></select
+      ><select id="kitDmg" aria-label="Damage"></select>
+    </div>
+    <p data-en="Equip saves a copy. Clear Q to use the current editor effect.">
+      장착하면 현재 스킬의 사본이 저장됩니다. Q를 해제하면 편집 중인 스킬을
+      사용합니다.
+    </p>
+    <div id="kitRows"></div>
+    <div class="row">
+      <button id="kitSave" data-en="Save set">장착 세트 저장</button
+      ><button id="kitLoad" data-en="Load set">세트 불러오기</button
+      ><input hidden type="file" accept=".json" id="kitFile" />
+    </div>
+    <small role="status" id="kitStatus"></small>
+  </dialog>
+  <dialog id="arena" aria-label="Boss arena">
+    <div class="row">
+      <b data-en="Cinder King · Boss arena">잿불 군주 · 보스전</b
+      ><button id="aimAuto" class="push" data-en="Auto aim">자동 조준</button
+      ><button id="pauseRound">정지</button
+      ><button id="retry" data-en="Retry">다시 도전</button
+      ><button id="leaveArena" data-en="Editor ×">편집기로 ×</button>
+    </div>
+    <div class="board">
+      <canvas id="field" width="960" height="540" tabindex="0"></canvas>
+      <div id="arenaMessage" hidden role="status"></div>
+    </div>
+    <div class="pad">
+      <nav>
+        <button data-dir="up" aria-label="up">▲</button
+        ><button data-dir="left" aria-label="left">◀</button
+        ><button data-dir="down" aria-label="down">▼</button
+        ><button data-dir="right" aria-label="right">▶</button>
+      </nav>
+      <button data-act="dash">
+        <span data-en="Space Dodge">Space 회피</span><small></small></button
+      ><button data-act="attack">
+        <span data-en="J Strike">J 공격</span><small></small></button
+      ><button data-act="skill">
+        <span data-en="Q Skill">Q 내 스킬</span><small></small></button
+      ><button data-act="f"><span>F</span><small></small></button
+      ><button data-act="z"><span>Z</span><small></small></button
+      ><button data-act="x"><span>X</span><small></small></button
+      ><button data-act="heal">
+        <span data-en="E Heal">E 힐</span><small></small></button
+      ><button data-act="ult">
+        <span data-en="R Meteor">R 메테오</span><small></small>
+      </button>
+    </div>
+    <small
+      class="help"
+      data-en="WASD / arrows to move · Hold J to attack · Q/F/Z/X skills · Tap ground to aim · P pauses. Leave the red zones and defeat the boss."
+      >WASD / 방향키 이동 · J 길게 눌러 연사 · Q/F/Z/X 장착 스킬 · 바닥 터치로
+      조준 · P 일시 정지 · 붉은 범위를 피해 보스를 처치하세요.</small
+    >
+  </dialog>
+  <script src="loadout.js"></script>
+  <script src="arena.js"></script>
+  <script src="arena-view.js"></script>
+  <script src="studio.js"></script>
+  <script src="paths.js"></script>
+  <script src="equipment.js"></script>
+  <script src="arena-ui.js"></script>
+<script src="../../bridge.js"></script></html>

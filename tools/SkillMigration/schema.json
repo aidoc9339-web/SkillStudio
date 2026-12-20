@@ -1,0 +1,94 @@
+{
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "source": {
+      "enum": ["unity", "godot", "unreal"]
+    },
+    "target": {
+      "enum": ["unity", "godot", "unreal"]
+    },
+    "pixelsPerMeter": {
+      "type": "number",
+      "minimum": 0.001,
+      "maximum": 10000000
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 500,
+            "pattern": "^[A-Za-z_][a-zA-Z0-9_-]{0,63}$"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 500,
+            "pattern": "\\S"
+          },
+          "x": {
+            "type": "number",
+            "minimum": -1000000000000,
+            "maximum": 1000000000000
+          },
+          "y": {
+            "type": "number",
+            "minimum": -1000000000000,
+            "maximum": 1000000000000
+          },
+          "z": {
+            "type": "number",
+            "minimum": -1000000000000,
+            "maximum": 1000000000000
+          },
+          "radius": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000000000
+          },
+          "cooldown": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000000000000
+          },
+          "damage": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000000000
+          },
+          "mana": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000000000
+          },
+          "hits": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "x",
+          "y",
+          "z",
+          "radius",
+          "cooldown",
+          "damage",
+          "mana",
+          "hits"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 500
+    }
+  },
+  "required": ["version", "source", "target", "pixelsPerMeter", "skills"],
+  "additionalProperties": false
+}
