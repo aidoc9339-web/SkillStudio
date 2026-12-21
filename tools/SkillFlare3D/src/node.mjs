@@ -18,3 +18,5 @@ export * from "./paths.mjs";
 export { cast } from "./cast.mjs";
 
 export { signatures } from "./signatures.mjs";
+
+export { schools, family, additions } from "./expansion.mjs";

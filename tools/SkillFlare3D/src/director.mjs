@@ -1,3 +1,11 @@
+import { schools, family, heightModes } from "./expansion.mjs";
+const groups = [
+  ...schools,
+  ["original", "연계 연출", "Sequences"],
+  ["base", "기본 동작", "Core"],
+];
+let filterText = "",
+  filterSchool = "";
 import { spec, centre } from "./signatures.mjs";
 import * as T from "three";
 import { moves, themes, limits, events } from "./paths.mjs";
@@ -94,24 +102,91 @@ export function director(d, t, apply, save, seek) {
     const field = el("select");
     field.id = id;
     field.setAttribute("aria-label", key);
-    let group;
-    for (const [v, ko, en] of items) {
-      if (id === "mode" && (v === "loom" || v === "bolt")) {
-        group = el("optgroup");
-        group.label =
-          v === "loom"
-            ? t("연계 연출 · 14", "Sequences · 14")
-            : t("기본 동작 · 32", "Core · 32");
-        field.append(group);
-      }
-      (group || field).append(new Option(t(ko, en), v));
-    }
+    for (const [v, ko, en] of items) field.add(new Option(t(ko, en), v));
     field.value = current[id];
     panel.append(field);
     return field;
   }
-  const mode = select("mode", moves, t("발동 방식", "Cast pattern")),
-    theme = select("theme", themes, t("속성", "Theme"));
+  const query = el("input");
+  query.type = "search";
+  query.id = "skillQuery";
+  query.placeholder = t("스킬 검색 · 총 100개", "Search 100 skills");
+  query.setAttribute("aria-label", query.placeholder);
+  query.value = filterText;
+  panel.append(query);
+  const category = el("select");
+  category.id = "school";
+  category.setAttribute("aria-label", t("계열", "School"));
+  category.add(new Option(t("전체 계열", "All schools"), ""));
+  category.add(new Option(t("신규 54개", "54 new"), "new"));
+  for (const [id, ko, en] of groups) category.add(new Option(t(ko, en), id));
+  category.value = filterSchool;
+  panel.append(category);
+  const mode = el("select");
+  mode.id = "mode";
+  mode.setAttribute("aria-label", t("발동 방식", "Cast pattern"));
+  panel.append(mode);
+  const nav = el("div");
+  nav.className = "line modeNav";
+  const prev = el("button", "‹"),
+    next = el("button", "›"),
+    total = el("small");
+  prev.id = "prevMode";
+  next.id = "nextMode";
+  prev.title = t("이전 연출 적용", "Apply previous");
+  next.title = t("다음 연출 적용", "Apply next");
+  nav.append(prev, total, next);
+  panel.append(nav);
+  const theme = select("theme", themes, t("속성", "Theme"));
+  function populate(wanted) {
+    mode.replaceChildren();
+    filterText = query.value;
+    filterSchool = category.value;
+    const terms = filterText.trim().toLowerCase().split(/\s+/);
+    for (const [id, ko, en] of groups) {
+      if (filterSchool === "new" && ["original", "base"].includes(id)) continue;
+      if (filterSchool && filterSchool !== "new" && filterSchool !== id)
+        continue;
+      const group = el("optgroup");
+      group.label = t(ko, en);
+      for (const [key, name, title] of moves) {
+        if ((family(key)?.[0] || (spec(key) ? "original" : "base")) !== id)
+          continue;
+        const text = [key, name, title, ko, en, spec(key)?.[7], spec(key)?.[8]]
+          .join(" ")
+          .toLowerCase();
+        if (terms.every((term) => text.includes(term)))
+          group.append(new Option(t(name, title), key));
+      }
+      if (group.children.length) mode.append(group);
+    }
+    if ([...mode.options].some((o) => o.value === wanted)) mode.value = wanted;
+    const n = mode.options.length;
+    prev.disabled = next.disabled = n < 2;
+    create.disabled = !n;
+    mode.disabled = !n;
+    if (n) {
+      mode.onchange();
+      total.textContent = mode.selectedIndex + 1 + " / " + n;
+    } else {
+      total.textContent = t("검색 결과 없음", "No results");
+      hint.hidden = true;
+    }
+  }
+  function cycle(delta) {
+    mode.selectedIndex =
+      (mode.selectedIndex + delta + mode.options.length) % mode.options.length;
+    mode.onchange();
+    create.click();
+  }
+  prev.onclick = () => cycle(-1);
+  next.onclick = () => cycle(1);
+  category.onchange = () => populate(mode.value);
+  query.oninput = () => populate(mode.value);
+  query.onkeydown = (e) => {
+    if (e.key === "Enter" && !create.disabled) create.click();
+  };
+
   const hint = el("small");
   hint.id = "signature";
   panel.append(hint);
@@ -124,6 +199,7 @@ export function director(d, t, apply, save, seek) {
   }
   function applicable() {
     const m = mode.value;
+    if (!m) return;
     const uses = {
       range: !"orbit heal ward slash whirl".split(" ").includes(m),
       angle: ["fan", "sweep", "return", "slash"].includes(m),
@@ -153,10 +229,19 @@ export function director(d, t, apply, save, seek) {
         altitude: ["sleet", "sunpod"].includes(m),
         radius: !["sunpod"].includes(m),
       });
+    if (family(m))
+      Object.assign(uses, {
+        range: !"seraph reliquary rebound renewal bellward"
+          .split(" ")
+          .includes(m),
+        radius: true,
+        altitude: heightModes.includes(m),
+      });
     for (const [k, v] of Object.entries(uses)) $(k).parentElement.hidden = !v;
     $("shots").max = m === "chain" ? 12 : 24;
   }
   mode.onchange = () => {
+    total.textContent = mode.selectedIndex + 1 + " / " + mode.options.length;
     fill(cast({ mode: mode.value }).cast);
     applicable();
   };
@@ -202,6 +287,8 @@ export function director(d, t, apply, save, seek) {
     }
   };
   panel.append(create);
+  populate(current.mode);
+  if (mode.value === current.mode) fill(current);
   panel.append(
     el(
       "small",

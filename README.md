@@ -1,5 +1,13 @@
 # SkillStudio
 
+## 1.7 · 전투 연출 100종
+
+SkillFlare 3D → 전투 연출 → 신규 54개를 선택하거나 계열별로 검색하세요. Enter로 생성하고 ‹ ›로 결과를 넘겨 보세요. [전체 목록과 편집 파일](tools/SkillFlare3D/docs/skills-100.md)
+
+54 new effects across nine schools. Search all 100 combat patterns in Korean or English. Recipes describe animation and event timing. Implement gameplay damage, healing and collision in your engine.
+
+![Falling Crown](tools/SkillFlare3D/docs/expansion.png)
+
 **게임 스킬 제작과 검사를 한 프로젝트에서 관리하는 오프라인 편집기**
 Offline controller for the Skill series · Korean / English · MIT
 

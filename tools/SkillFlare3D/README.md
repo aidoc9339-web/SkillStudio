@@ -1,5 +1,13 @@
 # SkillFlare 3D
 
+## 1.6 · 전투 연출 100종
+
+SkillFlare 3D → 전투 연출 → 신규 54개를 선택하거나 계열별로 검색하세요. Enter로 생성하고 ‹ ›로 결과를 넘겨 보세요. [전체 목록과 편집 파일](docs/skills-100.md)
+
+54 new effects across nine schools. Search all 100 combat patterns in Korean or English. Recipes describe animation and event timing. Implement gameplay damage, healing and collision in your engine.
+
+![Falling Crown](docs/expansion.png)
+
 **오프라인 3D 스킬 이펙트 편집기** · Procedural 3D spell editor for game developers and coding agents. MIT.
 
 ![Cycles render](docs/cinema-ice.png)

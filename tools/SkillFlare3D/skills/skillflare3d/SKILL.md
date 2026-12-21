@@ -19,3 +19,5 @@ For multi-stage patterns run node cli.js sequences and node cli.js cast driftgla
 For non-neon VFX start with node cli.js preset 12 (ice), 13 (volcanic) or 14 (forged blades). Use look studio, layer finish, roughness and glow. Compare the lit render and GLB separately. Vapor, microtexture, lights and ground are raster-only. Unity needs the Surface material.
 
 For final path-traced shots run node cli.js film <recipe-or-job.json> <new-folder> --width 1920 --samples 64 --grid 80 --blend. For sequences specify --frame and --end. Requires Blender 5.2 with OpenVDB. See cinema/README.md. Keep maps and VDB files beside the saved shot. Verify rendered pixels and report whether the browser preview or Cycles was used.
+
+Combat catalog (100 patterns, including 54 new effects in nine schools). From the SkillFlare3D directory use `node cli.js patterns` for IDs, `node cli.js sequences` for descriptions and `node cli.js cast fallcrown` to generate an example. Keep the stable mode ID. Check paths.json for branching times and positions. Gameplay logic is separate.

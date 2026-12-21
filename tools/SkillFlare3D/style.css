@@ -488,3 +488,15 @@ section > .line:first-child {
     grid-template-columns: repeat(3, 1fr);
   }
 }
+
+#director .modeNav {
+  display: flex;
+  justify-content: space-between;
+}
+#skillQuery {
+  min-width: 0;
+}
+.modeNav button {
+  padding: 4px 12px;
+  font-size: 17px;
+}

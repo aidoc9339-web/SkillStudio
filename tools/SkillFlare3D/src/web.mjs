@@ -30,7 +30,7 @@ const $ = (id) => document.getElementById(id),
     return elem;
   };
 import { cast } from "./cast.mjs";
-let d = preset(12),
+let d = cast({ mode: "fallcrown" }),
   active = 0,
   u = 0.45,
   playing = true,
@@ -201,7 +201,7 @@ function controls(container, source, keys, translations, global = false) {
     container.append(label);
   }
 }
-let tab = "sf";
+let tab = "rpg";
 function show(id) {
   tab = id;
   for (const [btn, div] of [

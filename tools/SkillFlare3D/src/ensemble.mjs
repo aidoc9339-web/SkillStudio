@@ -1,3 +1,4 @@
+import { family, isBranch } from "./expansion.mjs";
 import { spec, rooted } from "./signatures.mjs";
 import { layer, validate, preset } from "./recipes.mjs";
 import { themes } from "./paths.mjs";
@@ -31,6 +32,64 @@ export function ensemble(c) {
       { spin: type === "comet" ? 0 : 1 },
     ),
   ];
+  const school = family(m)?.[0];
+  if (school) {
+    const head = d.layers[2];
+    head.size =
+      {
+        helix: 0.32,
+        basalt: 0.45,
+        glacier: 0.68,
+        shards: 0.22,
+        petal: 0.37,
+        moth: 0.47,
+        lightning: 0.53,
+        card: 1.26,
+      }[type] ?? (c.shots > 10 ? 0.55 : 0.82);
+    if (["terrain", "aerial", "raid"].includes(school))
+      d.layers.push(L("mark", "nova", a, 0.23));
+    if (["terrain", "raid"].includes(school)) {
+      head.finish =
+        c.theme === "ember"
+          ? "coal"
+          : c.theme === "frost"
+            ? "ice"
+            : type === "basalt"
+              ? "slate"
+              : "steel";
+      d.layers.push(L("impact", "embers", b, 0.16));
+    }
+    if (["bladecraft", "archery"].includes(school))
+      head.finish = type === "sword" || type === "hook" ? "steel" : "auto";
+    if (["support", "familiars", "wild"].includes(school))
+      d.layers.push(
+        layer("petal", {
+          color: a,
+          size: 0.58,
+          count: 9,
+          spin: 0.23,
+          end: 0.52,
+        }),
+      );
+    if (is("reliquary", "rebound", "renewal", "bellward"))
+      d.layers.push(
+        layer("aegis", { color: a, size: 0.62, finish: "mist", spin: 0.33 }),
+      );
+    if (is("harpoon", "boltgrid")) d.layers.push(L("link", "beam", a, 0.48));
+    if (isBranch(m))
+      d.layers.push(
+        source(
+          m === "beehive" ? "moth" : m === "fallcrown" ? "seal" : "bud",
+          a,
+          m === "fallcrown" ? 1 : 1.23,
+          { spin: 0.63 },
+        ),
+      );
+    d.vapor = ["terrain", "raid"].includes(school) ? 0.37 : 0.14;
+    d.seed =
+      1000 +
+      [...m].reduce((a, ch) => ((a * 31) % 1000000) + ch.charCodeAt(0), 1);
+  }
   if (is("driftglass", "seedbow", "sunpod", "ink"))
     d.layers.push(
       source("bud", a, 0.82, { spin: 1.5 }),
@@ -56,7 +115,10 @@ export function ensemble(c) {
   if (m === "sleet")
     d.layers.push(source("seal", b, c.radius / 2, { spin: 0.23 }));
   if (m === "relay") d.layers.push(L("link", "lightning", a, 1));
-  if (!is("cinderbeds", "haven", "kiln", "relay"))
+  if (
+    !["terrain", "support"].includes(school) &&
+    !is("cinderbeds", "haven", "kiln", "relay")
+  )
     for (let j = 1; j <= 3; j++)
       d.layers.push(L("trail" + j, "beam", j === 1 ? b : a, (4 - j) * 0.65));
   if (m === "sunpod")

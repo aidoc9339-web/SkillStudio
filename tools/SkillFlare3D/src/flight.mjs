@@ -63,15 +63,14 @@ export function flight(mesh, l, c, i, time) {
         : Math.max(0, Math.sin(hit * Math.PI)) ** 0.55;
     if (c.mode === "ring" && role === "impact") power *= c.range / 2;
   } else if (role === "link") {
-    const origin =
-      c.mode === "storm"
+    const origin = ["storm", "boltgrid"].includes(c.mode)
+      ? position(c, i, 0)
+      : c.mode === "chain" || c.mode === "relay"
         ? position(c, i, 0)
-        : c.mode === "chain" || c.mode === "relay"
-          ? position(c, i, 0)
-          : [0, 1.1, 0];
-    const dir = new T.Vector3(...(c.mode === "storm" ? dest : pos)).sub(
-      new T.Vector3(...origin),
-    );
+        : [0, 1.1, 0];
+    const dir = new T.Vector3(
+      ...(["storm", "boltgrid"].includes(c.mode) ? dest : pos),
+    ).sub(new T.Vector3(...origin));
     length = dir.length() / (l.type === "lightning" ? 3.2 : 3.8);
     width = 1 + 0.17 * Math.sin(time * 85 + i);
     pos = origin;
@@ -95,6 +94,21 @@ export function flight(mesh, l, c, i, time) {
     ["driftglass", "moths", "spindle"].includes(c.mode)
   )
     power = 0;
+  if (role === "head") {
+    if (l.type === "moth") width = 1 + 0.41 * Math.cos(49 * time + i);
+    if (l.type === "glacier") {
+      width = 0.52;
+      length = 1.49;
+    }
+    if (l.type === "card") {
+      width = 1.22;
+      length = 1.6;
+    }
+    if (l.type === "lightning") {
+      width = 1;
+      length = 0.61;
+    }
+  }
   const f = clamp((time - l.start) / (l.end - l.start));
   power *= Math.min(1, f * 30, (1 - f) * 30);
   mesh.position.set(...pos);

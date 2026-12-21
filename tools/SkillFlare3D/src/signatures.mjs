@@ -1,3 +1,4 @@
+import { additions, family, schedule, track, isBranch } from "./expansion.mjs";
 // Original short choreographies. Shot zero is the source when a pattern branches.
 // id, name, title, tracks, palette, motif, duration, description, engine intent
 export const signatures = [
@@ -170,12 +171,15 @@ export const signatures = [
     "assist",
   ],
 ];
+signatures.push(...additions);
 export const spec = (m) => signatures.find((r) => r[0] === m);
 const tau = 2 * Math.PI,
   { sin, cos } = Math;
 export const rooted = (m) =>
+  isBranch(m) ||
   ["driftglass", "spindle", "seedbow", "relay", "moths"].includes(m);
 export function period(c, i) {
+  if (family(c.mode)) return schedule(c, i);
   const n = c.shots,
     m = c.mode,
     f = i / Math.max(1, n - 1);
@@ -219,6 +223,7 @@ export function centre(c, time) {
   return [c.range * f * sin(u), 0, -c.range * f * cos(u)];
 }
 export function route(c, i, t) {
+  if (family(c.mode)) return track(c, i, t);
   const { mode: m, range: r, shots: n, radius: w, altitude: h } = c;
   const a = (tau * i) / n,
     b = (tau * (i - 1)) / Math.max(1, n - 1),

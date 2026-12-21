@@ -1,3 +1,4 @@
+import { family } from "./expansion.mjs";
 import { ensemble } from "./ensemble.mjs";
 import { spec } from "./signatures.mjs";
 import { layer, preset, validate } from "./recipes.mjs";
@@ -39,6 +40,13 @@ export function cast(options = {}) {
           range: ["loom", "kiln", "spindle"].includes(mode) ? 4 : 7,
           altitude: mode === "sunpod" ? 2.3 : 5,
           radius: mode === "sleet" ? 3 : 2,
+        }
+      : {}),
+    ...(family(mode)
+      ? {
+          range: mode === "shears" ? 4 : 5,
+          radius: mode === "seraph" ? 1.5 : 2.1,
+          altitude: 3.6,
         }
       : {}),
     ...options,
