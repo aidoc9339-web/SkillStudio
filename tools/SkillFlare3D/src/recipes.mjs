@@ -7,6 +7,10 @@ export const routes = [
   ["swing", "곡선", "Curve"],
 ];
 export const shapes = [
+  "hook",
+  "bud",
+  "chime",
+  "moth",
   "sword",
   "card",
   "star",
@@ -26,6 +30,10 @@ export const shapes = [
   "embers",
 ];
 export const names = [
+  "갈고리",
+  "씨방",
+  "풍경",
+  "달나방",
   "검",
   "카드",
   "별",
@@ -56,6 +64,10 @@ export function layer(type, patch = {}) {
     type,
     color: teal,
     count: {
+      hook: 3,
+      bud: 1,
+      chime: 4,
+      moth: 1,
       sword: 6,
       card: 5,
       star: 3,
@@ -291,6 +303,7 @@ export function validate(d) {
       ok(
         d.cast &&
           [
+            "source",
             "head",
             "sparks",
             "trail1",

@@ -57,7 +57,55 @@ function ribbon(type, rng) {
           .toArray(),
       );
   }
-  if (type === "petal") {
+  if (type === "hook") {
+    for (let j = 0; j < 36; j++) {
+      const point = (u, inset) => {
+        const a = 3.9 * u,
+          r = 0.84 - 0.32 * u - inset * 0.27 * Math.sin(Math.PI * u);
+        return [r * Math.cos(a), r * Math.sin(a), 0.24 * u];
+      };
+      const a = j / 36,
+        b = (j + 1) / 36;
+      quad(
+        point(a, 0),
+        point(a, 1),
+        point(b, 1),
+        point(b, 0),
+        0.23 + a * 0.7,
+        0.23 + b * 0.7,
+      );
+    }
+    segment([0.84, 0, 0], [0.33, -0.68, 0], 0.034);
+  } else if (type === "bud" || type === "chime") {
+    const bud = type === "bud";
+    for (let i = 0; i < 6; i++) {
+      const a = (tau * i) / 6,
+        r = bud ? 0.47 : 0.39;
+      const A = circle(r, a, 0),
+        B = circle(r, a + tau / 6, 0),
+        C = circle(bud ? 0.12 : 0.56, a + 0.25, -0.46),
+        D = circle(bud ? 0.12 : 0.56, a + 0.25 + tau / 6, -0.46);
+      segment(A, B, 0.021);
+      segment(A, [0, 0.69, 0], 0.024);
+      segment(A, C, 0.017);
+      segment(C, D, 0.018);
+      quad(A, B, D, C, 0.28, 0.07);
+    }
+    segment([0, 0.68, 0], [0, -0.72, 0], 0.061);
+  } else if (type === "moth") {
+    for (const k of [-1, 1])
+      for (const dir of [-1, 1]) {
+        const a = [0, 0, 0],
+          b = [0.49 * k, 0.31 * dir, 0.18],
+          c = [1.06 * k, dir * 0.74, -0.09],
+          d = [k * 0.78, dir * 0.07, -0.24];
+        quad(a, b, c, d, 0.09, 0.65);
+        segment(a, c, 0.018);
+        segment(c, d, 0.034);
+        segment(d, a, 0.014);
+      }
+    segment([0, -0.32, 0], [0, 0.35, 0], 0.09);
+  } else if (type === "petal") {
     const side = (t, k) => [
       0.14 + 1.85 * t,
       0.62 * t * t + 0.25 * Math.sin(t * Math.PI),

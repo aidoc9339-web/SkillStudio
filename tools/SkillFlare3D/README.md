@@ -6,6 +6,33 @@
 
 [ZIP 다운로드 / Download](https://github.com/aidoc9339-web/SkillFlare3D/releases/latest) → 압축을 풀고 **index.html**을 WebGL 2 브라우저에서 여세요. 서버와 API 키가 필요 없습니다. Extract and open locally. Switch KR/EN in the toolbar.
 
+## 1.3 · 연계 연출 14종 / Sequences
+
+![Moonthread Scouts](docs/moths.png)
+
+**전투 연출 → 연계 연출**에서 동작과 속성을 선택하고 **새 연출 만들기**를 누르세요. 처음에는 유빙 등대가 열립니다. 경로 수와 발사 순서는 각 연출에 고정됩니다. 기존 편집을 유지하려면 먼저 JSON을 저장하세요. **시전자 · 경로**로 안내선을 끌 수 있습니다. [예제](examples/sequences)를 직접 열어도 됩니다.
+
+|이름|Title|ID|동작|경로 수|초|
+|---|---|---|---|---:|---:|
+|갈대날 직조|Reed Loom|loom|전진하며 갈고리 날이 교차합니다.|4|2.8|
+|유빙 등대|Driftglass Beacon|driftglass|이동하는 등대가 파편을 뿌리고 종점에서 개화합니다.|17|3|
+|잿빛 씨앗밭|Ashseed Garden|cinderbeds|휴면 씨앗이 차례로 터지며 다음 씨앗을 깨웁니다.|7|2.8|
+|황동 별종|Brass Chimes|chimes|종 모양 추들이 나선을 그리며 멀어집니다.|5|3|
+|맥동 물레|Pulse Spindle|spindle|전진하는 회전축에서 리듬에 맞춰 별을 발사합니다.|9|3.2|
+|갈림꽃 활|Forkbloom|seedbow|목표점에서 꽃봉오리가 갈라져 낫날이 퍼집니다.|13|2.4|
+|걸어가는 가마|Walking Kiln|kiln|걸음을 따라 불씨의 원이 이동합니다.|12|3.6|
+|도선 바늘|Relay Needle|relay|첫 바늘이 닿으면 전류가 주변 표식을 이어 갑니다.|5|2.3|
+|파도쇄기|Tide Ram|ram|파도 쐐기가 돌진해 끝에서 물결을 일으킵니다.|1|1.6|
+|유리비 정원|Glassrain Court|sleet|바닥 문양 안에 유리 종이 엇갈려 떨어집니다.|20|3.6|
+|해씨 점화|Sunpod Ignition|sunpod|응축한 불씨가 탄도를 따라가며 폭발합니다.|1|2.5|
+|겹잎 피난처|Folded Haven|haven|겹잎이 차례로 닫혀 시전자를 감쌉니다.|8|3.4|
+|먹빛 매듭|Ink Knot|ink|어둠의 세 가닥이 한 지점으로 수렴합니다.|3|2.1|
+|달실 정찰대|Moonthread Scouts|moths|날개 달린 등불이 떠올라 작은 별을 연속 발사합니다.|7|3.6|
+
+Run `node cli.js sequences` to list staged casts or `node cli.js cast driftglass frost` to generate one. To export run `node cli.js build examples/sequences/moths.json new-folder`. Each sequence uses fixed track counts and timing. Theme, direction and applicable dimensions can be changed. The first 32 patterns remain available. 
+
+paths.json includes one-based parentShot, phase and intent. For a moving emitter sample the parent at the child's launch time. Ashseed Garden triggers the next seed in place. Positions are relative to the initial caster. Do not apply actor motion twice. This pack supplies VFX and event cues only. Buffs, resource changes, damage, target selection and AI require game code.
+
 ## 1.2 · Combat director / 전투 연출
 
 ![Cast preview](docs/storm.png)

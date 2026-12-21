@@ -12,3 +12,5 @@ For 3D effects, check the derived SkillFlare3D recipe for the selected ID. CLI b
 For a matching SF code run node tools/SkillFlare3D/cli.js recipe SF2452 and use the resulting object in project.inputs.SkillFlare3D.
 
 For combat motion, run node tools/SkillFlare3D/cli.js cast meteor ember and assign the result to inputs.SkillFlare3D. Inspect paths.json in the build for reference positions and seconds.
+
+For multi-stage patterns run node tools/SkillFlare3D/cli.js sequences and node tools/SkillFlare3D/cli.js cast driftglass frost. Preserve fixed track counts. Check parentShot and phase in paths.json. Intent labels describe VFX timing only.

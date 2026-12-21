@@ -19,6 +19,7 @@ function mcp() {
     call,
   });
   const tools = [
+    entry("sequences", "14 multi-stage examples", {}, [], () => api.signatures),
     entry("patterns", "List modes, themes and limits", {}, [], () => ({
       moves: api.moves,
       themes: api.themes,
@@ -105,7 +106,7 @@ function mcp() {
             ? params.protocolVersion
             : "2025-11-25",
           capabilities: { tools: {} },
-          serverInfo: { name: "skillflare3d", version: "1.2.0" },
+          serverInfo: { name: "skillflare3d", version: "1.3.0" },
         });
       if (method === "ping") return reply({});
       if (method === "tools/list")
@@ -134,6 +135,7 @@ function mcp() {
 async function main() {
   const [cmd, a, b] = process.argv.slice(2);
   if (cmd === "mcp") return mcp();
+  if (cmd === "sequences") return print(api.signatures);
   if (cmd === "patterns")
     return print({ moves: api.moves, themes: api.themes, limits: api.limits });
   if (cmd === "cast")

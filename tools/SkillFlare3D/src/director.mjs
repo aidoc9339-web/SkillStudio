@@ -1,9 +1,17 @@
+import { spec, centre } from "./signatures.mjs";
 import * as T from "three";
 import { moves, themes, limits, events } from "./paths.mjs";
 import { cast } from "./cast.mjs";
 const $ = (id) => document.getElementById(id);
 export const guides = new T.Group();
 let enabled = true;
+export function guidePose(d, time) {
+  if (!d.cast) return;
+  const p = centre(d.cast, time);
+  for (const o of guides.children)
+    if (o.userData.rest)
+      o.position.copy(o.userData.rest).add(new T.Vector3(...p));
+}
 function draw(d) {
   for (const o of guides.children) {
     o.geometry.dispose();
@@ -37,6 +45,7 @@ function draw(d) {
     0,
     0x43e8c9,
   ).rotation.x = Math.PI / 2;
+  for (const o of guides.children) o.userData.rest = o.position.clone();
   for (const path of events(d)) {
     const geo = new T.BufferGeometry().setFromPoints(
       path.samples.map((p) => new T.Vector3(...p)),
@@ -85,13 +94,27 @@ export function director(d, t, apply, save, seek) {
     const field = el("select");
     field.id = id;
     field.setAttribute("aria-label", key);
-    for (const [v, ko, en] of items) field.add(new Option(t(ko, en), v));
+    let group;
+    for (const [v, ko, en] of items) {
+      if (id === "mode" && (v === "loom" || v === "bolt")) {
+        group = el("optgroup");
+        group.label =
+          v === "loom"
+            ? t("연계 연출 · 14", "Sequences · 14")
+            : t("기본 동작 · 32", "Core · 32");
+        field.append(group);
+      }
+      (group || field).append(new Option(t(ko, en), v));
+    }
     field.value = current[id];
     panel.append(field);
     return field;
   }
   const mode = select("mode", moves, t("발동 방식", "Cast pattern")),
     theme = select("theme", themes, t("속성", "Theme"));
+  const hint = el("small");
+  hint.id = "signature";
+  panel.append(hint);
   const inputs = el("div");
   inputs.className = "params";
   panel.append(inputs);
@@ -115,6 +138,21 @@ export function director(d, t, apply, save, seek) {
       delay: m !== "chain",
       heading: !["ward", "ring"].includes(m),
     };
+    const row = spec(m);
+    hint.hidden = !row;
+    hint.textContent = row
+      ? t(row[7], row[8]) + " · " + row[3] + t("개 경로", " paths")
+      : "";
+    $("shots").parentElement.hidden = !!row;
+    if (row)
+      Object.assign(uses, {
+        range: !["haven", "chimes"].includes(m),
+        angle: false,
+        delay: false,
+        heading: true,
+        altitude: ["sleet", "sunpod"].includes(m),
+        radius: !["sunpod"].includes(m),
+      });
     for (const [k, v] of Object.entries(uses)) $(k).parentElement.hidden = !v;
     $("shots").max = m === "chain" ? 12 : 24;
   }
@@ -175,6 +213,11 @@ export function director(d, t, apply, save, seek) {
   );
   if (!d.cast) return;
   const list = events(d);
+  if (spec(d.cast.mode)) {
+    const title = el("strong", t(spec(d.cast.mode)[1], spec(d.cast.mode)[2]));
+    title.className = "castname";
+    panel.append(title);
+  }
   const toggle = el("button", t("시전자 · 경로", "Caster & paths"));
   toggle.classList.toggle("selected", enabled);
   toggle.onclick = () => {

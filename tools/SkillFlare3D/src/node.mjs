@@ -16,3 +16,5 @@ export * from "./library.mjs";
 
 export * from "./paths.mjs";
 export { cast } from "./cast.mjs";
+
+export { signatures } from "./signatures.mjs";

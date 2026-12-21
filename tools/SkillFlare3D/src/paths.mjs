@@ -1,5 +1,7 @@
+import { spec, signatures, route, period, cues } from "./signatures.mjs";
 // Times are fractions of the entire cast. Local X right, Y up, -Z forward.
 export const moves = [
+  ...signatures.map((r) => r.slice(0, 4)),
   ["bolt", "전방 발사", "Straight bolt", 1],
   ["fan", "부채꼴 일제 사격", "Fan volley", 7],
   ["burst", "연속 사격", "Rapid volley", 6],
@@ -62,6 +64,8 @@ export function checkCast(c) {
     !Number.isInteger(c.shots)
   )
     throw Error("Invalid cast mode, theme or shots");
+  if (spec(c.mode) && c.shots !== spec(c.mode)[3])
+    throw Error("This choreography requires " + spec(c.mode)[3] + " tracks");
   if (c.mode === "chain" && c.shots > 12)
     throw Error("Chain supports 1–12 links");
   for (const [k, [min, max]] of Object.entries(limits))
@@ -78,6 +82,7 @@ const tau = 2 * Math.PI,
   rad = Math.PI / 180;
 export const clamp = (t) => Math.max(0, Math.min(1, t));
 export function timing(c, i) {
+  if (spec(c.mode)) return period(c, i);
   const f = c.shots === 1 ? 0 : i / (c.shots - 1);
   if (c.mode === "chain")
     return [0.14 + (0.56 * i) / c.shots, 0.14 + (0.56 * (i + 1)) / c.shots];
@@ -85,6 +90,7 @@ export function timing(c, i) {
   return [start, start + 0.56 - (c.shots > 1 ? c.delay * 0.65 : 0)];
 }
 export function position(c, i, t) {
+  if (spec(c.mode)) return route(c, i, t);
   const { mode: m, range: r, altitude: h, shots: n, radius: w } = c;
   const f = n === 1 ? 0 : i / (n - 1) - 0.5,
     a = (tau * i) / n,
@@ -238,6 +244,7 @@ export function events(d) {
     const [a, b] = timing(c, i);
     return {
       shot: i + 1,
+      ...(spec(c.mode) ? cues(c, i) : {}),
       launchSeconds: a * d.duration,
       endSeconds: b * d.duration,
       from: position(c, i, 0),

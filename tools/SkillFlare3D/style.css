@@ -458,3 +458,15 @@ h2 {
     flex: none;
   }
 }
+
+#signature {
+  color: #b1cbd8;
+  line-height: 1.65;
+}
+.castname {
+  color: var(--accent);
+  font-size: 13px;
+}
+.params label[hidden] {
+  display: none;
+}

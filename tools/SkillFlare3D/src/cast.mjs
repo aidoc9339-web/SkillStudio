@@ -1,3 +1,5 @@
+import { ensemble } from "./ensemble.mjs";
+import { spec } from "./signatures.mjs";
 import { layer, preset, validate } from "./recipes.mjs";
 import { moves, themes, checkCast } from "./paths.mjs";
 export function cast(options = {}) {
@@ -31,9 +33,18 @@ export function cast(options = {}) {
       : is("slash", "satellite", "arc")
         ? 0.15
         : 0,
+    ...(spec(mode)
+      ? {
+          theme: spec(mode)[4],
+          range: ["loom", "kiln", "spindle"].includes(mode) ? 4 : 7,
+          altitude: mode === "sunpod" ? 2.3 : 5,
+          radius: mode === "sleet" ? 3 : 2,
+        }
+      : {}),
     ...options,
   };
   checkCast(c);
+  if (spec(mode)) return ensemble(c);
   const [, , title, a, b] = themes.find((r) => r[0] === c.theme);
   const d = preset();
   d.cast = c;

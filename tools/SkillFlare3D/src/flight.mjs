@@ -1,3 +1,4 @@
+import { centre, spec, rooted } from "./signatures.mjs";
 import * as T from "three";
 import { position, timing, clamp } from "./paths.mjs";
 const up = new T.Vector3(0, 1, 0);
@@ -15,7 +16,18 @@ export function flight(mesh, l, c, i, time) {
   let width = 1,
     length = 1;
   const rot = new T.Quaternion();
-  if (role === "sparks") {
+  if (role === "source") {
+    if (["loom", "spindle", "kiln", "ram", "haven"].includes(c.mode)) {
+      pos = centre(c, time);
+      pos[1] = l.type === "aegis" ? 1.17 : l.type === "slash" ? 0.92 : 0.065;
+      power = Math.min(1, time * 8, (1 - time) * 7);
+    } else if (c.mode === "sleet") {
+      pos = position(c, 0, 1);
+      pos[1] = 0.05;
+      power = Math.min(1, time * 9, (1 - time) * 6);
+    }
+    if (l.type === "moth") width = 1 + 0.23 * Math.sin(54 * time);
+  } else if (role === "sparks") {
     const j = Math.floor(index / c.shots),
       angle = j * 2.39996,
       d = (1.2 + 0.38 * Math.sin(j)) * Math.sqrt(hit);
@@ -54,7 +66,7 @@ export function flight(mesh, l, c, i, time) {
     const origin =
       c.mode === "storm"
         ? position(c, i, 0)
-        : c.mode === "chain"
+        : c.mode === "chain" || c.mode === "relay"
           ? position(c, i, 0)
           : [0, 1.1, 0];
     const dir = new T.Vector3(...(c.mode === "storm" ? dest : pos)).sub(
@@ -77,6 +89,12 @@ export function flight(mesh, l, c, i, time) {
     }
   }
   if (role === "head" && c.mode === "ward") power *= c.radius / 1.7;
+  if (
+    role === "head" &&
+    i === 0 &&
+    ["driftglass", "moths", "spindle"].includes(c.mode)
+  )
+    power = 0;
   const f = clamp((time - l.start) / (l.end - l.start));
   power *= Math.min(1, f * 30, (1 - f) * 30);
   mesh.position.set(...pos);

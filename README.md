@@ -7,6 +7,10 @@ Offline controller for the Skill series · Korean / English · MIT
 
 ![SkillStudio project](docs/studio.png)
 
+## v1.4 · 연계 연출 14종
+
+Open SkillFlare 3D and choose a staged sequence. See the [catalog](tools/SkillFlare3D/README.md) for names, fixed path counts and CLI examples.
+
 ## v1.3 · Combat director
 
 SkillFlare 3D → 전투 연출에서 32가지 동작을 만들고 프로젝트에 저장하세요. Open Combat in SkillFlare 3D, generate a cast and capture it. CLI build includes paths.json for staged casts. See [motion controls](tools/SkillFlare3D/README.md).

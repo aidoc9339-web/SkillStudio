@@ -1,4 +1,4 @@
-import { director, guides } from "./director.mjs";
+import { director, guides, guidePose } from "./director.mjs";
 import { browser } from "./browser.mjs";
 import { routes } from "./recipes.mjs";
 import * as T from "three";
@@ -28,7 +28,7 @@ const $ = (id) => document.getElementById(id),
     return elem;
   };
 import { cast } from "./cast.mjs";
-let d = cast({ mode: "fan", theme: "frost" }),
+let d = cast({ mode: "driftglass" }),
   active = 0,
   u = 0.45,
   playing = true,
@@ -369,6 +369,8 @@ function sync() {
             (l.role
               ? t(
                   {
+                    source: "중심",
+                    sparks: "불티",
                     head: "본체",
                     flash: "섬광",
                     impact: "충돌",
@@ -638,6 +640,7 @@ function tick(time) {
   if (playing) u = (u + dt / d.duration) % 1;
   orbit.update();
   sceneModel.pose(u);
+  guidePose(d, u);
   composer.render();
   $("scrub").value = 1000 * u;
   $("clock").textContent =
