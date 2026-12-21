@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "name": "Caldera",
+  "duration": 2.4,
+  "fps": 24,
+  "seed": 86,
+  "bloom": 1.05,
+  "layers": [
+    {
+      "type": "basalt",
+      "color": "#8f6750",
+      "count": 30,
+      "size": 1,
+      "height": 0,
+      "tilt": 0,
+      "yaw": 0,
+      "spin": 0,
+      "start": 0,
+      "end": 1,
+      "enabled": true
+    },
+    {
+      "type": "glacier",
+      "color": "#ff5613",
+      "count": 11,
+      "size": 0.97,
+      "height": 0,
+      "tilt": 0,
+      "yaw": 0,
+      "spin": 0,
+      "start": 0,
+      "end": 1,
+      "enabled": true,
+      "finish": "coal"
+    },
+    {
+      "type": "basalt",
+      "color": "#ff5822",
+      "count": 24,
+      "size": 0.6,
+      "height": 0,
+      "tilt": 0,
+      "yaw": 0,
+      "spin": 0,
+      "start": 0,
+      "end": 1,
+      "enabled": true,
+      "finish": "coal"
+    },
+    {
+      "type": "embers",
+      "color": "#ff7722",
+      "count": 110,
+      "size": 1.2,
+      "height": 0,
+      "tilt": 0,
+      "yaw": 0,
+      "spin": 0.5,
+      "start": 0,
+      "end": 1,
+      "enabled": true,
+      "glow": 1.7
+    }
+  ]
+}

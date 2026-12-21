@@ -20,13 +20,15 @@
           d="m20 2 16 9v18l-16 9L4 29V11ZM4 11l16 10 16-10M20 21v17M12 7l16 10v17"
         /></svg
       ><b>SkillFlare <em>3D</em></b
-      ><small>STUDIO / 1.3</small><button id="lang" class="push"></button
+      ><small>STUDIO / 1.4</small><button id="lang" class="push"></button
       ><button id="load"></button><button id="undo"></button
       ><button id="save">JSON ↓</button
       ><button id="export" class="primary"></button>
     </header>
     <main>
       <aside>
+        <small id="stills"></small>
+        <div id="showcase"></div>
         <div id="tabs"><button id="rpg"></button><button id="sf"></button></div>
         <div id="director"></div>
         <div id="old">
@@ -51,7 +53,7 @@
             </div>
           </div>
           <div class="line">
-            <strong id="catalog"></strong><small class="push">12</small>
+            <strong id="catalog"></strong><small class="push">15</small>
           </div>
           <div id="presets"></div>
           <p id="presetTip"></p>
@@ -60,7 +62,10 @@
       <section>
         <div class="line">
           <h1 id="title"></h1>
-          <button id="fit" class="push"></button><button id="top"></button
+          <select id="look" aria-label="Render">
+            <option value="studio">Studio</option>
+            <option value="classic">Neon</option></select
+          ><button id="fit" class="push"></button><button id="top"></button
           ><button id="grid"></button>
         </div>
         <div id="stage">
@@ -112,6 +117,7 @@
           <option>1024</option></select
         ><span>px</span><button id="still"></button><button id="atlas"></button>
       </div>
+      <button id="portrait">Studio PNG</button>
       <p id="details"></p>
       <output id="progress"></output>
     </dialog>

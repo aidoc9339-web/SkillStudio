@@ -1,3 +1,5 @@
+import { studio } from "./stage.mjs";
+import { finishes } from "./surfaces.mjs";
 import { director, guides, guidePose } from "./director.mjs";
 import { browser } from "./browser.mjs";
 import { routes } from "./recipes.mjs";
@@ -28,7 +30,7 @@ const $ = (id) => document.getElementById(id),
     return elem;
   };
 import { cast } from "./cast.mjs";
-let d = cast({ mode: "driftglass" }),
+let d = preset(12),
   active = 0,
   u = 0.45,
   playing = true,
@@ -72,7 +74,10 @@ const grid = new T.GridHelper(22, 44, 0x285473, 0x182943);
 grid.position.y = -0.06;
 grid.material.transparent = true;
 grid.material.opacity = 0.45;
+grid.visible = false;
+grid.position.y = 0.008;
 scene.add(grid, guides);
+const rig = studio(scene, renderer);
 const composer = new EffectComposer(renderer);
 const glow = new UnrealBloomPass(new T.Vector2(400, 400), 1, 0.13, 0.32);
 composer.addPass(new RenderPass(scene, camera));
@@ -103,9 +108,10 @@ function fit(top = false) {
   const c = bounds.getCenter(new T.Vector3()),
     size = bounds.getSize(new T.Vector3());
   const radius =
-    (Math.max(0.45, size.x, size.y, size.z) * (d.cast ? 1.68 : 2.08)) /
+    (Math.max(0.45, size.x, size.y, size.z) *
+      (d.cast ? 1.34 : d.look === "classic" ? 2.08 : 1.55)) /
     Math.min(1, camera.aspect);
-  if (!top) c.y -= 0.055 * Math.max(size.x, size.z);
+  if (!top) c.y -= (d.cast ? 0.025 : 0.085) * Math.max(size.x, size.z);
   orbit.target.copy(c);
   camera.position
     .copy(c)
@@ -130,13 +136,17 @@ function controls(container, source, keys, translations, global = false) {
       translations[i],
       ["type", "name"].includes(key) ? "wide" : "",
     );
-    const input = el(["type", "path"].includes(key) ? "select" : "input");
+    const input = el(
+      ["type", "path", "finish"].includes(key) ? "select" : "input",
+    );
     if (key === "type")
       shapes.forEach((k, j) => input.add(new Option(t(names[j], k), k)));
     else if (key === "path")
       routes.forEach(([id, ko, name]) =>
         input.add(new Option(t(ko, name), id)),
       );
+    else if (key === "finish")
+      finishes.forEach(([id, ko, en]) => input.add(new Option(t(ko, en), id)));
     else if (key === "color") input.type = "color";
     else if (key !== "name") {
       input.type = "number";
@@ -148,6 +158,11 @@ function controls(container, source, keys, translations, global = false) {
         ranges[key] ||
         (key === "travel" && [0, 4]) ||
         {
+          vapor: [0, 1],
+          glow: [0, 3],
+          roughness: [0, 1],
+          sun: [-180, 180],
+          exposure: [0.2, 2.5],
           duration: [0.25, 10],
           fps: [6, 60],
           bloom: [0, 3],
@@ -175,7 +190,10 @@ function controls(container, source, keys, translations, global = false) {
           end: obj.end,
           enabled: obj.enabled,
         });
-      else obj[key] = value;
+      else {
+        obj[key] = value;
+        if (key === "finish") delete obj.roughness;
+      }
       if (!replace(next, active, ["path", "travel"].includes(key)))
         input.value = source[key];
     };
@@ -183,7 +201,7 @@ function controls(container, source, keys, translations, global = false) {
     container.append(label);
   }
 }
-let tab = "rpg";
+let tab = "sf";
 function show(id) {
   tab = id;
   for (const [btn, div] of [
@@ -197,6 +215,21 @@ function show(id) {
 $("rpg").onclick = () => show("rpg");
 $("sf").onclick = () => show("sf");
 function sync() {
+  $("look").value = d.look || "studio";
+  $("look").options[0].text = t("실물 재질", "Studio");
+  $("look").options[1].text = t("네온", "Neon");
+  $("stills").textContent = t("재질 예제", "Materials");
+  $("showcase").replaceChildren(
+    ...[12, 13, 14].map((i) => {
+      const b = el("button", t(presets[i][1], presets[i][0]));
+      b.onclick = () => {
+        u = 0.46;
+        replace(preset(i));
+      };
+      return b;
+    }),
+  );
+
   $("rpg").textContent = t("전투 연출", "Combat");
   $("sf").textContent = t("라이브러리", "Library");
   director(
@@ -234,11 +267,12 @@ function sync() {
     clone: ["복제", "Duplicate"],
     plus: ["+ 추가", "+ Layer"],
     heading: ["효과 내보내기", "Export effect"],
+    portrait: ["조명 포함 PNG", "Studio PNG"],
     still: ["현재 프레임 ↓", "Frame ↓"],
     atlas: ["PNG 시트 ↓", "PNG sheet ↓"],
     note: [
-      "GLB는 메시와 이동·회전·크기 애니메이션을 저장합니다. 블룸과 가산 합성은 엔진에서 다시 설정하세요.",
-      "GLB stores animated mesh transforms. Configure bloom and additive blending in your engine.",
+      "실물 재질 GLB에는 메시와 기본 재질, 애니메이션이 들어갑니다. 조명·바닥·연무·표면 무늬까지 저장하려면 조명 포함 PNG를 사용하세요.",
+      "GLB stores mesh animation and base materials. Use Studio PNG to capture lights, surface detail, ground and vapor.",
     ],
     presetTip: [
       "선택하면 현재 효과를 교체합니다. 되돌리기로 복원할 수 있습니다.",
@@ -294,9 +328,21 @@ function sync() {
   const current = d.layers[active];
   controls(
     $("fields"),
-    { path: "still", travel: 1, ...current },
+    {
+      finish: "auto",
+      glow: 1,
+      roughness:
+        sceneModel.nodes.find((n) => n.mesh.name.startsWith("L" + active + "_"))
+          ?.mesh.material.roughness ?? 0.5,
+      path: "still",
+      travel: 1,
+      ...current,
+    },
     [
       "type",
+      "finish",
+      "roughness",
+      "glow",
       "color",
       "count",
       "size",
@@ -312,6 +358,9 @@ function sync() {
     t(
       [
         "형태",
+        "재질",
+        "거칠기",
+        "발광 배율",
         "색상",
         "개수",
         "크기",
@@ -326,6 +375,9 @@ function sync() {
       ],
       [
         "Shape",
+        "Finish",
+        "Roughness",
+        "Emission gain",
         "Color",
         "Count",
         "Scale",
@@ -342,14 +394,44 @@ function sync() {
   );
   controls(
     $("global"),
-    d,
-    ["name", "duration", "fps", "seed", "bloom"],
+    { vapor: d.cast ? 0.32 : 0.39, sun: 55, exposure: 1, ...d },
+    ["name", "duration", "fps", "seed", "bloom", "sun", "exposure", "vapor"],
     t(
-      ["스킬 이름", "길이 (초)", "FPS", "시드", "블룸"],
-      ["Skill name", "Seconds", "FPS", "Seed", "Bloom"],
+      [
+        "스킬 이름",
+        "길이 (초)",
+        "FPS",
+        "시드",
+        "블룸 (>1.5)",
+        "광원 각도",
+        "노출",
+        "연무",
+      ],
+      [
+        "Skill name",
+        "Seconds",
+        "FPS",
+        "Seed",
+        "Bloom",
+        "Sun °",
+        "Exposure",
+        "Vapor",
+      ],
     ),
     true,
   );
+  if (d.look === "classic")
+    for (const key of [
+      "roughness",
+      "finish",
+      "sun",
+      "exposure",
+      "vapor",
+      "glow",
+    ])
+      document.querySelector(
+        '[data-field="' + key + '"]',
+      ).parentElement.hidden = true;
   if (current.role) {
     for (const key of ["path", "travel"]) {
       const f = document.querySelector('[data-field="' + key + '"]');
@@ -434,7 +516,9 @@ function replace(next, index = 0, refit = true, remember = true) {
     sceneModel = model;
     active = index;
     scene.add(model.root);
-    glow.strength = 0.26 * d.bloom;
+    rig.setup(d, model);
+    glow.strength = (d.look === "classic" ? 0.26 : 0.045) * d.bloom;
+    glow.threshold = d.look === "classic" ? 0.32 : 1.15;
     if (d.cast && refit) tab = "rpg";
     sync();
     if (refit) fit();
@@ -545,8 +629,8 @@ function details() {
     rows = Math.ceil(frames / cols);
   $("details").textContent =
     t(
-      "투명 PNG는 격자와 블룸 없이 저장됩니다. ",
-      "Transparent PNG omits grid and bloom. ",
+      "조명 포함 PNG는 선택 크기의 두 배 너비로 저장합니다. 투명 PNG는 바닥·격자·블룸을 제외합니다. ",
+      "Studio PNG uses twice the selected width. Transparent PNG omits ground, grid and bloom. ",
     ) +
     frames +
     " frames · " +
@@ -607,10 +691,12 @@ async function raster(sheet) {
     renderer.setSize(side, side, false);
     scene.background = null;
     renderer.setClearColor(0x000000, 0);
+    rig.floor.visible = false;
     grid.visible = false;
     guides.visible = false;
     for (let i = 0; i < frames; i++) {
       sceneModel.pose(sheet ? i / frames : u);
+      rig.update(sceneModel, sheet ? i / frames : u);
       renderer.render(scene, square);
       ctx.drawImage(canvas, (i % cols) * side, Math.floor(i / cols) * side);
       if (i % 6 === 0) {
@@ -625,11 +711,45 @@ async function raster(sheet) {
     save(sheet ? "sheet.png" : "frame.png", blob);
   } finally {
     scene.background = bg;
+    rig.floor.visible = true;
     grid.visible = show;
     guides.visible = showGuides;
     sceneModel.pose(u);
   }
 }
+$("portrait").onclick = () =>
+  work(async () => {
+    const w = Math.min(
+        +$("pixels").value * 2,
+        Math.floor(4096 * camera.aspect),
+      ),
+      h = Math.round(w / camera.aspect);
+    const g = grid.visible,
+      v = guides.visible,
+      ratio = renderer.getPixelRatio();
+    try {
+      renderer.setPixelRatio(1);
+      renderer.setSize(w, h, false);
+      grid.visible = guides.visible = false;
+      sceneModel.pose(u);
+      rig.update(sceneModel, u);
+      if (d.look === "classic" || d.bloom > 1.5) {
+        composer.setPixelRatio(1);
+        composer.setSize(w, h);
+        composer.render();
+      } else renderer.render(scene, camera);
+      const png = await new Promise((resolve) =>
+        canvas.toBlob(resolve, "image/png"),
+      );
+      if (!png) throw Error("PNG encoding");
+      save("studio.png", png);
+    } finally {
+      grid.visible = g;
+      guides.visible = v;
+      renderer.setPixelRatio(ratio);
+      resize();
+    }
+  });
 $("still").onclick = () => work(() => raster(false));
 $("atlas").onclick = () => work(() => raster(true));
 function tick(time) {
@@ -641,7 +761,9 @@ function tick(time) {
   orbit.update();
   sceneModel.pose(u);
   guidePose(d, u);
-  composer.render();
+  rig.update(sceneModel, u);
+  if (d.look === "classic" || d.bloom > 1.5) composer.render();
+  else renderer.render(scene, camera);
   $("scrub").value = 1000 * u;
   $("clock").textContent =
     (d.duration * u).toFixed(2) + " / " + d.duration.toFixed(2) + " s";
@@ -651,6 +773,8 @@ function tick(time) {
 document.addEventListener("keydown", (e) => {
   if (e.key === "Enter" && e.target.tagName === "INPUT") e.target.blur();
 });
+$("look").onchange = () =>
+  replace({ ...d, look: $("look").value }, active, false);
 replace(d);
 requestAnimationFrame(tick);
 window.effectIO = {

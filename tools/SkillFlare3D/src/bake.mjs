@@ -17,6 +17,17 @@ export function bake(d) {
       }
       return {
         name: mesh.name,
+        ...(mesh.material.isMeshStandardMaterial
+          ? {
+              lit: !mesh.material.transparent,
+              metallic: mesh.material.metalness,
+              smoothness: 1 - mesh.material.roughness,
+              emission: mesh.material.emissive
+                .clone()
+                .multiplyScalar(mesh.material.emissiveIntensity)
+                .toArray(),
+            }
+          : {}),
         color: "#" + mesh.material.color.getHexString(),
         vertices: Array.from(positions),
         intensity: Array.from(mesh.geometry.getAttribute("color").array),

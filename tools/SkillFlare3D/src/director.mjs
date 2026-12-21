@@ -4,7 +4,7 @@ import { moves, themes, limits, events } from "./paths.mjs";
 import { cast } from "./cast.mjs";
 const $ = (id) => document.getElementById(id);
 export const guides = new T.Group();
-let enabled = true;
+let enabled = false;
 export function guidePose(d, time) {
   if (!d.cast) return;
   const p = centre(d.cast, time);

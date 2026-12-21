@@ -9,10 +9,13 @@ public sealed class SkillFlare3D : MonoBehaviour {
     }
     [Serializable] public class Node {
         public string name, color;
-        public float[] vertices, intensity, keys;
+        public float[] vertices, intensity, keys, emission;
+        public bool lit;
+        public float metallic, smoothness;
     }
     public TextAsset source;
     public Material additive;
+    public Material surface;
     public bool loop;
     Clip clip;
     Mesh[] meshes;
@@ -33,7 +36,9 @@ public sealed class SkillFlare3D : MonoBehaviour {
             colors[i] = tint * new Color(n.intensity[j], n.intensity[j+1], n.intensity[j+2]);
             triangles[i] = count-1-i;
         }
-        return new Mesh {name=n.name, vertices=vertices, colors=colors, triangles=triangles};
+        var mesh = new Mesh {name=n.name, vertices=vertices, colors=colors, triangles=triangles};
+        mesh.RecalculateNormals();
+        return mesh;
     }
     static Vector3 V(float[] k,int i) => new Vector3(k[i],k[i+1],k[i+2]);
     static Quaternion Q(float[] k,int i) => new Quaternion(-k[i+3],-k[i+4],k[i+5],k[i+6]);
@@ -60,8 +65,19 @@ public sealed class SkillFlare3D : MonoBehaviour {
             parts[i].SetParent(transform,false);
             obj.AddComponent<MeshFilter>().sharedMesh=meshes[i]=MakeMesh(n);
             var renderer=obj.AddComponent<MeshRenderer>();
-            renderer.sharedMaterial=additive;
-            renderer.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
+            if(n.lit && surface){
+                renderer.sharedMaterial=surface;
+                var block=new MaterialPropertyBlock();
+                block.SetFloat("_Metallic",n.metallic);
+                block.SetFloat("_Smoothness",n.smoothness);
+                if(n.emission!=null && n.emission.Length==3)
+                    block.SetColor("_Glow",new Color(n.emission[0],n.emission[1],n.emission[2]));
+                renderer.SetPropertyBlock(block);
+                renderer.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.TwoSided;
+            } else {
+                renderer.sharedMaterial=additive;
+                renderer.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
+            }
         }
     }
     void OnEnable(){ elapsed=0; Seek(0); }

@@ -1,3 +1,4 @@
+import { material, finish, sculpt } from "./surfaces.mjs";
 import { flight } from "./flight.mjs";
 import * as T from "three";
 import { validate } from "./recipes.mjs";
@@ -264,26 +265,41 @@ export function build(recipe) {
       orientation = new T.Quaternion().setFromEuler(
         new T.Euler(l.tilt * deg, l.yaw * deg, 0, "YXZ"),
       );
-    const mat = new T.MeshBasicMaterial({
-      color: l.color,
-      vertexColors: true,
-      side: T.DoubleSide,
-      transparent: true,
-      opacity: 1,
-      depthWrite: false,
-      blending: T.AdditiveBlending,
-      toneMapped: false,
-    });
+    const kind = finish(l, recipe),
+      mat = material(l, recipe, kind);
     for (let i = 0; i < l.count; i++) {
-      const key = k === "lightning" ? k + "_" + idx + "_" + i : k;
+      const custom =
+        ["glacier", "basalt"].includes(k) ||
+        (recipe.look !== "classic" &&
+          ["shards", "core", "comet", "orbit", "sword"].includes(k));
+      const key = custom
+        ? k + kind + idx + "_" + (i % 8)
+        : k === "lightning"
+          ? k + "_" + idx + "_" + i
+          : k;
       if (!cache.has(key))
         cache.set(
           key,
-          ["core", "shards", "comet", "orbit", "embers"].includes(k)
-            ? crystal()
-            : ribbon(k, random),
+          custom
+            ? sculpt(k, recipe.seed + idx * 83 + i * 7919, kind)
+            : ["core", "shards", "comet", "orbit", "embers"].includes(k)
+              ? crystal()
+              : ribbon(k, random),
         );
       const mesh = new T.Mesh(cache.get(key), mat);
+      if (!mesh.geometry.attributes.normal) {
+        mesh.geometry.computeVertexNormals();
+        const normal = mesh.geometry.attributes.normal;
+        for (let j = 0; j < normal.count; j++)
+          if (
+            normal.getX(j) === 0 &&
+            normal.getY(j) === 0 &&
+            normal.getZ(j) === 0
+          )
+            normal.setXYZ(j, 0, 1, 0);
+      }
+      mesh.castShadow = mesh.receiveShadow =
+        recipe.look !== "classic" && !mat.transparent;
       mesh.name = "L" + idx + "_" + k + "_" + i;
       root.add(mesh);
       const fraction = i / l.count,
@@ -292,7 +308,12 @@ export function build(recipe) {
         W = random(),
         U = random();
       function animate(time) {
-        if (l.role) return flight(mesh, l, recipe.cast, i, time);
+        if (l.role) {
+          flight(mesh, l, recipe.cast, i, time);
+          if (recipe.look !== "classic" && l.role === "head" && k === "comet")
+            mesh.scale.multiplyScalar(1.24);
+          return;
+        }
         const u = Math.max(
           0,
           Math.min(1, (time - l.start) / (l.end - l.start)),
@@ -315,7 +336,28 @@ export function build(recipe) {
           x = r * Math.cos(a);
           z = r * Math.sin(a);
         };
-        if (k === "petal") {
+        if (k === "glacier" || k === "basalt") {
+          const rock = k === "basalt";
+          const grow =
+            Math.min(1, Math.max(0, (u - 0.11 * V) * 3.6)) *
+            (1 - Math.max(0, (u - 0.77) / 0.23) ** 2);
+          const rd = rock ? 0.48 + V * 1.65 : 0.23 + 1.1 * V;
+          radial(rd, angle);
+          const h = rock
+            ? 0.07 + 0.24 * U
+            : (0.36 + 1.22 * (1 - V)) * (0.67 + 0.45 * W);
+          sx =
+            (rock ? 0.09 + 0.31 * W : 0.16 + 0.25 * U) * (0.56 + 0.44 * grow);
+          sz = sx * (0.61 + 0.39 * W);
+          sy = h * (0.04 + 0.96 * grow);
+          y =
+            sy * (rock ? 0.2 : 0.69) -
+            0.09 +
+            (rock ? Math.sin(Math.min(1, u * 2.6) * Math.PI) * U * 0.55 : 0);
+          rz = rock ? W * 1.6 : -0.18 - 0.64 * V;
+          rx = rock ? U * 0.98 : (W - 0.5) * 0.43;
+          ry = -angle;
+        } else if (k === "petal") {
           rz = 0.5 * Math.sin(tau * u + phase * 0.5);
           y = 0.34 + 0.28 * wave;
         } else if (["sword", "card", "star", "cross"].includes(k)) {

@@ -1,3 +1,4 @@
+import { finishes } from "./surfaces.mjs";
 import { checkCast } from "./paths.mjs";
 import data from "./catalog.json" with { type: "json" };
 export const routes = [
@@ -7,6 +8,8 @@ export const routes = [
   ["swing", "곡선", "Curve"],
 ];
 export const shapes = [
+  "glacier",
+  "basalt",
   "hook",
   "bud",
   "chime",
@@ -30,6 +33,8 @@ export const shapes = [
   "embers",
 ];
 export const names = [
+  "빙주",
+  "암편",
   "갈고리",
   "씨방",
   "풍경",
@@ -64,6 +69,8 @@ export function layer(type, patch = {}) {
     type,
     color: teal,
     count: {
+      glacier: 13,
+      basalt: 18,
       hook: 3,
       bud: 1,
       chime: 4,
@@ -225,6 +232,44 @@ export const presets = [
     ],
   ],
 ];
+presets.push(
+  [
+    "Icefall",
+    "빙하 균열",
+    [
+      L("glacier", "#5da6ba", 1.2, { count: 10, spin: 0 }),
+      L("glacier", "#acd3d5", 0.72, {
+        count: 16,
+        spin: 0,
+        start: 0.08,
+        yaw: 17,
+      }),
+      L("basalt", "#574d43", 1.1, { count: 30, spin: 0 }),
+      L("glacier", "#c7e4f0", 0.39, { count: 23, spin: 0, start: 0.14 }),
+      L("embers", "#cbebf4", 1.1, { count: 78, finish: "ice", spin: 0.1 }),
+    ],
+  ],
+  [
+    "Caldera",
+    "화산암 분출",
+    [
+      L("basalt", "#8f6750", 1, { count: 30, spin: 0 }),
+      L("glacier", "#ff5613", 0.97, { count: 11, spin: 0, finish: "coal" }),
+      L("basalt", "#ff5822", 0.6, { count: 24, finish: "coal", spin: 0 }),
+      L("embers", "#ff7722", 1.2, { count: 110, glow: 1.7 }),
+    ],
+  ],
+  [
+    "Iron Oath",
+    "강철 서약",
+    [
+      L("sword", "#7d96a9", 1.35, { count: 7, spin: 0.23 }),
+      L("sword", "#c99659", 0.74, { count: 5, finish: "brass", spin: -0.22 }),
+      L("basalt", "#594638", 0.76, { count: 23, spin: 0 }),
+      L("embers", "#d9c5ab", 0.86, { count: 39, finish: "brass" }),
+    ],
+  ],
+);
 export function preset(i = 0) {
   const [name, , layers] = presets[i];
   return {
@@ -267,8 +312,23 @@ export function validate(d) {
     "seed",
     "bloom",
     "cast",
+    "look",
+    "sun",
+    "exposure",
+    "vapor",
     "layers",
   ]);
+  ok(d.look === undefined || ["classic", "studio"].includes(d.look), "look");
+  for (const [k, min, max] of [
+    ["vapor", 0, 1],
+    ["sun", -180, 180],
+    ["exposure", 0.2, 2.5],
+  ])
+    ok(
+      d[k] === undefined ||
+        (Number.isFinite(d[k]) && d[k] >= min && d[k] <= max),
+      k,
+    );
   if (d.cast !== undefined) checkCast(d.cast);
   ok(
     d.version === 1 &&
@@ -298,7 +358,23 @@ export function validate(d) {
       "path",
       "travel",
       "role",
+      "finish",
+      "roughness",
+      "glow",
     ]);
+    ok(
+      l.finish === undefined || finishes.some((r) => r[0] === l.finish),
+      "finish",
+    );
+    for (const [k, max] of [
+      ["roughness", 1],
+      ["glow", 3],
+    ])
+      ok(
+        l[k] === undefined ||
+          (Number.isFinite(l[k]) && l[k] >= 0 && l[k] <= max),
+        k,
+      );
     if (l.role !== undefined)
       ok(
         d.cast &&

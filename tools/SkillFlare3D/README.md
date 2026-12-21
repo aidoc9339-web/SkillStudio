@@ -6,6 +6,18 @@
 
 [ZIP 다운로드 / Download](https://github.com/aidoc9339-web/SkillFlare3D/releases/latest) → 압축을 풀고 **index.html**을 WebGL 2 브라우저에서 여세요. 서버와 API 키가 필요 없습니다. Extract and open locally. Switch KR/EN in the toolbar.
 
+## 1.4 · 실물 재질 / Studio lighting
+
+![Icefall](docs/ice.png)
+
+**빙하 균열 · 화산암 분출 · 강철 서약** 중 하나를 열고 레이어별로 재질과 거칠기, 발광 배율을 조정하세요. 광원 각도와 노출, 연무는 스킬 설정에서 조정합니다. 네온 모드는 기존 가산 합성 방식입니다. 이전 JSON을 열면 기본값으로 실물 재질이 적용됩니다. 기존 스타일이 필요하면 네온을 고르고 다시 저장하세요.
+
+- **조명 포함 PNG**는 무대와 미세 표면 무늬, 그림자, 연무를 포함합니다. 투명 PNG와 시트는 지면과 안내선을 제외합니다.
+- **GLB**는 메시와 정점 색, 기본 PBR 재질, 애니메이션을 저장합니다. 연무와 무대 조명, 미세 무늬는 브라우저 효과입니다. 얼음은 반사와 표면 색으로 표현하며 광학 굴절을 시뮬레이션하지 않습니다.
+- **Unity**에서는 Surface 슬롯에 SkillFlare3D/Surface 재질을 지정하세요. 기존 Additive 슬롯은 발광 레이어에 필요합니다. 내장 렌더 파이프라인 예시입니다. URP/HDRP에서는 정점 색과 _Metallic, _Smoothness, _Glow를 지원하는 재질을 별도로 준비하세요.
+
+Choose Studio (default) or Neon. Studio uses direct and environment lighting, contact shading, procedural detail and animated vapor. Try presets 12–14 via CLI or [examples](examples/ice.json). Set look to studio or classic, sun from −180 to 180, exposure from 0.2 to 2.5 and vapor from 0 to 1. Per layer use finish (auto, ice, slate, steel, brass, coal, silk, mist, light), roughness 0–1 and glow 0–3. Studio bloom starts above 1.5. For legacy additive rendering select Neon. Mesh exports retain base PBR materials, vertex colors and transforms. Lighting, procedural microdetail, fog, ground and vapor are preview effects. Use Studio PNG for the complete rendered frame. Ice is an artistic approximation, without optical refraction. Unity Built-in users should assign both Surface and Additive materials. The optional surface shader receives metallic, smoothness and emission through property blocks.
+
 ## 1.3 · 연계 연출 14종 / Sequences
 
 ![Moonthread Scouts](docs/moths.png)
@@ -75,7 +87,7 @@ MCP also exposes catalog (first 40 matches) and recipe (SF code).
 
 1. 12개 프리셋 중 하나를 선택합니다. 마법진, 궤도, 참격, 번개 등 레이어를 복제하고 시작과 종료 시점, 개수, 색, 크기, 회전을 바꿉니다. Select a preset, adjust layers and scrub the timeline. Orbit and zoom to check silhouettes.
 2. JSON을 저장하면 레시피를 다시 편집할 수 있습니다. SkillForgeAI 카탈로그를 열면 ID로 스킬을 선택합니다. The importer approximates a preset, first color and duration. Review contact timing yourself. This tool authors visuals only.
-3. GLB에는 메시와 Cast 변환 애니메이션이 들어갑니다. PNG는 현재 카메라의 투명 정사각형 이미지 또는 시트입니다. Check framing through the entire cast. Grid and preview bloom are excluded. Recreate additive blending and bloom in your engine.
+3. GLB에는 메시와 Cast 변환 애니메이션이 들어갑니다. PNG는 현재 카메라의 투명 정사각형 이미지 또는 시트입니다. Check framing through the entire cast. Grid and preview bloom are excluded. Configure lighting and post-processing in your engine.
 4. 시트 프레임 수 N = ceil(duration × fps), 열 = ceil(√N), 행 = ceil(N / 열). Read left to right from the top row and stop at N. Reduce resolution, FPS or duration if above 32 Mi pixels or 8192 px on either axis.
 
 ## Engine handoff · 엔진

@@ -7,6 +7,10 @@ Offline controller for the Skill series · Korean / English · MIT
 
 ![SkillStudio project](docs/studio.png)
 
+## v1.5 · Studio lighting
+
+SkillFlare 3D에서 새 실물 재질과 조명 포함 PNG를 사용하세요. See [render options and engine limitations](tools/SkillFlare3D/README.md).
+
 ## v1.4 · 연계 연출 14종
 
 Open SkillFlare 3D and choose a staged sequence. See the [catalog](tools/SkillFlare3D/README.md) for names, fixed path counts and CLI examples.

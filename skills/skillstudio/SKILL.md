@@ -14,3 +14,5 @@ For a matching SF code run node tools/SkillFlare3D/cli.js recipe SF2452 and use 
 For combat motion, run node tools/SkillFlare3D/cli.js cast meteor ember and assign the result to inputs.SkillFlare3D. Inspect paths.json in the build for reference positions and seconds.
 
 For multi-stage patterns run node tools/SkillFlare3D/cli.js sequences and node tools/SkillFlare3D/cli.js cast driftglass frost. Preserve fixed track counts. Check parentShot and phase in paths.json. Intent labels describe VFX timing only.
+
+For non-neon VFX start with node tools/SkillFlare3D/cli.js preset 12 (ice), 13 (volcanic) or 14 (forged blades). Use look studio, layer finish, roughness and glow. Compare the lit render and GLB separately. Vapor, microtexture, lights and ground are raster-only. Unity needs the Surface material.

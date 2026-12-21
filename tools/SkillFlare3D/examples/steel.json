@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "name": "Iron Oath",
+  "duration": 2.4,
+  "fps": 24,
+  "seed": 87,
+  "bloom": 1.05,
+  "layers": [
+    {
+      "type": "sword",
+      "color": "#7d96a9",
+      "count": 7,
+      "size": 1.35,
+      "height": 0,
+      "tilt": 0,
+      "yaw": 0,
+      "spin": 0.23,
+      "start": 0,
+      "end": 1,
+      "enabled": true
+    },
+    {
+      "type": "sword",
+      "color": "#c99659",
+      "count": 5,
+      "size": 0.74,
+      "height": 0,
+      "tilt": 0,
+      "yaw": 0,
+      "spin": -0.22,
+      "start": 0,
+      "end": 1,
+      "enabled": true,
+      "finish": "brass"
+    },
+    {
+      "type": "basalt",
+      "color": "#594638",
+      "count": 23,
+      "size": 0.76,
+      "height": 0,
+      "tilt": 0,
+      "yaw": 0,
+      "spin": 0,
+      "start": 0,
+      "end": 1,
+      "enabled": true
+    },
+    {
+      "type": "embers",
+      "color": "#d9c5ab",
+      "count": 39,
+      "size": 0.86,
+      "height": 0,
+      "tilt": 0,
+      "yaw": 0,
+      "spin": 0.5,
+      "start": 0,
+      "end": 1,
+      "enabled": true,
+      "finish": "brass"
+    }
+  ]
+}
