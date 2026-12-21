@@ -98,7 +98,7 @@ function mcp() {
             ? params.protocolVersion
             : "2025-11-25",
           capabilities: { tools: {} },
-          serverInfo: { name: "skillstudio", version: "1.5.0" },
+          serverInfo: { name: "skillstudio", version: "1.6.0" },
         });
       if (method === "ping") return reply({});
       if (method === "tools/list")
@@ -128,6 +128,14 @@ async function main() {
   const [cmd, a, b, c] = process.argv.slice(2);
   try {
     if (cmd === "mcp") mcp();
+    else if (cmd === "film")
+      print(
+        require("./tools/SkillFlare3D/cinema/launch.cjs").run(
+          parse(a),
+          b,
+          process.argv.slice(5),
+        ),
+      );
     else if (cmd === "list") print(api.registry);
     else if (cmd === "derive") {
       const data = parse(a),

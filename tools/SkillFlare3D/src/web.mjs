@@ -215,6 +215,19 @@ function show(id) {
 $("rpg").onclick = () => show("rpg");
 $("sf").onclick = () => show("sf");
 function sync() {
+  $("filmOpen").textContent = t("영화 렌더", "Cinema");
+  $("filmSize").textContent = t("해상도", "Resolution");
+  $("filmQuality").textContent = t("광선 샘플", "Samples");
+  $("filmGas").textContent = t("3D 유체", "3D fluid");
+  $("filmCells").textContent = t("격자 한 변", "Grid side");
+  $("filmRefraction").textContent = t("얼음 굴절률", "Ice IOR");
+  $("filmView").textContent = t("카메라", "Camera");
+  $("filmHelp").textContent = t(
+    "현재 시점을 Blender에서 렌더합니다. 작업 파일을 저장한 다음 도구 폴더의 Render.cmd를 실행해 이 파일을 선택하세요. Node.js 20 이상과 Blender 5.2가 필요합니다.",
+    "Save this shot, then run Render.cmd in the tool folder and select the downloaded job. Requires Node 20+ and Blender 5.2.",
+  );
+  $("filmSave").textContent = t("렌더 작업 저장 ↓", "Save render job ↓");
+
   $("look").value = d.look || "studio";
   $("look").options[0].text = t("실물 재질", "Studio");
   $("look").options[1].text = t("네온", "Neon");
@@ -559,7 +572,43 @@ $("load").onclick = () => {
       const file = input.files[0];
       if (!file) return;
       const value = JSON.parse(await file.text());
-      if (value.skills) {
+      if (value.format === "skillflare-film-1") {
+        const opts = value.settings;
+        if (!(
+          opts?.time >= 0 &&
+          opts.time <= 1 &&
+          opts.ior >= 1 &&
+          opts.ior <= 2
+        ))
+          throw Error("Invalid render job");
+        if (
+          opts.camera &&
+          ![opts.camera.eye, opts.camera.target].every(
+            (v) =>
+              Array.isArray(v) &&
+              v.length === 3 &&
+              v.every((x) => Number.isFinite(x) && Math.abs(x) <= 10000),
+          )
+        )
+          throw Error("Invalid camera");
+        if (!replace(value.recipe)) return;
+        u = Number(opts.time);
+        playing = false;
+        for (const [k, id] of Object.entries({
+          width: "filmWidth",
+          grid: "filmGrid",
+          samples: "filmSamples",
+          ior: "filmIOR",
+          fluid: "filmFluid",
+        }))
+          $(id).value = opts[k];
+        $("filmCamera").value = opts.camera ? "current" : "auto";
+        if (opts.camera) {
+          orbit.target.fromArray(opts.camera.target);
+          camera.position.fromArray(opts.camera.eye);
+          orbit.update();
+        }
+      } else if (value.skills) {
         const id = prompt(
           t("가져올 스킬 ID", "Skill ID") +
             " · " +
@@ -791,3 +840,40 @@ window.effectIO = {
 
 import { bake } from "./bake.mjs";
 $("bake").onclick = () => work(() => save("effect-unity.json", bake(d)));
+
+$("filmOpen").onclick = () => {
+  playing = false;
+  $("filmInfo").textContent =
+    t("시점 ", "Time ") +
+    (d.duration * u).toFixed(2) +
+    " s · 4K PBR · OpenVDB · 16-bit PNG";
+  $("filmStatus").textContent = "";
+  $("cinema").showModal();
+};
+$("filmClose").onclick = () => $("cinema").close();
+$("filmSave").onclick = () => {
+  const ior = $("filmIOR").valueAsNumber;
+  if (!Number.isFinite(ior) || ior < 1 || ior > 2) {
+    $("filmStatus").textContent = t("굴절률 1–2", "IOR 1–2");
+    return;
+  }
+  const settings = {
+    width: +$("filmWidth").value,
+    samples: +$("filmSamples").value,
+    grid: +$("filmGrid").value,
+    fluid: $("filmFluid").value,
+    ior,
+    time: u,
+  };
+  if ($("filmCamera").value === "current")
+    settings.camera = {
+      eye: camera.position.toArray(),
+      target: orbit.target.toArray(),
+      fov: camera.fov,
+    };
+  save("shot.film.json", { format: "skillflare-film-1", recipe: d, settings });
+  $("filmStatus").textContent = t(
+    " 저장 후 Render.cmd에서 여세요.",
+    " Open in Render.cmd.",
+  );
+};

@@ -20,9 +20,9 @@
           d="m20 2 16 9v18l-16 9L4 29V11ZM4 11l16 10 16-10M20 21v17M12 7l16 10v17"
         /></svg
       ><b>SkillFlare <em>3D</em></b
-      ><small>STUDIO / 1.4</small><button id="lang" class="push"></button
+      ><small>STUDIO / 1.5</small><button id="lang" class="push"></button
       ><button id="load"></button><button id="undo"></button
-      ><button id="save">JSON ↓</button
+      ><button id="save">JSON ↓</button><button id="filmOpen">Cinema</button
       ><button id="export" class="primary"></button>
     </header>
     <main>
@@ -120,6 +120,72 @@
       <button id="portrait">Studio PNG</button>
       <p id="details"></p>
       <output id="progress"></output>
+    </dialog>
+    <dialog id="cinema">
+      <div class="line">
+        <h2>Cinema · Cycles</h2>
+        <button id="filmClose" class="push">×</button>
+      </div>
+      <p id="filmHelp"></p>
+      <div class="form">
+        <label
+          ><span id="filmSize"></span
+          ><select id="filmWidth">
+            <option value="960">960 × 540</option>
+            <option value="1920">1920 × 1080</option>
+            <option selected value="3840">3840 × 2160</option>
+          </select></label
+        >
+        <label
+          ><span id="filmQuality"></span
+          ><select id="filmSamples">
+            <option>16</option>
+            <option>32</option>
+            <option selected>64</option>
+            <option>128</option>
+            <option>256</option>
+          </select></label
+        >
+        <label
+          ><span id="filmGas"></span
+          ><select id="filmFluid">
+            <option value="auto">Auto</option>
+            <option value="fire">Fire + smoke</option>
+            <option value="mist">Mist</option>
+            <option value="off">Off</option>
+          </select></label
+        >
+        <label
+          ><span id="filmCells"></span
+          ><select id="filmGrid">
+            <option>48</option>
+            <option>64</option>
+            <option>80</option>
+            <option selected>96</option>
+            <option>128</option>
+          </select></label
+        >
+        <label
+          ><span id="filmRefraction"></span
+          ><input
+            type="number"
+            id="filmIOR"
+            value="1.31"
+            min="1"
+            max="2"
+            step="0.01"
+        /></label>
+        <label
+          ><span id="filmView"></span
+          ><select id="filmCamera">
+            <option value="auto">Auto</option>
+            <option value="current">Viewport</option>
+          </select></label
+        >
+      </div>
+      <p id="filmInfo"></p>
+      <button id="filmSave" class="primary"></button
+      ><output id="filmStatus"></output>
     </dialog>
     <script src="viewer.js"></script>
     <script src="../../bridge.js"></script>

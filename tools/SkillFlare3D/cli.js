@@ -106,7 +106,7 @@ function mcp() {
             ? params.protocolVersion
             : "2025-11-25",
           capabilities: { tools: {} },
-          serverInfo: { name: "skillflare3d", version: "1.4.0" },
+          serverInfo: { name: "skillflare3d", version: "1.5.0" },
         });
       if (method === "ping") return reply({});
       if (method === "tools/list")
@@ -153,6 +153,10 @@ async function main() {
     return print(api.compose({ form: a, element: b, motion: process.argv[5] }));
   if (cmd === "preset") return print(api.preset(Number(a || 0)));
   const d = parse(a);
+  if (cmd === "film")
+    return print(
+      require("./cinema/launch.cjs").run(d, b, process.argv.slice(5)),
+    );
   if (cmd === "derive") return print(api.fromForge(d, b));
   if (cmd === "validate") return print(api.validate(d));
   if (cmd === "sample") return print(api.sample(d, Number(b)));

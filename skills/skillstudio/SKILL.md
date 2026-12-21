@@ -16,3 +16,5 @@ For combat motion, run node tools/SkillFlare3D/cli.js cast meteor ember and assi
 For multi-stage patterns run node tools/SkillFlare3D/cli.js sequences and node tools/SkillFlare3D/cli.js cast driftglass frost. Preserve fixed track counts. Check parentShot and phase in paths.json. Intent labels describe VFX timing only.
 
 For non-neon VFX start with node tools/SkillFlare3D/cli.js preset 12 (ice), 13 (volcanic) or 14 (forged blades). Use look studio, layer finish, roughness and glow. Compare the lit render and GLB separately. Vapor, microtexture, lights and ground are raster-only. Unity needs the Surface material.
+
+For final path-traced shots run node cli.js film <recipe-or-job.json> <new-folder> --width 1920 --samples 64 --grid 80 --blend. For sequences specify --frame and --end. Requires Blender 5.2 with OpenVDB. See tools/SkillFlare3D/cinema/README.md. Keep maps and VDB files beside the saved shot. Verify rendered pixels and report whether the browser preview or Cycles was used.

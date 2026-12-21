@@ -7,6 +7,16 @@ Offline controller for the Skill series · Korean / English · MIT
 
 ![SkillStudio project](docs/studio.png)
 
+## v1.6 · SkillFlare 3D Cinema
+
+**영화 렌더**에서 시점과 해상도, 굴절률, 유체 유형을 정해 작업 파일을 저장하세요. Windows에서는 Render.cmd를 열고 작업 파일을 선택하면 됩니다. 최종 렌더에는 Blender 5.2와 Node.js 20 이상이 필요합니다.
+
+Offline Cycles rendering adds refractive ice, five 4K texture maps and a buoyant 3D fluid solver with OpenVDB output. The browser remains the interactive preview. Use Render.cmd or node cli.js film with a fresh output folder.
+
+[사용법 / Render guide](tools/SkillFlare3D/cinema/README.md) · [Animation sample](tools/SkillFlare3D/docs/Caldera.mp4)
+
+![Cycles render](tools/SkillFlare3D/docs/cinema-lava.png)
+
 ## v1.5 · Studio lighting
 
 SkillFlare 3D에서 새 실물 재질과 조명 포함 PNG를 사용하세요. See [render options and engine limitations](tools/SkillFlare3D/README.md).

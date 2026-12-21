@@ -17,6 +17,7 @@ export function bake(d) {
       }
       return {
         name: mesh.name,
+        finish: mesh.material.userData.finish || "light",
         ...(mesh.material.isMeshStandardMaterial
           ? {
               lit: !mesh.material.transparent,

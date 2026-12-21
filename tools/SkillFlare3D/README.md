@@ -2,9 +2,19 @@
 
 **오프라인 3D 스킬 이펙트 편집기** · Procedural 3D spell editor for game developers and coding agents. MIT.
 
-![Editor](docs/preview.png)
+![Cycles render](docs/cinema-ice.png)
 
 [ZIP 다운로드 / Download](https://github.com/aidoc9339-web/SkillFlare3D/releases/latest) → 압축을 풀고 **index.html**을 WebGL 2 브라우저에서 여세요. 서버와 API 키가 필요 없습니다. Extract and open locally. Switch KR/EN in the toolbar.
+
+## 1.5 · Cinema
+
+**영화 렌더**에서 시점과 해상도, 굴절률, 유체 유형을 정해 작업 파일을 저장하세요. Windows에서는 Render.cmd를 열고 작업 파일을 선택하면 됩니다. 최종 렌더에는 Blender 5.2와 Node.js 20 이상이 필요합니다.
+
+Offline Cycles rendering adds refractive ice, five 4K texture maps and a buoyant 3D fluid solver with OpenVDB output. The browser remains the interactive preview. Use Render.cmd or node cli.js film with a fresh output folder.
+
+[사용법 / Render guide](cinema/README.md) · [Animation sample](docs/Caldera.mp4)
+
+![Volumetric fire](docs/cinema-lava.png)
 
 ## 1.4 · 실물 재질 / Studio lighting
 
