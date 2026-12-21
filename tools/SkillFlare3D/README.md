@@ -6,6 +6,28 @@
 
 [ZIP 다운로드 / Download](https://github.com/aidoc9339-web/SkillFlare3D/releases/latest) → 압축을 풀고 **index.html**을 WebGL 2 브라우저에서 여세요. 서버와 API 키가 필요 없습니다. Extract and open locally. Switch KR/EN in the toolbar.
 
+## 1.2 · Combat director / 전투 연출
+
+![Cast preview](docs/storm.png)
+
+**전투 연출**에서 동작과 속성을 고르고 **새 연출 만들기**를 누르세요. 발사체 수, 거리, 방향, 높이, 반경, 발사 간격을 동작에 맞게 설정합니다. 시차는 전체 길이 중 첫 탄과 마지막 탄의 출발 시간 차이입니다. 연쇄는 자동으로 구간을 이어 줍니다. 새로 만들면 레이어가 교체되므로 수동 편집 후에는 JSON을 저장하세요. 발사 시각 목록을 클릭하면 해당 경로의 도착 시점으로 이동합니다.
+
+- 전방 발사, 유도, 부채꼴, 귀환, 화살비, 운석, 연쇄, 회복, 방벽, 흡입 등 [32개 예제](examples/combat)를 **열기**로 불러올 수 있습니다. **라이브러리**에는 기존 SF 레시피가 있습니다.
+- 시전자 모형과 점선, 바닥 표시는 미리보기 전용입니다. 돌진·도약도 이펙트 경로만 만듭니다. 캐릭터 이동, 피해 판정, 실제 적 추적은 게임에서 처리하세요.
+- 궤적 JSON은 효과의 기준 경로입니다. 각 탄의 출발·도착 초, 좌표 및 등간격 표본 33개를 제공합니다. 로컬 축은 오른쪽 +X, 위쪽 +Y, 전방 −Z입니다. Unity에서는 Z를 반전합니다. 레이어별 높이·표시 구간·개수 편집과 별개이며 피격 기록이 아닙니다.
+- 떼 지어 날아가는 탄은 프레임 수와 개수가 커질수록 비용이 증가합니다. 짧은 연쇄 동작은 FPS와 길이를 충분히 확보하세요.
+
+Choose one of 32 original patterns and 10 visual themes, then Generate cast. A new cast rebuilds the layers. Save any hand edits first. Guides are preview-only. Shot timestamps jump to the end of a trajectory. Paths use caster-local coordinates (+Y up, −Z forward). Each entry contains launchSeconds, endSeconds and 33 equally spaced samples. These are authored motion cues, independent of layer visibility and offsets. Implement character animation, live targeting and collision in your game.
+
+```sh
+node cli.js patterns
+node cli.js cast fan frost
+node cli.js paths examples/combat/meteor.json
+node cli.js build examples/combat/meteor.json meteor-export
+```
+
+Use a JSON file containing options as the cast argument for precise control, e.g. {"mode":"fan","shots":9,"angle":100,"range":8,"heading":30,"theme":"moon"}. Build includes paths.json for staged casts. MCP supports patterns, cast and paths. Up to 24 shots or 12 chain links. A chain splits a fixed 56% time window among its links. See [source](src/paths.mjs) for all controls.
+
 ## 1.1 · 3,000 SF recipes
 
 **스킬 라이브러리**에서 SF0001–SF3000 또는 한글 이름을 검색하세요. SF2452는 카드 뽑기와 월광 참격입니다. 장르와 검색어는 목록을 필터링합니다. 랜덤은 검색 결과에서 고릅니다. **선택 조합으로 만들기**는 형태·속성·기본 경로를 사용하며 비워둔 항목은 무작위로 정합니다. 각 레이어에서 경로와 강도도 편집할 수 있습니다. 레시피 JSON으로 저장하세요.

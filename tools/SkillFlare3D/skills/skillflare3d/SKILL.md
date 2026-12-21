@@ -11,3 +11,5 @@ Run Node 20+ with cli.js in this skill folder. Resolve file paths before changin
 4. For PNG, open the standalone SkillFlare3D index.html, load the recipe, check framing and export the sheet. Bloom and engine blending need separate setup. Do not claim engine playback from file checks.
 
 Use node cli.js search <keyword> to find SF0001–SF3000. Run node cli.js recipe SF2452 or node cli.js mix heal lotus arc. For motion edits, set path and travel (0–4) on each relevant layer. Confirm timing at multiple points.
+
+For aimed and timed combat VFX, use node cli.js patterns, then node cli.js cast fan frost or node cli.js cast options.json. Open examples/combat for 32 recipes. Run node cli.js paths recipe.json. Confirm caster-local +Y up / -Z forward, endpoint and seconds. Build writes paths.json. These trajectories are visual cues, not gameplay hits. MCP offers patterns, cast and paths.

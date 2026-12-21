@@ -19,6 +19,28 @@ function mcp() {
     call,
   });
   const tools = [
+    entry("patterns", "List modes, themes and limits", {}, [], () => ({
+      moves: api.moves,
+      themes: api.themes,
+      limits: api.limits,
+    })),
+    entry(
+      "cast",
+      "Stage a combat effect",
+      { options: { type: "object" } },
+      ["options"],
+      (a) => api.cast(a.options),
+    ),
+    entry(
+      "paths",
+      "Get shot trajectories and timestamps",
+      { data: { type: "object" } },
+      ["data"],
+      (a) => {
+        api.validate(a.data);
+        return api.events(a.data);
+      },
+    ),
     entry(
       "catalog",
       "Search SF recipes (first 40)",
@@ -83,7 +105,7 @@ function mcp() {
             ? params.protocolVersion
             : "2025-11-25",
           capabilities: { tools: {} },
-          serverInfo: { name: "skillflare3d", version: "1.1.0" },
+          serverInfo: { name: "skillflare3d", version: "1.2.0" },
         });
       if (method === "ping") return reply({});
       if (method === "tools/list")
@@ -112,6 +134,17 @@ function mcp() {
 async function main() {
   const [cmd, a, b] = process.argv.slice(2);
   if (cmd === "mcp") return mcp();
+  if (cmd === "patterns")
+    return print({ moves: api.moves, themes: api.themes, limits: api.limits });
+  if (cmd === "cast")
+    return print(
+      api.cast(
+        a?.endsWith(".json")
+          ? parse(a)
+          : { mode: a || "bolt", ...(b ? { theme: b } : {}) },
+      ),
+    );
+  if (cmd === "paths") return print(api.events(parse(a)));
   if (cmd === "search") return print(api.search(a));
   if (cmd === "recipe") return print(api.byCode(a));
   if (cmd === "mix")
@@ -132,6 +165,7 @@ async function main() {
     "effect.json": d,
     "effect-unity.json": unity,
     "stats.json": api.validate(d),
+    ...(d.cast ? { "paths.json": api.events(d) } : {}),
   }))
     fs.writeFileSync(path.join(b, name), JSON.stringify(data), { flag: "wx" });
   print(api.validate(d));

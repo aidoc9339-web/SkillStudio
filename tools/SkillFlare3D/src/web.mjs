@@ -1,3 +1,4 @@
+import { director, guides } from "./director.mjs";
 import { browser } from "./browser.mjs";
 import { routes } from "./recipes.mjs";
 import * as T from "three";
@@ -26,7 +27,8 @@ const $ = (id) => document.getElementById(id),
     if (cls) elem.className = cls;
     return elem;
   };
-let d = preset(),
+import { cast } from "./cast.mjs";
+let d = cast({ mode: "fan", theme: "frost" }),
   active = 0,
   u = 0.45,
   playing = true,
@@ -60,17 +62,17 @@ const renderer = new T.WebGLRenderer({
   preserveDrawingBuffer: true,
 });
 const scene = new T.Scene(),
-  camera = new T.PerspectiveCamera(42, 1, 0.01, 200);
+  camera = new T.PerspectiveCamera(42, 1, 0.01, 400);
 scene.background = new T.Color(0x060b16);
 const orbit = new OrbitControls(camera, canvas);
 orbit.enableDamping = true;
 orbit.minDistance = 0.45;
-orbit.maxDistance = 60;
+orbit.maxDistance = 155;
 const grid = new T.GridHelper(22, 44, 0x285473, 0x182943);
 grid.position.y = -0.06;
 grid.material.transparent = true;
 grid.material.opacity = 0.45;
-scene.add(grid);
+scene.add(grid, guides);
 const composer = new EffectComposer(renderer);
 const glow = new UnrealBloomPass(new T.Vector2(400, 400), 1, 0.13, 0.32);
 composer.addPass(new RenderPass(scene, camera));
@@ -92,6 +94,7 @@ new ResizeObserver(resize).observe(stage);
 resize();
 function fit(top = false) {
   const bounds = new T.Box3();
+  if (d.cast) bounds.expandByObject(guides, true);
   for (const v of [0.06, 0.18, 0.27, 0.38, 0.5, 0.62, 0.76, 0.87, 0.95]) {
     sceneModel.pose(v);
     bounds.expandByObject(sceneModel.root, true);
@@ -100,14 +103,20 @@ function fit(top = false) {
   const c = bounds.getCenter(new T.Vector3()),
     size = bounds.getSize(new T.Vector3());
   const radius =
-    (Math.max(0.45, size.x, size.y, size.z) * 2.08) /
+    (Math.max(0.45, size.x, size.y, size.z) * (d.cast ? 1.68 : 2.08)) /
     Math.min(1, camera.aspect);
   if (!top) c.y -= 0.055 * Math.max(size.x, size.z);
   orbit.target.copy(c);
   camera.position
     .copy(c)
     .add(
-      new T.Vector3(...(top ? [0, 1, 0.001] : [0.8, 0.53, 1.36]))
+      new T.Vector3(
+        ...(top
+          ? [0, 1, 0.001]
+          : d.cast
+            ? [1.03, 0.99, 1.3]
+            : [0.8, 0.53, 1.36]),
+      )
         .normalize()
         .multiplyScalar(radius),
     );
@@ -157,6 +166,7 @@ function controls(container, source, keys, translations, global = false) {
       const value = input.type === "number" ? input.valueAsNumber : input.value;
       if (key === "type")
         next.layers[active] = layer(value, {
+          ...(obj.role ? { role: obj.role } : {}),
           path: obj.path ?? "still",
           travel: obj.travel ?? 1,
           color: obj.color,
@@ -173,7 +183,39 @@ function controls(container, source, keys, translations, global = false) {
     container.append(label);
   }
 }
+let tab = "rpg";
+function show(id) {
+  tab = id;
+  for (const [btn, div] of [
+    ["sf", "old"],
+    ["rpg", "director"],
+  ]) {
+    $(btn).classList.toggle("selected", id === btn);
+    $(div).hidden = id !== btn;
+  }
+}
+$("rpg").onclick = () => show("rpg");
+$("sf").onclick = () => show("sf");
 function sync() {
+  $("rpg").textContent = t("전투 연출", "Combat");
+  $("sf").textContent = t("라이브러리", "Library");
+  director(
+    d,
+    t,
+    (v) => {
+      if (replace(v)) {
+        u = 0.42;
+        playing = true;
+      }
+    },
+    save,
+    (v) => {
+      u = v;
+      playing = false;
+    },
+  );
+  show(tab);
+
   browser(t, (v) => replace(v));
   $("libtitle").textContent = t("스킬 라이브러리", "Skill library");
   document.documentElement.lang = en ? "en" : "ko";
@@ -308,13 +350,34 @@ function sync() {
     ),
     true,
   );
+  if (current.role) {
+    for (const key of ["path", "travel"]) {
+      const f = document.querySelector('[data-field="' + key + '"]');
+      f.parentElement.hidden = true;
+    }
+    $("props").textContent += " · " + current.role;
+  }
   $("tracks").replaceChildren(
     ...d.layers.map((l, i) => {
       const row = el("div", undefined, "track"),
         c = el("input"),
         b = el(
           "button",
-          i + 1 + " · " + t(names[shapes.indexOf(l.type)], l.type),
+          i +
+            1 +
+            " · " +
+            (l.role
+              ? t(
+                  {
+                    head: "본체",
+                    flash: "섬광",
+                    impact: "충돌",
+                    mark: "예고",
+                    link: "연결",
+                  }[l.role] || "잔광 " + l.role.at(-1),
+                  l.role,
+                )
+              : t(names[shapes.indexOf(l.type)], l.type)),
           i === active ? "selected" : "",
         ),
         bar = el("div", undefined, "strip"),
@@ -370,8 +433,9 @@ function replace(next, index = 0, refit = true, remember = true) {
     active = index;
     scene.add(model.root);
     glow.strength = 0.26 * d.bloom;
-    if (refit) fit();
+    if (d.cast && refit) tab = "rpg";
     sync();
+    if (refit) fit();
     error("");
     return true;
   } catch (e) {
@@ -531,7 +595,8 @@ async function raster(sheet) {
   out.height = rows * side;
   const ctx = out.getContext("2d"),
     bg = scene.background,
-    show = grid.visible;
+    show = grid.visible,
+    showGuides = guides.visible;
   const square = camera.clone();
   square.aspect = 1;
   square.updateProjectionMatrix();
@@ -541,6 +606,7 @@ async function raster(sheet) {
     scene.background = null;
     renderer.setClearColor(0x000000, 0);
     grid.visible = false;
+    guides.visible = false;
     for (let i = 0; i < frames; i++) {
       sceneModel.pose(sheet ? i / frames : u);
       renderer.render(scene, square);
@@ -558,6 +624,7 @@ async function raster(sheet) {
   } finally {
     scene.background = bg;
     grid.visible = show;
+    guides.visible = showGuides;
     sceneModel.pose(u);
   }
 }

@@ -98,7 +98,7 @@ function mcp() {
             ? params.protocolVersion
             : "2025-11-25",
           capabilities: { tools: {} },
-          serverInfo: { name: "skillstudio", version: "1.2.0" },
+          serverInfo: { name: "skillstudio", version: "1.3.0" },
         });
       if (method === "ping") return reply({});
       if (method === "tools/list")
@@ -155,6 +155,7 @@ async function main() {
         files["SkillFlare3D/effect.glb"] = Buffer.from(await api3.glb(recipe));
         files["SkillFlare3D/effect-unity.json"] = api3.bake(recipe);
         files["SkillFlare3D/effect.json"] = recipe;
+        if (recipe.cast) files["SkillFlare3D/paths.json"] = api3.events(recipe);
       }
       print(exportFiles(files, b));
     } else {

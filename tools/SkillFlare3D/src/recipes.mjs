@@ -1,3 +1,4 @@
+import { checkCast } from "./paths.mjs";
 import data from "./catalog.json" with { type: "json" };
 export const routes = [
   ...data.motions,
@@ -246,7 +247,17 @@ export const ranges = {
   end: [0.01, 1],
 };
 export function validate(d) {
-  keys(d, ["version", "name", "duration", "fps", "seed", "bloom", "layers"]);
+  keys(d, [
+    "version",
+    "name",
+    "duration",
+    "fps",
+    "seed",
+    "bloom",
+    "cast",
+    "layers",
+  ]);
+  if (d.cast !== undefined) checkCast(d.cast);
   ok(
     d.version === 1 &&
       typeof d.name === "string" &&
@@ -274,7 +285,24 @@ export function validate(d) {
       ...Object.keys(ranges),
       "path",
       "travel",
+      "role",
     ]);
+    if (l.role !== undefined)
+      ok(
+        d.cast &&
+          [
+            "head",
+            "sparks",
+            "trail1",
+            "trail2",
+            "trail3",
+            "impact",
+            "mark",
+            "flash",
+            "link",
+          ].includes(l.role),
+        "cast role",
+      );
     ok(l.path === undefined || routes.some((r) => r[0] === l.path), "motion");
     ok(
       l.travel === undefined ||

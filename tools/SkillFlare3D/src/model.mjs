@@ -1,3 +1,4 @@
+import { flight } from "./flight.mjs";
 import * as T from "three";
 import { validate } from "./recipes.mjs";
 const tau = 2 * Math.PI,
@@ -243,6 +244,7 @@ export function build(recipe) {
         W = random(),
         U = random();
       function animate(time) {
+        if (l.role) return flight(mesh, l, recipe.cast, i, time);
         const u = Math.max(
           0,
           Math.min(1, (time - l.start) / (l.end - l.start)),

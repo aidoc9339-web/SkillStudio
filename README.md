@@ -7,6 +7,10 @@ Offline controller for the Skill series · Korean / English · MIT
 
 ![SkillStudio project](docs/studio.png)
 
+## v1.3 · Combat director
+
+SkillFlare 3D → 전투 연출에서 32가지 동작을 만들고 프로젝트에 저장하세요. Open Combat in SkillFlare 3D, generate a cast and capture it. CLI build includes paths.json for staged casts. See [motion controls](tools/SkillFlare3D/README.md).
+
 ## v1.2 · 3D library
 
 SkillFlare 3D에서 SF0001–SF3000을 검색하고 레이어별 경로와 강도를 편집하세요. Search the 3D library by the same SF number as in 2D. Genre effects use shared 3D motifs and motion paths. Save the edited recipe in the project.
